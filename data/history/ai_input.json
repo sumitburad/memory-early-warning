@@ -10,6 +10,7 @@
     "pending": null,
     "confidence": "Medium",
     "agreement": 67,
+    "meaning": "flat to down",
     "likely_range_from_past_quarters_in_this_state": {
      "n": 15,
      "median": -17.6,
@@ -32,6 +33,7 @@
     "pending": null,
     "confidence": "High",
     "agreement": 75,
+    "meaning": "flat to down",
     "likely_range_from_past_quarters_in_this_state": {
      "n": 15,
      "median": 8.2,
@@ -93,6 +95,7 @@
     "pending": null,
     "confidence": "Low",
     "agreement": null,
+    "meaning": "rising but moderating, or mixed",
     "likely_range_from_past_quarters_in_this_state": {
      "n": 3,
      "median": -28.2,
@@ -115,6 +118,7 @@
     "pending": null,
     "confidence": "High",
     "agreement": 75,
+    "meaning": "flat to down",
     "likely_range_from_past_quarters_in_this_state": {
      "n": 9,
      "median": 1.4,
@@ -335,7 +339,7 @@
     "NAND"
    ],
    "group": "Corroboration",
-   "latest": 770.38,
+   "latest": 770.33,
    "unit": "$",
    "as_of": "2026-12-14",
    "z_vs_trailing_8": 0.27,
@@ -358,20 +362,7 @@
    "change_vs_4_readings_ago_pct": -2.3
   }
  ],
- "state_changes_since_last_week": [
-  {
-   "product": "DRAM",
-   "horizon": "far",
-   "from": null,
-   "to": "Green"
-  },
-  {
-   "product": "NAND",
-   "horizon": "far",
-   "from": null,
-   "to": "Green"
-  }
- ],
+ "state_changes_since_last_week": [],
  "data_this_pipeline_could_not_fetch_this_week": [],
  "method": "Votes from each indicator vs its trailing 8 readings (|z| >= 0.5); strongest member per group; near = average of market tightness and corroboration; quarters 3-4 = average of market tightness, demand and capacity; Red above 0.4, Green below -0.1; no call with fewer than two groups holding current data; a colour change shows after two weekly runs agree."
 }
