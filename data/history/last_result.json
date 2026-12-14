@@ -5,24 +5,31 @@
     "vote": -1,
     "driver": "spot_ddr4",
     "members": [
-     "spot_ddr4"
+     "spot_ddr4",
+     "mu_dio"
     ]
    },
    "demand": {
-    "vote": null,
-    "driver": null,
-    "members": []
+    "vote": 1,
+    "driver": "hyper_capex",
+    "members": [
+     "hyper_capex"
+    ]
    },
    "capacity": {
-    "vote": null,
-    "driver": null,
-    "members": []
+    "vote": -1,
+    "driver": "equip_rev",
+    "members": [
+     "mu_capex",
+     "equip_rev"
+    ]
    },
    "corroboration": {
     "vote": -1,
     "driver": "nanya_rev",
     "members": [
      "nanya_rev",
+     "mu_gm",
      "eq_mu",
      "eq_skh"
     ]
@@ -33,7 +40,7 @@
    "composite": -1.0,
    "state": "Green",
    "confidence": "Medium",
-   "agreement": 100,
+   "agreement": 67,
    "groups_used": [
     "tightness",
     "corroboration"
@@ -41,24 +48,34 @@
    "raw_state": "Green",
    "pending": null,
    "likely": {
-    "n": 0
+    "n": 15,
+    "median": -17.6,
+    "p25": -31.4,
+    "p75": 5.0,
+    "min": -40.0,
+    "max": 69.0
    }
   },
   "far": {
    "horizon": "quarters 3-4",
-   "composite": null,
-   "state": null,
-   "confidence": "Low",
-   "agreement": null,
+   "composite": -0.33,
+   "state": "Green",
+   "confidence": "High",
+   "agreement": 75,
    "groups_used": [
     "tightness",
     "demand",
     "capacity"
    ],
-   "raw_state": null,
+   "raw_state": "Green",
    "pending": null,
    "likely": {
-    "n": 0
+    "n": 15,
+    "median": 8.2,
+    "p25": -15.3,
+    "p75": 21.9,
+    "min": -40.0,
+    "max": 33.4
    }
   }
  },
@@ -68,24 +85,31 @@
     "vote": -1,
     "driver": "spot_wafer",
     "members": [
-     "spot_wafer"
+     "spot_wafer",
+     "mu_dio"
     ]
    },
    "demand": {
-    "vote": null,
-    "driver": null,
-    "members": []
+    "vote": 1,
+    "driver": "hyper_capex",
+    "members": [
+     "hyper_capex"
+    ]
    },
    "capacity": {
-    "vote": null,
-    "driver": null,
-    "members": []
+    "vote": -1,
+    "driver": "equip_rev",
+    "members": [
+     "mu_capex",
+     "equip_rev"
+    ]
    },
    "corroboration": {
     "vote": 1,
-    "driver": "phison_rev",
+    "driver": "mu_gm",
     "members": [
      "phison_rev",
+     "mu_gm",
      "eq_mu"
     ]
    }
@@ -103,29 +127,34 @@
    "raw_state": "Amber",
    "pending": null,
    "likely": {
-    "n": 1,
-    "median": 24.3,
-    "p25": 24.3,
-    "p75": 24.3,
-    "min": 24.3,
+    "n": 3,
+    "median": -28.2,
+    "p25": -31.3,
+    "p75": -1.9,
+    "min": -34.4,
     "max": 24.3
    }
   },
   "far": {
    "horizon": "quarters 3-4",
-   "composite": null,
-   "state": null,
-   "confidence": "Low",
-   "agreement": null,
+   "composite": -0.33,
+   "state": "Green",
+   "confidence": "High",
+   "agreement": 75,
    "groups_used": [
     "tightness",
     "demand",
     "capacity"
    ],
-   "raw_state": null,
+   "raw_state": "Green",
    "pending": null,
    "likely": {
-    "n": 0
+    "n": 9,
+    "median": 1.4,
+    "p25": -28.2,
+    "p75": 25.6,
+    "min": -34.4,
+    "max": 41.6
    }
   }
  }

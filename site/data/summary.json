@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-14T18:13:01+00:00",
+ "generated": "2026-12-14T18:24:21+00:00",
  "run_date": "2026-12-14",
- "input_bytes": 6585,
+ "input_bytes": 7043,
  "attempts": [
   {
    "model": "gemini-3.6-flash",
@@ -9,30 +9,30 @@
   },
   {
    "model": "gemini-3.1-flash-lite",
-   "tokens": 3436,
+   "tokens": 3806,
    "missing_fields": [],
    "numbers_not_in_data": []
   }
  ],
  "model": "gemini-3.1-flash-lite",
- "tokens": 3436,
+ "tokens": 3806,
  "source": "gemini",
  "note": null,
  "text": {
-  "headline": "Memory Market Update: DRAM Signals Green While NAND Remains Amber",
-  "summary": "DRAM procurement faces downward cost pressure as market indicators shift to Green for the next one to two quarters. NAND remains in an Amber state, indicating mixed or moderating upward cost pressure. No data is currently available to provide a signal for quarters three and four for either product.",
-  "dram": "The DRAM outlook is Green, pointing to flat or downward cost pressure for buyers in the next one to two quarters. This assessment is based on current market tightness and corroboration indicators.",
-  "nand": "The NAND outlook is Amber, suggesting mixed or moderating upward cost pressure for the next one to two quarters. This state reflects conflicting signals between spot market tightness and corroboration data.",
-  "likely_scenario": "For DRAM, the evidence is thin as there are no past quarters in this state to provide a historical range. For NAND, the likely range is 24.3% based on one past quarter in this state; this is what happened after similar readings in the past, not a promise.",
+  "headline": "Memory Market Update: DRAM and NAND Outlook Remains Favorable for Procurement",
+  "summary": "DRAM and NAND markets currently show Green signals for the near and far horizons, indicating flat to downward cost pressure for buyers. Procurement teams should note that while demand remains strong, capacity and market tightness indicators are currently exerting downward pressure on pricing. These signals reflect a shift toward more favorable conditions for buyers compared to previous quarters.",
+  "dram": "DRAM is Green for both the next one to two quarters and quarters three and four, pointing to flat or declining costs. Buyers should delay non-urgent buys, use spot, and avoid long-term price floors.",
+  "nand": "NAND is Amber for the next one to two quarters and Green for quarters three and four, signaling mixed to downward cost pressure. Procurement should stagger purchases and hedge to manage potential volatility.",
+  "likely_scenario": "For DRAM in the near term, the median price change from past quarters in this state is -17.6% across 15 quarters. For NAND in the near term, the median is -28.2% across 3 quarters, though the evidence is thin. These ranges represent historical outcomes after similar readings and are not a promise of future performance.",
   "watch": [
-   "DDR4 8Gb spot price: 40.2 $ per chip (2026-12-14), key indicator of DRAM market tightness.",
-   "512Gb TLC NAND wafer spot price: 10.1 $ per 512Gb (2026-12-07), primary driver of NAND market tightness.",
-   "Phison revenue, three months, year on year: 348.4 % YoY (2026-11-30), critical for corroborating NAND market direction."
+   "DDR4 8Gb spot price: 40.2 $ per chip (2026-12-14), indicates market tightness direction.",
+   "512Gb TLC NAND wafer spot price: 10.1 $ per 512Gb (2026-12-07), key driver for NAND market tightness.",
+   "Chip-equipment makers' revenue growth (trailing four quarters): 24.1 % YoY (2026-09-30), signals capacity cycle expansion."
   ],
   "procurement": [
    "DRAM: delay non-urgent buys, use spot, and avoid long-term price floors",
    "NAND: stagger purchases and hedge"
   ],
-  "caveats": "Data for quarters three and four is unavailable as fewer than two signal groups have current data. Several financial and operational data sources, including those for Micron and major hyperscalers, failed to report this week."
+  "caveats": "The NAND near-term state is based on thin evidence with fewer than 5 past quarters in this state. No data gaps were reported for this week's pipeline."
  }
 }

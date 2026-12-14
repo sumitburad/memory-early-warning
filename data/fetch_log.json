@@ -1,5 +1,5 @@
 {
- "started": "2026-12-14T18:12:55+00:00",
+ "started": "2026-12-14T18:24:11+00:00",
  "dram_spot": {
   "ok": true,
   "rows": 19,
@@ -98,40 +98,67 @@
   ]
  },
  "edgar_MU": {
-  "ok": false,
-  "error": "skipped: set the repository variable SEC_USER_AGENT to a name and contact email; the SEC refuses requests without one"
+  "ok": true,
+  "facts": 1130,
+  "latest_period_end": "2026-09-03",
+  "latest_filed": "2026-10-09",
+  "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json"
  },
  "edgar_MSFT": {
-  "ok": false,
-  "error": "skipped: set the repository variable SEC_USER_AGENT to a name and contact email; the SEC refuses requests without one"
+  "ok": true,
+  "facts": 232,
+  "latest_period_end": "2026-09-30",
+  "latest_filed": "2026-10-28",
+  "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json"
  },
  "edgar_GOOGL": {
-  "ok": false,
-  "error": "skipped: set the repository variable SEC_USER_AGENT to a name and contact email; the SEC refuses requests without one"
+  "ok": true,
+  "facts": 124,
+  "latest_period_end": "2026-09-30",
+  "latest_filed": "2026-10-29",
+  "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json"
  },
  "edgar_AMZN": {
-  "ok": false,
-  "error": "skipped: set the repository variable SEC_USER_AGENT to a name and contact email; the SEC refuses requests without one"
+  "ok": true,
+  "facts": 310,
+  "latest_period_end": "2026-09-30",
+  "latest_filed": "2026-10-30",
+  "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001018724.json"
  },
  "edgar_META": {
-  "ok": false,
-  "error": "skipped: set the repository variable SEC_USER_AGENT to a name and contact email; the SEC refuses requests without one"
+  "ok": true,
+  "facts": 130,
+  "latest_period_end": "2026-09-30",
+  "latest_filed": "2026-10-22",
+  "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json"
  },
  "edgar_ORCL": {
-  "ok": false,
-  "error": "skipped: set the repository variable SEC_USER_AGENT to a name and contact email; the SEC refuses requests without one"
+  "ok": true,
+  "facts": 137,
+  "latest_period_end": "2026-08-31",
+  "latest_filed": "2026-09-11",
+  "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001341439.json"
  },
  "edgar_AMAT": {
-  "ok": false,
-  "error": "skipped: set the repository variable SEC_USER_AGENT to a name and contact email; the SEC refuses requests without one"
+  "ok": true,
+  "facts": 323,
+  "latest_period_end": "2026-10-25",
+  "latest_filed": "2026-12-11",
+  "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json"
  },
  "edgar_LRCX": {
-  "ok": false,
-  "error": "skipped: set the repository variable SEC_USER_AGENT to a name and contact email; the SEC refuses requests without one"
+  "ok": true,
+  "facts": 210,
+  "latest_period_end": "2026-09-27",
+  "latest_filed": "2026-10-22",
+  "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000707549.json"
  },
  "edgar_KLAC": {
-  "ok": false,
-  "error": "skipped: set the repository variable SEC_USER_AGENT to a name and contact email; the SEC refuses requests without one"
+  "ok": true,
+  "facts": 304,
+  "latest_period_end": "2026-09-30",
+  "latest_filed": "2026-10-29",
+  "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000319201.json"
  },
  "taiwan_2408": {
   "ok": true,
@@ -158,5 +185,5 @@
   "weeks": 784,
   "latest": "2026-12-14"
  },
- "finished": "2026-12-14T18:13:00+00:00"
+ "finished": "2026-12-14T18:24:20+00:00"
 }
