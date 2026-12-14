@@ -65,7 +65,7 @@ Rules:
 - likely_scenario: for each product and horizon, state the likely range from past quarters in the same state (median, middle half, number of quarters) and say plainly it is what happened after similar readings in the past, not a promise. If the number of quarters is under 5, say the evidence is thin.
 - watch: the 3 indicators whose change would most likely flip a state, each written as "<indicator name>: <latest value> <unit> (<as_of>), <why it matters in a few words>".
 - procurement: one line per product using suggested_action_near_term.
-- caveats: one or two sentences on data gaps, failed sources, pending state changes or thin backtests in DATA.
+- caveats: one or two sentences on data gaps, failed sources, pending state changes or thin backtests in DATA. Failed sources are ones this pipeline could not fetch this week; never say a company failed to report.
 - Plain English, no hype, no investment advice, no mention of any company's internal views.
 Return one JSON object with string fields headline (max 20 words), summary (3 sentences), dram (2-3 sentences), nand (2-3 sentences), likely_scenario (2-4 sentences), caveats, and list-of-string fields watch and procurement.
 

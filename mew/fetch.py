@@ -105,9 +105,14 @@ EDGAR_FIELDS = ["concept", "start", "end", "val", "filed", "form", "accn"]
 
 
 def fetch_edgar(log):
-    # The SEC asks every automated client to name itself and a contact. Set the repository variable SEC_USER_AGENT
-    # to "Your Name your@email.com" to use your own contact instead of the repository's GitHub no-reply address.
-    ua = os.getenv("SEC_USER_AGENT") or "memory-early-warning github.com/sumitburad/memory-early-warning sumitburad@users.noreply.github.com"
+    # The SEC blocks automated clients that do not declare a name and a real contact email (a GitHub no-reply
+    # address is refused). Set the repository variable SEC_USER_AGENT to "Your Name your@email.com".
+    ua = (os.getenv("SEC_USER_AGENT") or "").strip()
+    if "@" not in ua:
+        for ticker in COMPANIES:
+            log["edgar_" + ticker] = {"ok": False, "error": "skipped: set the repository variable SEC_USER_AGENT to a name and "
+                                                            "contact email; the SEC refuses requests without one"}
+        return
     for ticker, (cik, concepts) in COMPANIES.items():
         try:
             url = f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json"
