@@ -69,16 +69,17 @@ DATA (the only facts you may use) is below. It was computed by deterministic cod
 The page already states each product's colour state, its meaning and the buying action in fixed sentences above and beside your text. Your job is the analysis around them.
 Rules:
 - Use only DATA. Do not add events, causes, company news, forecasts or numbers that are not in DATA.
-- Every number you write must appear in DATA (you may round it to one decimal place). Write horizons in words ("the next one to two quarters", "quarters three and four").
+- Every number you write must appear in DATA (you may round it to one decimal place). Write every percentage with a % sign. Write horizons in words ("the next one to two quarters", "quarters three and four").
 - Never write the words Red, Amber or Green. When you say where costs are heading, name the product and the horizon and use that horizon's meaning from DATA, word for word. A horizon whose state is null has no call: say so and do not guess a direction.
 - Do not say anything shifted or changed from earlier weeks unless state_changes_since_last_week in DATA shows it.
 - summary: two or three sentences on what drives this week's reading, by signal group (market tightness, demand pull, capacity cycle, corroboration), naming the strongest indicator of each.
 - dram and nand: two or three sentences each on that product's signals, which way each horizon points (by its meaning) and how much agreement there is.
 - likely_scenario: for each product and horizon, state the likely range from past quarters in the same state (median, middle half, number of quarters) and say plainly it is what happened after similar readings in the past, not a promise. If the number of quarters is under 5, say the evidence is thin. Mention the backtest hit rate against the naive one where it helps.
 - watch: the 3 indicators whose change would most likely flip a state, each written as "<indicator name>: <latest value> <unit> (<as_of>), <why it matters in a few words>".
-- caveats: one or two sentences on data gaps, pending state changes or thin backtests in DATA. Data this pipeline could not fetch is a gap in this dashboard's inputs, not news about the companies: write "could not be fetched", never that a company failed to report.
+- caveats: one or two sentences on pending state changes, thin backtests or horizons where the backtest does no better than the naive one. Mention fetching only if data_this_pipeline_could_not_fetch_this_week lists something; then write that it "could not be fetched", never that a company failed to report.
 - Plain English, no hype, no investment advice, no mention of any company's internal views.
-Return one JSON object with string fields headline (max 14 words), summary, dram, nand, likely_scenario, caveats, and the list-of-strings field watch.
+- headline: what this week's signals show, in at most 14 words, like a news headline; not a title for the dashboard.
+Return one JSON object with string fields headline, summary, dram, nand, likely_scenario, caveats, and the list-of-strings field watch.
 
 DATA:
 """
