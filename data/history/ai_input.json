@@ -339,13 +339,13 @@
     "NAND"
    ],
    "group": "Corroboration",
-   "latest": 770.33,
+   "latest": 773.2801,
    "unit": "$",
    "as_of": "2026-12-14",
-   "z_vs_trailing_8": 0.27,
+   "z_vs_trailing_8": 0.3,
    "vote": 0,
    "stale": false,
-   "change_vs_4_readings_ago_pct": 29.6
+   "change_vs_4_readings_ago_pct": 30.1
   },
   {
    "name": "SK hynix share price",
