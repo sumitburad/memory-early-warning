@@ -90,12 +90,15 @@ def weekly(series):
     return [wk[k] for k in sorted(wk)]
 
 
-def spread_series(spot, contract):
+def spread_series(spot, contract, tol_days=7):
+    """Spot premium over contract, in %, at each monthly contract print, against the spot reading nearest that
+    print (within tol_days). Never pairs this week's spot with an old contract price."""
     out = []
-    for d, a, v in spot:
-        c = [cv for cd, ca, cv in contract if cd <= d]
-        if c and c[-1]:
-            out.append((d, a, round((v / c[-1] - 1) * 100, 2)))
+    for cd, ca, cv in contract:
+        near = [(abs((d - cd).days), d, a, v) for d, a, v in spot if abs((d - cd).days) <= tol_days]
+        if near and cv:
+            _, d, a, v = min(near)
+            out.append((cd, max(a, ca), round((v / cv - 1) * 100, 2)))
     return out
 
 
@@ -241,7 +244,6 @@ SRC = {
     "tf_dram_spot": ("TrendForce DRAM spot price board", "https://www.trendforce.com/price/dram/dram_spot"),
     "tf_dram_contract": ("TrendForce DRAM contract price board", "https://www.trendforce.com/price/dram/dram_contract"),
     "tf_wafer_spot": ("TrendForce NAND wafer spot price board", "https://www.trendforce.com/price/flash/wafer_spot"),
-    "tf_flash_contract": ("TrendForce NAND Flash contract price board", "https://www.trendforce.com/price/flash/flash_contract"),
     "nwfella": ("TrendForce weekly spot updates, as compiled by nwfella/memory-price-index (MIT)", "https://github.com/nwfella/memory-price-index"),
     "sec_mu": ("Micron 10-Q and 10-K filings (SEC XBRL)", "https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json"),
     "sec_hyper": ("Microsoft, Alphabet, Amazon, Meta and Oracle filings (SEC XBRL)", "https://www.sec.gov/edgar/search/"),
@@ -271,7 +273,6 @@ def build_indicators(as_of):
     ddr5 = weekly(board_series("dram_spot", lambda i: i.startswith("DDR5 16Gb (2Gx8) 4800/5600") or i.startswith("DDR5 16G (2Gx8) 4800/5600")))
     wafer = weekly(merge(seed_spot("spot_nand_wafer_512gb_tlc"), board_series("wafer_spot", lambda i: i.strip() == "512Gb TLC")))
     c_ddr4 = board_series("dram_contract", lambda i: i.replace(" ", "").startswith("DDR48Gb1Gx8"))
-    c_nand = board_series("flash_contract", lambda i: "512Gb" in i and "TLC" in i)
     gm, dio, mu_capex = micron(as_of)
     hyper = group_ttm_yoy(["MSFT", "GOOGL", "AMZN", "META", "ORCL"], CAPEX, as_of)
     equip = group_ttm_yoy(["AMAT", "LRCX", "KLAC"], REV, as_of)
@@ -279,9 +280,8 @@ def build_indicators(as_of):
         # id, name, products, group, direction, unit, series, source, frequency
         ("spot_ddr5", "DDR5 16Gb spot price", ["DRAM"], "tightness", 1, "$ per chip", ddr5, "tf_dram_spot", "weekly"),
         ("spot_ddr4", "DDR4 8Gb spot price", ["DRAM"], "tightness", 1, "$ per chip", ddr4, "tf_dram_spot", "weekly"),
-        ("spread_ddr4", "DDR4 8Gb spot premium over contract", ["DRAM"], "tightness", 1, "%", spread_series(ddr4, c_ddr4), "tf_dram_contract", "weekly"),
+        ("spread_ddr4", "DDR4 8Gb spot premium over the month's contract price", ["DRAM"], "tightness", 1, "%", spread_series(ddr4, c_ddr4), "tf_dram_contract", "monthly"),
         ("spot_wafer", "512Gb TLC NAND wafer spot price", ["NAND"], "tightness", 1, "$ per 512Gb", wafer, "tf_wafer_spot", "weekly"),
-        ("spread_nand", "512Gb TLC wafer spot premium over contract", ["NAND"], "tightness", 1, "%", spread_series(wafer, c_nand), "tf_flash_contract", "weekly"),
         ("mu_dio", "Micron inventory days", ["DRAM", "NAND"], "tightness", -1, "days", dio, "sec_mu", "quarterly"),
         ("hyper_capex", "Hyperscaler capex growth (trailing four quarters)", ["DRAM", "NAND"], "demand", 1, "% YoY", hyper, "sec_hyper", "quarterly"),
         ("mu_capex", "Micron capex growth (trailing four quarters)", ["DRAM", "NAND"], "capacity", -1, "% YoY", mu_capex, "sec_mu", "quarterly"),
@@ -351,30 +351,19 @@ def score(ind, product):
 
 # ---------------------------------------------------------------- contract price history (the outcome)
 def contract_history():
+    """The outcome: TrendForce's published quarterly contract price changes, from data/seed/contract_quarterly.csv.
+    Each new quarter is added there by hand, with its source link, once TrendForce publishes it; git keeps every edit.
+    Where only TrendForce's forecast for a quarter was ever published, basis says "forecast" and the backtest reports
+    its hit rate with and without those quarters."""
     rows = read_csv(path("seed", "contract_quarterly.csv"))
     out = {"DRAM": {}, "NAND": {}}
     for r in rows:
         out[r["product"]][r["quarter"]] = {"qoq": float(r["qoq_pct"]), "basis": r["basis"], "source_url": r["source_url"].split(" ")[0]}
-    # Quarters after the seed come from the contract boards: quarterly average of the monthly prints, QoQ.
-    for product, board, match in (("DRAM", "dram_contract", lambda i: i.replace(" ", "").startswith("DDR48Gb1Gx8")),
-                                  ("NAND", "flash_contract", lambda i: "512Gb" in i and "TLC" in i)):
-        months = {}
-        for d, _, v in board_series(board, match):
-            months[(d.year, d.month)] = v
-        qavg = {}
-        for (y, m), v in months.items():
-            qavg.setdefault(f"{y}Q{(m - 1) // 3 + 1}", []).append(v)
-        qavg = {q: sum(v) / len(v) for q, v in qavg.items() if len(v) == 3}
-        for q in sorted(qavg):
-            p = add_quarters(q, -1)
-            if p in qavg and q not in out[product]:
-                out[product][q] = {"qoq": round((qavg[q] / qavg[p] - 1) * 100, 1), "basis": "board average",
-                                   "source_url": BOARD_URL[board]}
     return out
 
 
-BOARD_URL = {"dram_contract": "https://www.trendforce.com/price/dram/dram_contract",
-             "flash_contract": "https://www.trendforce.com/price/flash/flash_contract"}
+def uses_forecast(hist, q, a, b):
+    return any((hist.get(add_quarters(q, k)) or {}).get("basis") == "forecast" for k in range(a, b + 1))
 
 
 def realized(hist, q, a, b):
@@ -412,7 +401,8 @@ def backtest(hist):
                          "near": s["near"]["composite"], "near_state": s["near"]["state"],
                          "far": s["far"]["composite"], "far_state": s["far"]["state"],
                          "last_qoq": h.get(q, {}).get("qoq"),
-                         "realized_near": realized(h, q, 1, 2), "realized_far": realized(h, q, 3, 4)})
+                         "realized_near": realized(h, q, 1, 2), "realized_far": realized(h, q, 3, 4),
+                         "near_uses_forecast": uses_forecast(h, q, 1, 2), "far_uses_forecast": uses_forecast(h, q, 3, 4)})
         q = add_quarters(q, 1)
     summary = {}
     for product in ("DRAM", "NAND"):
@@ -425,6 +415,8 @@ def backtest(hist):
             hit = sum(1 for r in calls if (r[hz] > 0) == (r["realized_" + hz] > 0))
             pers = [r for r in calls if r["last_qoq"] is not None]
             phit = sum(1 for r in pers if abs(r["last_qoq"]) >= 2 and (r["last_qoq"] > 0) == (r["realized_" + hz] > 0))
+            act = [r for r in calls if not r[hz + "_uses_forecast"]]
+            ahit = sum(1 for r in act if (r[hz] > 0) == (r["realized_" + hz] > 0))
             by_state = {}
             for stt in ("Red", "Amber", "Green"):
                 v = [r["realized_" + hz] for r in scored if r[hz + "_state"] == stt]
@@ -434,6 +426,7 @@ def backtest(hist):
                                     "calls": len(calls), "hits": hit,
                                     "hit_rate": round(hit / len(calls) * 100) if calls else None,
                                     "persistence_hit_rate": round(phit / len(pers) * 100) if pers else None,
+                                    "calls_on_actuals": len(act), "hit_rate_on_actuals": round(ahit / len(act) * 100) if act else None,
                                     "by_state": by_state}
     return rows, summary
 

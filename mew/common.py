@@ -1,6 +1,7 @@
 """Shared paths and helpers. No AI anywhere in fetch, store, score or forecast."""
 import csv
 import datetime as dt
+import re
 import json
 import os
 import time
@@ -72,17 +73,20 @@ def today():
 
 
 def num(x):
-    """Parse a number from a cell such as '▲ 24.06 %', '1,234.5' or '-'. None if there is none."""
+    """Parse a number from a cell such as '▲ 24.06 %', '▼ 0.70 %', '-▼ -1.52 %', '1,234.5' or '-'. None if there is none."""
     if x is None:
         return None
     if isinstance(x, (int, float)):
         return float(x)
-    s = str(x).replace(",", "").replace("%", "").replace("▲", "").replace("▼", "-").replace("—", "")
-    s = "".join(s.split())
+    s = str(x).replace(",", "").replace("%", "").replace("—", "").replace("−", "-")
+    down = "▼" in s
+    s = "".join(s.replace("▼", "").replace("▲", "").split())
+    s = re.sub(r"^[-+]{2,}", lambda m: "-" if "-" in m.group(0) else "", s)
     try:
-        return float(s)
+        v = float(s)
     except ValueError:
         return None
+    return -abs(v) if down else v
 
 
 def quarter_of(d):

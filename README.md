@@ -20,12 +20,12 @@ Every stored data point is in this repository, and git history keeps every week'
 
 | Group | Indicators | Source |
 |---|---|---|
-| Market tightness | DDR5 16Gb and DDR4 8Gb spot, DDR4 spot premium over contract, 512Gb TLC wafer spot, NAND spot premium over contract, Micron inventory days | TrendForce price boards, SEC filings |
+| Market tightness | DDR5 16Gb and DDR4 8Gb spot, DDR4 spot premium over the month's contract price, 512Gb TLC wafer spot, Micron inventory days | TrendForce price boards, SEC filings |
 | Demand pull | Hyperscaler capex growth (Microsoft, Alphabet, Amazon, Meta, Oracle) | SEC filings |
 | Capacity cycle | Micron capex growth, chip-equipment makers' revenue growth (Applied Materials, Lam Research, KLA) | SEC filings |
 | Corroboration | Nanya and Phison monthly revenue, Micron gross margin, Micron and SK hynix share prices | TWSE/TPEx via FinMind, SEC, Yahoo Finance |
 
-Signals with no free data (HBM allocation, fab utilisation, foundry price letters, paid PC trackers) and anything judgement-based are left out.
+Signals with no free data (HBM allocation, fab utilisation, TLC NAND contract prices, paid PC trackers) and anything judgement-based are left out.
 
 ## Method
 
@@ -35,14 +35,16 @@ Signals with no free data (HBM allocation, fab utilisation, foundry price letter
 4. Above +0.4 is Red (strong upward cost pressure), below -0.1 Green, between Amber. A reading older than about two of its own periods does not vote, and with fewer than two groups holding current data there is no call. A move between colours shows only after two weekly runs agree.
 5. The same calculation is replayed at every quarter end since 2016, using only data published by then. The "likely range" is what contract prices did after past quarters in the same state.
 
-The outcome series is TrendForce's published quarterly contract price changes (midpoint of each published range; quarters without a published figure are left blank), then quarterly averages of the monthly contract board.
+The outcome series is TrendForce's published quarterly contract price changes (midpoint of each published range; quarters without a published figure are left blank), in `data/seed/contract_quarterly.csv`. For some past quarters TrendForce only ever published its forecast; those rows say `forecast`, and the backtest reports its hit rate with and without them.
+
+Once a quarter, when TrendForce publishes the next quarter's figures, add one row per product to that file with the source link. That is the only manual step, and git history records it.
 
 ## Setup (once)
 
 1. Make the repository public (Settings > General > Danger zone > Change visibility). It holds only code and public data. GitHub Pages needs a public repository on the free plan.
 2. Turn on Pages: Settings > Pages > Source: GitHub Actions.
 3. Add the Gemini key: Settings > Secrets and variables > Actions > New repository secret, name `GEMINI_API_KEY`.
-   Optional variables: `GEMINI_MODEL` (default `gemini-3.6-flash`), `GEMINI_BACKUP_MODEL` (default `gemini-3.1-flash-lite`), `SEC_USER_AGENT` (a name and email, if the SEC asks for one).
+   Optional variables: `GEMINI_MODEL` (default `gemini-3.6-flash`), `GEMINI_BACKUP_MODEL` (default `gemini-3.1-flash-lite`), `SEC_USER_AGENT` (your name and email; the SEC asks automated clients for a contact, and without it the repository's GitHub no-reply address is sent).
 4. Run it once: Actions > Weekly memory price update > Run workflow.
 
 Without the Gemini key everything still runs; the note is then a plain template.

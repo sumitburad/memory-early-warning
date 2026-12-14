@@ -26,6 +26,10 @@ def board_html(rows, stamp, with_headers):
 
 
 def test_parser():
+    from mew.common import num
+    for cell, want in {"-▼ -1.52 %": -1.52, "▼ 0.70 %": -0.7, "▲ 5.77 %": 5.77, "1,234.5": 1234.5, "—": None,
+                       "DDR4 8Gb (1Gx8) 3200": None, "0.00 %": 0.0}.items():
+        assert num(cell) == want, (cell, num(cell), want)
     from mew.fetch import parse_board
     rows = [("DDR5 16Gb (2Gx8) 4800/5600", 54.833, -1.79), ("DDR4 8Gb (1Gx8) 3200", 40.321, -0.7), ("GDDR6 8Gb", 12.562, 0.0)]
     for hdr in (True, False):

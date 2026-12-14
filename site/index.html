@@ -58,14 +58,14 @@
 
   <section class="panel">
     <h2>Contract prices, change by quarter</h2>
-    <p class="hint">The outcome the signals try to anticipate: TrendForce's published quarterly contract price changes (midpoint of each published range), then quarterly averages of the monthly contract board.</p>
+    <p class="hint">The outcome the signals try to anticipate: TrendForce's published quarterly contract price changes (midpoint of each published range). For some past quarters TrendForce only ever published its forecast; those are marked, and the backtest shows the hit rate without them ("Actuals only", with the number of calls).</p>
     <div class="chart"><canvas id="c-contract" aria-label="Quarterly contract price change"></canvas></div>
   </section>
 
   <section class="panel">
     <h2>How well did this work before?</h2>
     <p class="hint">The same rules replayed at every quarter end since 2016, using only data published by then, against what contract prices did next. "Naive" assumes the last quarter's direction repeats. Moves under 3% count as flat and are left out.</p>
-    <div class="tablewrap"><table id="bt"><thead><tr><th>Product</th><th>Horizon</th><th class="n">Calls</th><th class="n">Hit rate</th><th class="n">Naive</th><th>After Red</th><th>After Amber</th><th>After Green</th></tr></thead><tbody></tbody></table></div>
+    <div class="tablewrap"><table id="bt"><thead><tr><th>Product</th><th>Horizon</th><th class="n">Calls</th><th class="n">Hit rate</th><th class="n">Naive</th><th class="n">Actuals only</th><th>After Red</th><th>After Amber</th><th>After Green</th></tr></thead><tbody></tbody></table></div>
     <p class="hint">"After" columns: median contract price change over that horizon following past quarters in each state, with the middle half and the number of quarters. Spot and contract-board signals only start in October 2025, so the replay rests on the other signals.</p>
   </section>
 
@@ -74,7 +74,7 @@
     <ol class="steps">
       <li>Every Monday a GitHub Actions job fetches public data with plain Python: TrendForce spot and contract price boards, Micron and hyperscaler filings from the SEC, Taiwanese memory makers' monthly revenue, and share prices. No AI is used to collect, store, score or forecast.</li>
       <li>Each indicator gets a vote: up, down or neutral, from its latest reading against its own last eight readings.</li>
-      <li>Correlated indicators share a group and the group takes its strongest vote: market tightness (spot prices, spot premium over contract, supplier inventory days), demand pull (hyperscaler capex), capacity cycle (memory and chip-equipment spending, which adds supply later) and corroboration (memory makers' revenue, gross margin, share prices).</li>
+      <li>Correlated indicators share a group and the group takes its strongest vote: market tightness (spot prices, DDR4 spot premium over the month's contract price, supplier inventory days), demand pull (hyperscaler capex), capacity cycle (memory and chip-equipment spending, which adds supply later) and corroboration (memory makers' revenue, gross margin, share prices).</li>
       <li>Next one to two quarters = average of market tightness and corroboration. Quarters three and four = average of market tightness, demand pull and capacity. Above +0.4 is Red, below −0.1 Green, between is Amber. Old readings do not vote, and with fewer than two groups holding current data there is no call. A change of colour shows only after two weekly runs agree.</li>
       <li>The likely range is not a forecast someone chose: it is what contract prices did after past quarters in the same state.</li>
       <li>Only then does an AI model (Google Gemini) see the aggregated numbers, a few kilobytes, and write the note. Any number in its reply that is not in those figures gets the reply rejected, and a plain template note is used instead.</li>

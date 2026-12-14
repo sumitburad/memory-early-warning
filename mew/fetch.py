@@ -19,7 +19,6 @@ BOARDS = {
     "dram_spot": "https://www.trendforce.com/price/dram/dram_spot",
     "dram_contract": "https://www.trendforce.com/price/dram/dram_contract",
     "wafer_spot": "https://www.trendforce.com/price/flash/wafer_spot",
-    "flash_contract": "https://www.trendforce.com/price/flash/flash_contract",
 }
 BOARD_FIELDS = ["fetched", "as_of", "table", "item", "avg", "change_pct", "high", "low", "headers", "cells", "source_url"]
 STAMP = re.compile(r"Last\s+Update\s*:?\s*(?:<[^>]*>\s*)*([0-9]{4}-[0-9]{2}-[0-9]{2}(?:\s+[0-9]{1,2}:[0-9]{2})?)", re.I)
@@ -27,9 +26,10 @@ STAMP = re.compile(r"Last\s+Update\s*:?\s*(?:<[^>]*>\s*)*([0-9]{4}-[0-9]{2}-[0-9
 
 def _cell_text(td):
     t = td.get_text(" ", strip=True)
-    cls = " ".join(c for el in [td, *td.find_all(True)] for c in (el.get("class") or []))
-    if re.search(r"(fall|down|minus)", cls, re.I) and re.search(r"[0-9]", t) and not t.strip().startswith("-"):
-        t = "-" + t  # arrows drawn as icons: take the sign from the icon's class
+    classes = [c for el in [td, *td.find_all(True)] for c in (el.get("class") or [])]
+    falling = any(re.match(r"(fall|down|minus)([-_]|$)", c, re.I) for c in classes)
+    if falling and re.search(r"[0-9]", t) and "▼" not in t:
+        t = "▼ " + t  # arrow drawn as an icon: mark the fall so num() reads it as negative
     return t
 
 
@@ -105,7 +105,9 @@ EDGAR_FIELDS = ["concept", "start", "end", "val", "filed", "form", "accn"]
 
 
 def fetch_edgar(log):
-    ua = os.getenv("SEC_USER_AGENT") or "memory-early-warning research (github.com/sumitburad/memory-early-warning)"
+    # The SEC asks every automated client to name itself and a contact. Set the repository variable SEC_USER_AGENT
+    # to "Your Name your@email.com" to use your own contact instead of the repository's GitHub no-reply address.
+    ua = os.getenv("SEC_USER_AGENT") or "memory-early-warning github.com/sumitburad/memory-early-warning sumitburad@users.noreply.github.com"
     for ticker, (cik, concepts) in COMPANIES.items():
         try:
             url = f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json"
@@ -125,7 +127,8 @@ def fetch_edgar(log):
             log["edgar_" + ticker] = {"ok": True, "facts": len(rows), "latest_period_end": last,
                                       "latest_filed": max(r["filed"] for r in rows), "source_url": url}
         except Exception as e:  # noqa: BLE001
-            log["edgar_" + ticker] = {"ok": False, "error": str(e)[:300]}
+            body = re.sub(r"<[^>]+>", " ", getattr(getattr(e, "response", None), "text", "") or "")
+            log["edgar_" + ticker] = {"ok": False, "error": (str(e)[:200] + " | " + " ".join(body.split())[:160]).strip(" |")}
 
 
 # ---------------------------------------------------------------- Taiwan memory makers' monthly revenue (FinMind open data)

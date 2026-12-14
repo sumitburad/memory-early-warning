@@ -22,15 +22,18 @@ ACTION = {"Red": "buy ahead and lock in allocation", "Amber": "stagger purchases
 def compact(latest):
     """The aggregated numbers the AI may use, and nothing else."""
     prods = {}
+    names = {i["id"]: i["name"] for i in latest["indicators"]}
     for p, r in latest["products"].items():
         prods[p] = {
             hz: {k: r[hz].get(k) for k in ("horizon", "composite", "state", "raw_state", "pending", "confidence", "agreement")}
             | {"likely_range_from_past_quarters_in_this_state": r[hz].get("likely"),
                "backtest_hit_rate_pct": latest["backtest"][p][hz]["hit_rate"],
                "backtest_naive_hit_rate_pct": latest["backtest"][p][hz]["persistence_hit_rate"],
-               "backtest_calls": latest["backtest"][p][hz]["calls"]}
+               "backtest_calls": latest["backtest"][p][hz]["calls"],
+               "backtest_hit_rate_on_published_actuals_only_pct": latest["backtest"][p][hz].get("hit_rate_on_actuals"),
+               "backtest_calls_on_published_actuals_only": latest["backtest"][p][hz].get("calls_on_actuals")}
             for hz in ("near", "far")}
-        prods[p]["groups"] = {latest["method"]["group_names"][g]: {"vote": v["vote"], "strongest_indicator": v["driver"]}
+        prods[p]["groups"] = {latest["method"]["group_names"][g]: {"vote": v["vote"], "strongest_indicator": names.get(v["driver"])}
                               for g, v in r["groups"].items()}
         prods[p]["suggested_action_near_term"] = ACTION.get(r["near"]["state"])
         prods[p]["recent_contract_price_change_pct_by_quarter"] = [r[:2] for r in latest["contract_history"][p][-4:]]
@@ -38,7 +41,7 @@ def compact(latest):
     for i in latest["indicators"]:
         h = [v for _, v in i["history"]]
         prev = h[-5] if len(h) >= 5 else None
-        inds.append({"id": i["id"], "name": i["name"], "products": i["products"],
+        inds.append({"name": i["name"], "products": i["products"],
                      "group": latest["method"]["group_names"][i["group"]], "latest": i["latest"], "unit": i["unit"],
                      "as_of": i["as_of"], "z_vs_trailing_8": i["z"], "vote": i["vote"], "stale": i.get("stale"),
                      "change_vs_4_readings_ago_pct": round((h[-1] / prev - 1) * 100, 1) if prev not in (None, 0) and h else None})
@@ -60,7 +63,7 @@ Rules:
 - "Red" means strong upward cost pressure, "Amber" rising but moderating or mixed, "Green" flat to down. Say which way each state points for buyers.
 - A null state means no call: fewer than two signal groups had current data. Say so plainly and do not guess a direction.
 - likely_scenario: for each product and horizon, state the likely range from past quarters in the same state (median, middle half, number of quarters) and say plainly it is what happened after similar readings in the past, not a promise. If the number of quarters is under 5, say the evidence is thin.
-- watch: the 3 indicators whose change would most likely flip a state, by name, with their latest value.
+- watch: the 3 indicators whose change would most likely flip a state, each written as "<indicator name>: <latest value> <unit> (<as_of>), <why it matters in a few words>".
 - procurement: one line per product using suggested_action_near_term.
 - caveats: one or two sentences on data gaps, failed sources, pending state changes or thin backtests in DATA.
 - Plain English, no hype, no investment advice, no mention of any company's internal views.

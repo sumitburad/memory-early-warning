@@ -84,7 +84,8 @@
         const b = latest.backtest[p][hz];
         const r = el('tr');
         r.append(el('td', null, p), el('td', null, HZ[hz]), el('td', 'n', b.calls), el('td', 'n', b.hit_rate == null ? '—' : b.hit_rate + '%'),
-          el('td', 'n', b.persistence_hit_rate == null ? '—' : b.persistence_hit_rate + '%'));
+          el('td', 'n', b.persistence_hit_rate == null ? '—' : b.persistence_hit_rate + '%'),
+          el('td', 'n', b.hit_rate_on_actuals == null ? '—' : b.hit_rate_on_actuals + '% (' + b.calls_on_actuals + ')'));
         for (const st of ['Red', 'Amber', 'Green']) {
           const x = b.by_state[st];
           r.append(el('td', null, x && x.n ? sgn(x.median) + '% (' + sgn(x.p25) + ' to ' + sgn(x.p75) + ', n=' + x.n + ')' : '—'));
