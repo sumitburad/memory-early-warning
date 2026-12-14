@@ -1,0 +1,81 @@
+"""Offline checks: board parsing, degraded runs, and the AI number guard. Run: python -m tests.test_offline"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def run(mod, data, site, extra_env=None):
+    env = dict(os.environ, MEW_DATA=data, MEW_SITE_DATA=site, **(extra_env or {}))
+    env.pop("GEMINI_API_KEY", None) if not (extra_env or {}).get("GEMINI_API_KEY") else None
+    r = subprocess.run([sys.executable, "-m", mod], cwd=ROOT, env=env, capture_output=True, text=True)
+    assert r.returncode == 0, f"{mod} failed:\n{r.stdout[-2000:]}\n{r.stderr[-3000:]}"
+    return r.stdout
+
+
+def board_html(rows, stamp, with_headers):
+    th = ("<thead><tr><th>Item</th><th>Daily High</th><th>Daily Low</th><th>Session High</th><th>Session Low</th>"
+          "<th>Session Average</th><th>Session Change</th></tr></thead>") if with_headers else ""
+    trs = "".join(f"<tr><td>{n}</td><td>{v*1.1:.3f}</td><td>{v*.9:.3f}</td><td>{v*1.05:.3f}</td><td>{v*.95:.3f}</td><td>{v:.3f}</td>"
+                  f"<td><span class=\"trend {'fall' if c < 0 else 'rise'}-trend\">{abs(c):.2f} %</span></td></tr>" for n, v, c in rows)
+    return f"<p>Last Update {stamp} (GMT+8)</p><table>{th}<tbody>{trs}</tbody></table>"
+
+
+def test_parser():
+    from mew.fetch import parse_board
+    rows = [("DDR5 16Gb (2Gx8) 4800/5600", 54.833, -1.79), ("DDR4 8Gb (1Gx8) 3200", 40.321, -0.7), ("GDDR6 8Gb", 12.562, 0.0)]
+    for hdr in (True, False):
+        out = parse_board(board_html(rows, "2026-12-11 18:10", hdr), "u", "2026-12-14")
+        got = {r["item"]: (r["avg"], r["change_pct"], r["as_of"]) for r in out}
+        assert got["DDR4 8Gb (1Gx8) 3200"] == (40.321, -0.7, "2026-12-11 18:10"), got
+        assert got["DDR5 16Gb (2Gx8) 4800/5600"][1] == -1.79 and got["GDDR6 8Gb"][1] == 0.0, got
+    print("parser ok")
+
+
+def test_degraded(tmp):
+    """Seed only (every live source failed), then seed plus one board reading: both must publish a page."""
+    for name, boards in (("seed_only", False), ("first_run", True)):
+        data, site = os.path.join(tmp, name, "data"), os.path.join(tmp, name, "site")
+        shutil.copytree(os.path.join(ROOT, "data", "seed"), os.path.join(data, "seed"))
+        os.makedirs(site)
+        if boards:
+            from mew import fetch
+            from mew.common import write_csv
+            html = board_html([("DDR5 16Gb (2Gx8) 4800/5600", 54.833, -1.79), ("DDR4 8Gb (1Gx8) 3200", 40.321, -0.7)], "2026-12-11 18:10", False)
+            os.makedirs(os.path.join(data, "boards"))
+            write_csv(os.path.join(data, "boards", "dram_spot.csv"), fetch.parse_board(html, fetch.BOARDS["dram_spot"], "2026-12-14"), fetch.BOARD_FIELDS)
+        json.dump({"dram_spot": {"ok": boards}, "edgar_MU": {"ok": False, "error": "HTTP 403"}}, open(os.path.join(data, "fetch_log.json"), "w"))
+        run("mew.model", data, site)
+        run("mew.summarize", data, site)
+        latest = json.load(open(os.path.join(site, "latest.json")))
+        summary = json.load(open(os.path.join(site, "summary.json")))
+        # only one signal group has data, so there must be no call rather than a colour
+        assert all(v[h]["state"] is None for v in latest["products"].values() for h in ("near", "far")), latest["products"]
+        assert summary["source"] == "template" and "no call" in summary["text"]["headline"], summary["text"]
+        print(name, "ok:", {p: (v["near"]["state"], v["far"]["state"]) for p, v in latest["products"].items()},
+              "| indicators voting:", sum(1 for i in latest["indicators"] if i.get("vote")))
+
+
+def test_ai_guard():
+    """A reply with a number that is not in the data must be rejected; a clean reply must pass."""
+    from mew import summarize as s
+    data = {"x": 12.5, "y": [3, -40.2]}
+    good = {"headline": "DRAM Amber", "summary": "Up 12.5% then -40.2%", "dram": "", "nand": "", "likely_scenario": "",
+            "watch": [], "procurement": [], "caveats": ""}
+    bad = dict(good, summary="Prices could rise 27.3% next quarter")
+    assert not s.bad_numbers(good, s.numbers_in(data)), s.bad_numbers(good, s.numbers_in(data))
+    assert s.bad_numbers(bad, s.numbers_in(data)) == ["27.3"] or "27.3" in s.bad_numbers(bad, s.numbers_in(data)), s.bad_numbers(bad, s.numbers_in(data))
+    print("AI number guard ok")
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, ROOT)
+    test_parser()
+    test_ai_guard()
+    with tempfile.TemporaryDirectory() as tmp:
+        test_degraded(tmp)
+    print("all offline tests passed")

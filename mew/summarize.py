@@ -47,7 +47,8 @@ def compact(latest):
             "failed_sources_this_week": failed,
             "method": "Votes from each indicator vs its trailing 8 readings (|z| >= 0.5); strongest member per group; "
                       "near = average of market tightness and corroboration; quarters 3-4 = average of market tightness, demand and capacity; "
-                      "Red above 0.4, Green below -0.1; states change after two weekly runs agree."}
+                      "Red above 0.4, Green below -0.1; no call with fewer than two groups holding current data; "
+                      "a colour change shows after two weekly runs agree."}
 
 
 PROMPT = """You write the weekly note for a public memory-price early-warning dashboard read by PC and notebook procurement and finance teams.
@@ -57,6 +58,7 @@ Rules:
 - Use only DATA. Do not add events, causes, company news, forecasts or numbers that are not in DATA.
 - Every number you write must appear in DATA (you may round it to one decimal place). Write horizons in words ("the next one to two quarters", "quarters three and four").
 - "Red" means strong upward cost pressure, "Amber" rising but moderating or mixed, "Green" flat to down. Say which way each state points for buyers.
+- A null state means no call: fewer than two signal groups had current data. Say so plainly and do not guess a direction.
 - likely_scenario: for each product and horizon, state the likely range from past quarters in the same state (median, middle half, number of quarters) and say plainly it is what happened after similar readings in the past, not a promise. If the number of quarters is under 5, say the evidence is thin.
 - watch: the 3 indicators whose change would most likely flip a state, by name, with their latest value.
 - procurement: one line per product using suggested_action_near_term.
@@ -124,15 +126,17 @@ def template(data):
     def line(p):
         r = data["products"][p]
         n, f = r["near"], r["far"]
-        return (f"{p}: {n['state']} for the next one to two quarters (composite {n['composite']}, {n['confidence'].lower()} confidence) "
-                f"and {f['state']} for quarters three and four (composite {f['composite']}).")
+        if not n["state"] and not f["state"]:
+            return f"{p}: no call this week; too few signal groups have current data."
+        return (f"{p}: {n['state'] or 'no call'} for the next one to two quarters (composite {n['composite']}, {n['confidence'].lower()} confidence) "
+                f"and {f['state'] or 'no call'} for quarters three and four (composite {f['composite']}).")
     def likely(p, hz):
         l = data["products"][p][hz]["likely_range_from_past_quarters_in_this_state"] or {}
         if not l.get("n"):
             return f"{p} {hz}: no past quarters in this state to compare with."
         return (f"{p} {'next one to two quarters' if hz == 'near' else 'quarters three and four'}: after past quarters in the same state, "
                 f"contract prices moved a median of {l['median']}% (middle half {l['p25']}% to {l['p75']}%, {l['n']} quarters).")
-    states = {p: data["products"][p]["near"]["state"] for p in data["products"]}
+    states = {p: data["products"][p]["near"]["state"] or "no call" for p in data["products"]}
     return {
         "headline": f"DRAM {states.get('DRAM')}, NAND {states.get('NAND')} for the next one to two quarters",
         "summary": " ".join(line(p) for p in data["products"]),

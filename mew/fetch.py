@@ -27,7 +27,7 @@ STAMP = re.compile(r"Last\s+Update\s*:?\s*(?:<[^>]*>\s*)*([0-9]{4}-[0-9]{2}-[0-9
 
 def _cell_text(td):
     t = td.get_text(" ", strip=True)
-    cls = " ".join(td.get("class") or []) + " " + " ".join(i.get("class", [""])[0] if i.get("class") else "" for i in td.find_all(True))
+    cls = " ".join(c for el in [td, *td.find_all(True)] for c in (el.get("class") or []))
     if re.search(r"(fall|down|minus)", cls, re.I) and re.search(r"[0-9]", t) and not t.strip().startswith("-"):
         t = "-" + t  # arrows drawn as icons: take the sign from the icon's class
     return t

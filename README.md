@@ -32,7 +32,7 @@ Signals with no free data (HBM allocation, fab utilisation, foundry price letter
 1. Each indicator's latest reading is compared with its own last eight readings. z of +0.5 or more is an up vote, -0.5 or less a down vote. The vote is flipped where a rise points to lower prices later (inventory days, capex, equipment revenue).
 2. Each group takes the vote of its strongest member, so one underlying move is not counted several times.
 3. Next 1-2 quarters = average of market tightness and corroboration. Quarters 3-4 = average of market tightness, demand pull and capacity.
-4. Above +0.4 is Red (strong upward cost pressure), below -0.1 Green, between Amber. A state changes only after two weekly runs agree.
+4. Above +0.4 is Red (strong upward cost pressure), below -0.1 Green, between Amber. A reading older than about two of its own periods does not vote, and with fewer than two groups holding current data there is no call. A move between colours shows only after two weekly runs agree.
 5. The same calculation is replayed at every quarter end since 2016, using only data published by then. The "likely range" is what contract prices did after past quarters in the same state.
 
 The outcome series is TrendForce's published quarterly contract price changes (midpoint of each published range; quarters without a published figure are left blank), then quarterly averages of the monthly contract board.

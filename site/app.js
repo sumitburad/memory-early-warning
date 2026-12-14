@@ -6,7 +6,7 @@
   const sgn = (v, dp = 1) => (v == null || isNaN(v) ? '—' : (v > 0 ? '+' : '') + fmt(v, dp));
   const safeUrl = (u) => (/^https:\/\//.test(u || '') ? u : null);
   const HZ = { near: 'Next 1–2 quarters', far: 'Quarters 3–4' };
-  const MEANING = { Red: 'strong upward cost pressure', Amber: 'rising but moderating, or mixed', Green: 'flat to down' };
+  const MEANING = { Red: 'strong upward cost pressure', Amber: 'rising but moderating, or mixed', Green: 'flat to down', 'No call': 'fewer than two signal groups have current data' };
   let latest = null;
   let product = 'DRAM';
 
@@ -16,8 +16,8 @@
     for (const p of ['DRAM', 'NAND']) {
       for (const hz of ['near', 'far']) {
         const r = latest.products[p][hz];
-        const st = r.state || 'n/a';
-        const c = el('div', 'card ' + st.toLowerCase());
+        const st = r.state || 'No call';
+        const c = el('div', 'card ' + (r.state ? st.toLowerCase() : 'nocall'));
         c.append(el('div', 'label', p + ' · ' + HZ[hz]));
         c.append(el('div', 'state', st));
         c.append(el('div', null, MEANING[st] || 'not enough data'));

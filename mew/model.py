@@ -4,12 +4,14 @@ Method (from the early-warning design note, simplified to signals with free data
 1. Every indicator is compared with its own trailing 8 observations: z = (latest - mean) / standard deviation.
    z >= +0.5 is an up vote, z <= -0.5 a down vote, anything between is neutral. The vote is then multiplied by
    the indicator's direction (+1 if a rise points to higher memory prices, -1 if it points to lower prices).
+   A reading older than about two of its own periods (21 days weekly, 75 monthly, 200 quarterly) does not vote.
 2. Correlated indicators sit in one group and the group takes the vote of its strongest member (largest |z|),
    so one underlying move is not counted three times.
 3. Near term (next 1-2 quarters) = average of the market-tightness and corroboration groups.
    Further out (quarters 3-4) = average of the market-tightness, demand and capacity groups.
 4. Composite above +0.4 is Red (strong upward cost pressure), -0.1 to +0.4 Amber, below -0.1 Green.
-   A state changes on the page only after two weekly runs in a row agree.
+   With fewer than two groups holding current data there is no call. A move between colours shows on the
+   page only after two weekly runs in a row agree.
 5. The same calculation is replayed at every past quarter end with only the data published by then, and compared
    with what contract prices did next. The likely range shown for today is what followed past quarters in the
    same state.
@@ -307,9 +309,12 @@ def build_indicators(as_of):
             stale = (as_of - s[-1][0]).days > limit
             rec.update(mean8=round(mu, 3), z=round(z, 2), stale=stale)
             raw = 1 if z >= THR else -1 if z <= -THR else 0
-            rec["vote"] = 0 if stale else raw * direction
+            rec["vote"] = None if stale else raw * direction
         out[iid] = rec
     return out
+
+
+MIN_GROUPS = 2
 
 
 def state_of(c):
@@ -330,7 +335,8 @@ def score(ind, product):
     res = {"groups": groups}
     for name, gl, label in (("near", NEAR, "next 1-2 quarters"), ("far", FAR, "quarters 3-4")):
         votes = [groups[g]["vote"] for g in gl if groups[g]["vote"] is not None]
-        comp = round(sum(votes) / len(votes), 2) if votes else None
+        # no call unless at least two of the horizon's groups have current data
+        comp = round(sum(votes) / len(votes), 2) if len(votes) >= MIN_GROUPS else None
         member_votes = [ind[m]["vote"] for g in gl for m in groups[g]["members"] if ind[m]["vote"]]
         if comp is None or comp == 0 or not member_votes:
             conf = "Low"
@@ -443,13 +449,13 @@ def confirm_states(result, run_date):
     for product, res in result.items():
         for hz in ("near", "far"):
             mine = [r for r in rows if r["product"] == product and r["horizon"] == hz]
-            raw = res[hz]["state"]
-            shown = raw
-            pending = None
+            raw = res[hz]["state"]  # None = no call (too few groups with current data)
+            shown, pending = raw, None
             if mine:
-                prev = mine[-1]
-                if raw != prev["state"] and raw != prev["raw_state"]:
-                    shown, pending = prev["state"], raw
+                prev_shown, prev_raw = mine[-1]["state"] or None, mine[-1]["raw_state"] or None
+                # a move between two colours waits for a second run; "no call" shows at once
+                if raw and prev_shown and raw != prev_shown and raw != prev_raw:
+                    shown, pending = prev_shown, raw
             res[hz]["raw_state"] = raw
             res[hz]["state"] = shown
             res[hz]["pending"] = pending
