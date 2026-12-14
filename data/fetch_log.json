@@ -1,5 +1,5 @@
 {
- "started": "2026-12-14T17:57:30+00:00",
+ "started": "2026-12-14T18:12:55+00:00",
  "dram_spot": {
   "ok": true,
   "rows": 19,
@@ -99,39 +99,39 @@
  },
  "edgar_MU": {
   "ok": false,
-  "error": "403 Client Error: Forbidden for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json | SEC.gov | Your Request Originates from an Undeclared Automated Tool html {height: 100%} body {height: 100%; margin:0; padding:0;} #header {background-color:#003"
+  "error": "skipped: set the repository variable SEC_USER_AGENT to a name and contact email; the SEC refuses requests without one"
  },
  "edgar_MSFT": {
   "ok": false,
-  "error": "403 Client Error: Forbidden for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json | SEC.gov | Your Request Originates from an Undeclared Automated Tool html {height: 100%} body {height: 100%; margin:0; padding:0;} #header {background-color:#003"
+  "error": "skipped: set the repository variable SEC_USER_AGENT to a name and contact email; the SEC refuses requests without one"
  },
  "edgar_GOOGL": {
   "ok": false,
-  "error": "403 Client Error: Forbidden for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json | SEC.gov | Your Request Originates from an Undeclared Automated Tool html {height: 100%} body {height: 100%; margin:0; padding:0;} #header {background-color:#003"
+  "error": "skipped: set the repository variable SEC_USER_AGENT to a name and contact email; the SEC refuses requests without one"
  },
  "edgar_AMZN": {
   "ok": false,
-  "error": "403 Client Error: Forbidden for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001018724.json | SEC.gov | Your Request Originates from an Undeclared Automated Tool html {height: 100%} body {height: 100%; margin:0; padding:0;} #header {background-color:#003"
+  "error": "skipped: set the repository variable SEC_USER_AGENT to a name and contact email; the SEC refuses requests without one"
  },
  "edgar_META": {
   "ok": false,
-  "error": "403 Client Error: Forbidden for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json | SEC.gov | Your Request Originates from an Undeclared Automated Tool html {height: 100%} body {height: 100%; margin:0; padding:0;} #header {background-color:#003"
+  "error": "skipped: set the repository variable SEC_USER_AGENT to a name and contact email; the SEC refuses requests without one"
  },
  "edgar_ORCL": {
   "ok": false,
-  "error": "403 Client Error: Forbidden for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001341439.json | SEC.gov | Your Request Originates from an Undeclared Automated Tool html {height: 100%} body {height: 100%; margin:0; padding:0;} #header {background-color:#003"
+  "error": "skipped: set the repository variable SEC_USER_AGENT to a name and contact email; the SEC refuses requests without one"
  },
  "edgar_AMAT": {
   "ok": false,
-  "error": "403 Client Error: Forbidden for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json | SEC.gov | Your Request Originates from an Undeclared Automated Tool html {height: 100%} body {height: 100%; margin:0; padding:0;} #header {background-color:#003"
+  "error": "skipped: set the repository variable SEC_USER_AGENT to a name and contact email; the SEC refuses requests without one"
  },
  "edgar_LRCX": {
   "ok": false,
-  "error": "403 Client Error: Forbidden for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000707549.json | SEC.gov | Your Request Originates from an Undeclared Automated Tool html {height: 100%} body {height: 100%; margin:0; padding:0;} #header {background-color:#003"
+  "error": "skipped: set the repository variable SEC_USER_AGENT to a name and contact email; the SEC refuses requests without one"
  },
  "edgar_KLAC": {
   "ok": false,
-  "error": "403 Client Error: Forbidden for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000319201.json | SEC.gov | Your Request Originates from an Undeclared Automated Tool html {height: 100%} body {height: 100%; margin:0; padding:0;} #header {background-color:#003"
+  "error": "skipped: set the repository variable SEC_USER_AGENT to a name and contact email; the SEC refuses requests without one"
  },
  "taiwan_2408": {
   "ok": true,
@@ -158,5 +158,5 @@
   "weeks": 784,
   "latest": "2026-12-14"
  },
- "finished": "2026-12-14T18:02:11+00:00"
+ "finished": "2026-12-14T18:13:00+00:00"
 }
