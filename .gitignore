@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+data/**/*.tmp
+site/data/*.tmp
+tests/out/

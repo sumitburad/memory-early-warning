@@ -1,0 +1,75 @@
+product,quarter,qoq_pct,low_pct,high_pct,basis,note,publisher,source_url
+DRAM,2016Q3,6,4,8,forecast,,TrendForce,https://press.trendforce.com/press/20160705-2542.html
+DRAM,2016Q4,30,,,actual,"PC DRAM modules, >30%",TrendForce,https://www.trendforce.com/presscenter/news/20170214-9652.html
+DRAM,2017Q1,30,,,actual,"PC DRAM modules, at least 30%",TrendForce,https://www.trendforce.com/presscenter/news/20170518-9752.html
+DRAM,2017Q2,12,,,actual,PC DRAM,TrendForce,https://www.trendforce.com/research/category/DRAM?page=141
+DRAM,2017Q3,5,,,forecast,Overall DRAM ASP,TrendForce,https://www.trendforce.com/presscenter/news/20170626-9781.html
+DRAM,2017Q4,10,,,forecast,Average across DRAM,DRAMeXchange,https://dramexchange.com/WeeklyResearch/Post/2/4828.html
+DRAM,2018Q1,5,,,actual,PC DRAM; other applications +3-6%,I-Connect007 (TrendForce),https://iconnect007.com/article/109904/pc-drams-contract-price-up-by-around-5-in-1q18/109907/ein
+DRAM,2018Q2,3,,,actual,Most DRAM products,I-Connect007 (TrendForce),https://iconnect007.com//article/112670/dram-market-again-saw-record-high-revenue-in-2q18/112673/ein
+DRAM,2018Q3,1.5,1,2,actual,PC and server DRAM,TrendForce,https://www.trendforce.com/presscenter/news/20180816-10039.html
+DRAM,2018Q4,-8,-10,-7,estimate,"Overall DRAM ASP, nearly 8%",TrendForce,https://www.trendforce.com/presscenter/news/20181204-10078.html
+DRAM,2019Q1,-20,,,forecast,"Overall, nearly 20%",TrendForce,https://www.trendforce.com/presscenter/news/20190115-10093.html
+DRAM,2019Q2,-25,,,forecast,Nearly 25% for the quarter,I-Connect007 (TrendForce),https://iconnect007.com/article/117485/dram-quotes-continue-to-fall-in-2q/117488/ein
+DRAM,2019Q3,-20,,,actual,Industry-wide ASP,TrendForce,https://www.trendforce.com/presscenter/news/20191118-10198.html
+DRAM,2019Q4,-5,,,estimate,,TrendForce,https://trendforce.com/presscenter/news/20191111-10197.html
+DRAM,2020Q1,2.5,0,5,actual,Overall ASP,Evertiq (TrendForce),https://evertiq.com/news/48246
+DRAM,2020Q2,10,,,actual,"Overall ASP, about 10%",TrendForce,https://www.trendforce.com/presscenter/news/20200819-10443.html
+DRAM,2020Q4,-7.5,-10,-5,actual,,TrendForce,https://www.trendforce.com/news/?p=318
+DRAM,2021Q1,5.5,3,8,actual,,TrendForce,https://www.trendforce.com/news/?p=327
+DRAM,2021Q2,15.5,13,18,forecast,,TrendForce,https://www.trendforce.com/news/?p=327
+DRAM,2021Q3,5.5,3,8,actual,PC DRAM,TrendForce,https://www.trendforce.com/news/?p=679
+DRAM,2021Q4,-5.5,-8,-3,forecast,,TrendForce,https://www.trendforce.com/news/2021/09/22/dram-prices-projected-to-decline-by-3-8-qoq-in-4q21-due-to-rising-level-of-client-inventory-says-trendforce/
+DRAM,2022Q1,-10.5,-13,-8,forecast,,TrendForce,https://www.trendforce.com/news/?p=922
+DRAM,2022Q2,-2.5,-5,0,forecast,,TrendForce,https://www.trendforce.com/news/2022/03/28/russia-ukraine-pincered-by-russian-ukrainian-war-and-inflation-dram-price-drop-forecast-to-continue-in-2q22-by-0-5-says-trendforce/
+DRAM,2022Q3,-12.5,-15,-10,actual,,TrendForce,https://trendforce.com/presscenter/news/20221116-11459.html
+DRAM,2022Q4,-20.5,-23,-18,actual,,TrendForce,https://www.trendforce.com/news/2022/11/09/4q22-dram-contract-price-drop-expanded-to-1823-also-spot-market-has-no-luck-to-escape-from-the-recession/
+DRAM,2023Q1,-20,,,actual,,TrendForce,https://trendforce.com/presscenter/news/20230328-11626.html
+DRAM,2023Q2,-15.5,-18,-13,forecast,,TrendForce,https://www.trendforce.com/presscenter/news/20230509-11667.html
+DRAM,2023Q3,-2.5,-5,0,forecast,,TrendForce,https://trendforce.com/presscenter/news/20230705-11743.html
+DRAM,2023Q4,15.5,13,18,estimate,,TrendForce,https://www.trendforce.com/presscenter/news/20231204-11942.html
+DRAM,2024Q1,15.5,13,18,actual,,TrendForce,https://trendforce.com/presscenter/news/20240119-12005.html
+DRAM,2024Q2,15.5,13,18,actual,Final adjustment,TrendForce,https://www.trendforce.com/presscenter/news/20240815-12254.html
+DRAM,2024Q3,10.5,8,13,actual,"Conventional DRAM, revised",TrendForce,https://www.trendforce.com/presscenter/news/20240815-12254.html
+DRAM,2024Q4,2.5,0,5,forecast,Conventional DRAM,TrendForce,https://www.trendforce.com/presscenter/news/20241009-12325.html
+DRAM,2025Q1,-10.5,-13,-8,forecast,Conventional DRAM,TrendForce,https://www.trendforce.com/presscenter/news/20241230-12424.html
+DRAM,2025Q2,5.5,3,8,forecast,Revised from a small decline to a rise,Investing.com (TrendForce); TrendForce,https://ng.investing.com/news/stock-market-news/trendforce-revises-2q25-pc-dram-forecast-predicts-price-stability-93CH-1842890 https://www.trendforce.com/presscenter/news/20250417-12551.html
+DRAM,2025Q3,12.5,10,15,forecast,Conventional DRAM,TrendForce,https://www.trendforce.com/presscenter/news/20250707-12633.html
+DRAM,2025Q4,47.5,45,50,forecast,"Conventional DRAM, late-quarter estimate",I-Connect007 (TrendForce),https://iconnect007.com/article/147855/global-dram-revenue-jumps-309-in-3q25/147852/ein
+DRAM,2026Q1,95.5,93,98,actual,Conventional DRAM,TrendForce,https://www.trendforce.com/presscenter/news/20260601-13070.html
+DRAM,2026Q2,60.5,58,63,estimate,Conventional DRAM,TrendForce; EE Times Japan (TrendForce),https://www.trendforce.com/presscenter/news/20260601-13070.html https://eetimes.itmedia.co.jp/ee/spv/2607/07/news074.html
+DRAM,2026Q3,15.5,13,18,forecast,Conventional DRAM,TrendForce,https://www.trendforce.com/presscenter/news/20260703-13134.html
+DRAM,2026Q4,12.5,10,15,forecast,Conventional DRAM,TrendForce (via memory-price-index repo); KitGuru (TrendForce),https://www.trendforce.com/presscenter/news/20260930-13258.html https://www.kitguru.net/?p=752853
+NAND,2017Q1,22.5,20,25,actual,,DIGITIMES (DRAMeXchange),https://apps.digitimes.com/news/a20170602VL201.html
+NAND,2017Q2,6.5,3,10,actual,Range across product lines,TrendForce,https://www.trendforce.com/presscenter/news/20170821-9834.html
+NAND,2018Q2,-17.5,-20,-15,actual,,TrendForce,https://www.trendforce.com/presscenter/news/20180816-10040.html
+NAND,2018Q3,-12.5,-15,-10,actual,,TrendForce,https://www.trendforce.com/presscenter/news/20181119-10072.html
+NAND,2018Q4,-18,-21,-18,derived,From reported supplier ASP declines,TrendForce,https://www.trendforce.com/presscenter/news/20190221-10105.html
+NAND,2019Q1,-20,,,actual,,StorageNewsletter (TrendForce),https://www.storagenewsletter.com/?p=199435
+NAND,2019Q2,-12.5,-15,-10,forecast,,StorageNewsletter (TrendForce),https://www.storagenewsletter.com/?p=199435
+NAND,2019Q4,-1.4,,,derived,Revenue +8.5% on ~10% bit growth,TrendForce,https://www.trendforce.com/presscenter/news/20200221-10225.html
+NAND,2020Q1,5,,,actual,,TrendForce,https://trendforce.com/presscenter/news/20200326-10254.html
+NAND,2020Q2,3,,,actual,,TrendForce,https://trendforce.com/presscenter/news/Semiconductors?page=67
+NAND,2020Q3,-9,,,actual,,TrendForce,https://www.trendforce.com/presscenter/news/20201126-10568.html
+NAND,2020Q4,-9,,,actual,,TrendForce,https://www.trendforce.com/presscenter/news/Semiconductors?page=94
+NAND,2021Q2,5.5,3,8,forecast,,TrendForce,https://www.trendforce.com/news/?p=327
+NAND,2021Q3,4,,,actual,,TrendForce,https://www.trendforce.com/presscenter/news/20211124-11023.html
+NAND,2021Q4,-2.5,-5,0,forecast,,TrendForce,https://www.trendforce.com/news/2021/10/20/nand-flash-prices-projected-to-enter-cyclical-downturn-in-2022-due-to-modest-demand-growth-and-competition-for-higher-layer-nand-says-trendforce/
+NAND,2022Q1,-2.3,,,actual,,TrendForce,https://www.trendforce.com/presscenter/news/20220525-11230.html
+NAND,2022Q2,6,,,actual,Contamination at Kioxia/WDC,TrendForce,https://www.trendforce.com/presscenter/news/20220525-11230.html
+NAND,2022Q3,-18.3,,,actual,,TrendForce,https://trendforce.com/presscenter/news/20221123-11467.html
+NAND,2022Q4,-22.8,,,actual,,TrendForce,https://trendforce.com/presscenter/news/20230317-11618.html
+NAND,2023Q1,-12.5,-15,-10,forecast,,TrendForce,https://www.trendforce.com/presscenter/news/20230105-11526.html
+NAND,2023Q2,-10.5,-13,-8,forecast,,TrendForce,https://www.trendforce.com/presscenter/news/20230509-11667.html
+NAND,2023Q4,10.5,8,13,forecast,,TrendForce,https://www.trendforce.com/presscenter/news/20231017-11883.html
+NAND,2024Q1,20.5,18,23,actual,,TrendForce,https://trendforce.com/presscenter/news/20240119-12005.html
+NAND,2024Q2,17.5,15,20,forecast,,I-Connect007 (TrendForce),https://iconnect007.com/article/138267/suppliers-scale-back-production-q4-nand-flash-contract-prices-projected-to-climb-813/138264/pcb
+NAND,2024Q3,6.9,,,derived,Revenue +4.8% with bits -2%,TrendForce; Blocks & Files (TrendForce),https://trendforce.com/presscenter/news/20241127-12383.html https://www.blocksandfiles.com/flash/2024/11/28/nand-flash-revenue-rises-despite-bit-shipment-decline/1603215
+NAND,2024Q4,-5.5,-8,-3,forecast,,TrendForce,https://www.trendforce.com/presscenter/news/20241015-12327.html
+NAND,2025Q1,-15,,,actual,More than 15%,TrendForce,https://www.trendforce.com/research-tags/contract-price?page=26&tab=reports
+NAND,2025Q3,7.5,5,10,forecast,,TrendForce,https://www.trendforce.com/presscenter/news/20250709-12638.html
+NAND,2025Q4,7.5,5,10,forecast,,TrendForce,https://www.trendforce.com/presscenter/news/20250925-12736.html
+NAND,2026Q1,57.5,55,60,forecast,,TrendForce,https://www.trendforce.com/presscenter/news/20260202-12911.html
+NAND,2026Q2,57.5,55,60,estimate,Reported after the quarter as 55-60% (forecast had been 70-75%),EE Times Japan (TrendForce),https://eetimes.itmedia.co.jp/ee/spv/2607/07/news074.html
+NAND,2026Q3,12.5,10,15,forecast,,TrendForce,https://www.trendforce.com/presscenter/news/20260703-13134.html
+NAND,2026Q4,10.5,8,13,forecast,Cut from +15-20%,TrendForce,https://www.trendforce.com/presscenter/news/20261119-13314.html

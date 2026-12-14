@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory price early-warning: DRAM and NAND</title>
+<meta name="description" content="Weekly early-warning signals for DRAM and NAND contract prices, built from public data with deterministic code.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Memory price early-warning</h1>
+    <p class="sub">Which way DRAM and NAND contract prices are likely to move over the next year, for PC and notebook buyers. Public data, plain code, updated every Monday.</p>
+    <p class="meta" id="meta">Loading…</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="status" aria-label="Current signals">
+    <div class="cards" id="cards"></div>
+    <p class="legend"><span class="dot red"></span>Red: strong upward cost pressure, buy ahead and lock allocation · <span class="dot amber"></span>Amber: rising but moderating or mixed, stagger buys · <span class="dot green"></span>Green: flat to down, delay and use spot</p>
+  </section>
+
+  <section id="note" class="panel">
+    <h2>This week's note</h2>
+    <p class="byline" id="note-by"></p>
+    <h3 id="note-headline"></h3>
+    <p id="note-summary"></p>
+    <div class="two">
+      <div><h4>DRAM</h4><p id="note-dram"></p></div>
+      <div><h4>NAND</h4><p id="note-nand"></p></div>
+    </div>
+    <h4>Likely scenario</h4>
+    <p id="note-likely"></p>
+    <div class="two">
+      <div><h4>What would change the view</h4><ul id="note-watch"></ul></div>
+      <div><h4>For buyers</h4><ul id="note-proc"></ul></div>
+    </div>
+    <p class="caveat" id="note-caveats"></p>
+  </section>
+
+  <section id="signals" class="panel">
+    <h2>Signals</h2>
+    <p class="hint">Each indicator is compared with its own last eight readings. A clear rise or fall (z of 0.5 or more) is a vote; the vote is flipped for indicators where a rise means lower prices later. Each group takes its strongest member, so one move is not counted twice.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab" data-p="DRAM" aria-selected="true">DRAM</button>
+      <button class="tab" data-p="NAND" aria-selected="false">NAND</button>
+    </div>
+    <div class="tablewrap"><table id="sig"><thead><tr><th>Group</th><th>Indicator</th><th class="n">Latest</th><th>As of</th><th class="n">z</th><th>Vote</th><th>Source</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="panel">
+    <h2>Spot prices, weekly</h2>
+    <p class="hint">Spot is the first public price to turn. DDR4 and DDR5 chips in dollars per chip; NAND as 512Gb TLC wafer, dollars per 512Gb.</p>
+    <div class="chart"><canvas id="c-spot" aria-label="Weekly spot prices"></canvas></div>
+  </section>
+
+  <section class="panel">
+    <h2>Contract prices, change by quarter</h2>
+    <p class="hint">The outcome the signals try to anticipate: TrendForce's published quarterly contract price changes (midpoint of each published range), then quarterly averages of the monthly contract board.</p>
+    <div class="chart"><canvas id="c-contract" aria-label="Quarterly contract price change"></canvas></div>
+  </section>
+
+  <section class="panel">
+    <h2>How well did this work before?</h2>
+    <p class="hint">The same rules replayed at every quarter end since 2016, using only data published by then, against what contract prices did next. "Naive" assumes the last quarter's direction repeats. Moves under 3% count as flat and are left out.</p>
+    <div class="tablewrap"><table id="bt"><thead><tr><th>Product</th><th>Horizon</th><th class="n">Calls</th><th class="n">Hit rate</th><th class="n">Naive</th><th>After Red</th><th>After Amber</th><th>After Green</th></tr></thead><tbody></tbody></table></div>
+    <p class="hint">"After" columns: median contract price change over that horizon following past quarters in each state, with the middle half and the number of quarters. Spot and contract-board signals only start in October 2025, so the replay rests on the other signals.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Method</h2>
+    <ol class="steps">
+      <li>Every Monday a GitHub Actions job fetches public data with plain Python: TrendForce spot and contract price boards, Micron and hyperscaler filings from the SEC, Taiwanese memory makers' monthly revenue, and share prices. No AI is used to collect, store, score or forecast.</li>
+      <li>Each indicator gets a vote: up, down or neutral, from its latest reading against its own last eight readings.</li>
+      <li>Correlated indicators share a group and the group takes its strongest vote: market tightness (spot prices, spot premium over contract, supplier inventory days), demand pull (hyperscaler capex), capacity cycle (memory and chip-equipment spending, which adds supply later) and corroboration (memory makers' revenue, gross margin, share prices).</li>
+      <li>Next one to two quarters = average of market tightness and corroboration. Quarters three and four = average of market tightness, demand pull and capacity. Above +0.4 is Red, below −0.1 Green, between is Amber. A state changes only after two weekly runs agree.</li>
+      <li>The likely range is not a forecast someone chose: it is what contract prices did after past quarters in the same state.</li>
+      <li>Only then does an AI model (Google Gemini) see the aggregated numbers, a few kilobytes, and write the note. Any number in its reply that is not in those figures gets the reply rejected, and a plain template note is used instead.</li>
+    </ol>
+    <p class="hint">Direction and pressure, not point prices. Public data only; not investment advice and not the view of any company. Code and every stored data point: <a id="repo" href="https://github.com/sumitburad/memory-early-warning">github.com/sumitburad/memory-early-warning</a>.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Data this week</h2>
+    <div class="tablewrap"><table id="fetch"><thead><tr><th>Source</th><th>Status</th><th>Detail</th></tr></thead><tbody></tbody></table></div>
+  </section>
+</main>
+<footer class="wrap foot" id="foot"></footer>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
