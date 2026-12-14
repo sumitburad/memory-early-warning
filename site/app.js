@@ -36,6 +36,7 @@
       ? 'Written by Google Gemini (' + s.model + ') from the aggregated numbers on this page; every number it used was checked against them' + (s.tokens ? ' · ' + s.tokens.toLocaleString() + ' tokens' : '') + '.'
       : 'Plain template note (no AI). ' + (s.note || '')) : '';
     $('note-headline').textContent = t.headline || '';
+    $('note-states').textContent = t.states || '';
     $('note-summary').textContent = t.summary || '';
     $('note-dram').textContent = t.dram || '';
     $('note-nand').textContent = t.nand || '';

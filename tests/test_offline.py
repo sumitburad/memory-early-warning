@@ -73,7 +73,33 @@ def test_ai_guard():
     bad = dict(good, summary="Prices could rise 27.3% next quarter")
     assert not s.bad_numbers(good, s.numbers_in(data)), s.bad_numbers(good, s.numbers_in(data))
     assert s.bad_numbers(bad, s.numbers_in(data)) == ["27.3"] or "27.3" in s.bad_numbers(bad, s.numbers_in(data)), s.bad_numbers(bad, s.numbers_in(data))
-    print("AI number guard ok")
+    assert s.colour_words({"a": "DRAM is Green", "b": ["fine", "amber light"]}) == ["amber", "green"]
+    assert s.colour_words({"a": "greenfield fabs, reduced output"}) == []
+    print("AI number and colour guards ok")
+
+
+def test_ai_loop(tmp):
+    """Run main() with a fake Gemini: a reply naming a colour must be rejected, the next clean one accepted."""
+    from mew import summarize as s
+    site = os.path.join(tmp, "ai_site"); data = os.path.join(tmp, "ai_data")
+    os.makedirs(site); shutil.copytree(os.path.join(ROOT, "data", "seed"), os.path.join(data, "seed"))
+    run("mew.model", data, site)
+    replies = iter([{"headline": "DRAM Green", "summary": "x", "dram": "x", "nand": "x", "likely_scenario": "x", "watch": [], "caveats": "x"},
+                    {"headline": "Spot prices fall", "summary": "x", "dram": "x", "nand": "x", "likely_scenario": "x", "watch": [], "caveats": "x"}])
+    s.gemini = lambda prompt, model: (next(replies), {"totalTokenCount": 10})
+    s.SITE_DATA = site
+    os.environ.update(MEW_DATA=data, GEMINI_API_KEY="test")
+    import mew.common as c
+    c.DATA = data
+    try:
+        s.main()
+    finally:
+        os.environ.pop("GEMINI_API_KEY", None)
+    out = json.load(open(os.path.join(site, "summary.json")))
+    assert out["source"] == "gemini" and out["text"]["headline"] == "Spot prices fall", out
+    assert out["attempts"][0]["colour_words"] == ["green"] and out["text"]["states"].startswith("DRAM: "), out
+    assert out["text"]["procurement"], out
+    print("AI loop ok:", out["text"]["states"][:80])
 
 
 if __name__ == "__main__":
@@ -82,4 +108,5 @@ if __name__ == "__main__":
     test_ai_guard()
     with tempfile.TemporaryDirectory() as tmp:
         test_degraded(tmp)
+        test_ai_loop(tmp)
     print("all offline tests passed")

@@ -42,3 +42,5 @@ td { border-bottom: 1px solid var(--line); padding: 6px 8px; vertical-align: top
 .steps { padding-left: 20px; } .steps li { margin: 6px 0; }
 a { color: var(--accent); }
 .foot { color: var(--muted); font-size: 12px; padding: 8px 16px 32px; }
+
+#note-states { font-weight: 600; }

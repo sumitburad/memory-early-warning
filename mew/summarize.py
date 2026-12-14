@@ -14,7 +14,9 @@ import requests
 
 from .common import SITE_DATA, path, read_json, write_json
 
-FIELDS = ["headline", "summary", "dram", "nand", "likely_scenario", "watch", "procurement", "caveats"]
+FIELDS = ["headline", "summary", "dram", "nand", "likely_scenario", "watch", "caveats"]  # written by the AI
+MEANING = {"Red": "strong upward cost pressure", "Amber": "rising but moderating, or mixed", "Green": "flat to down"}
+COLOUR = re.compile(r"\b(red|amber|green)\b", re.I)
 ACTION = {"Red": "buy ahead and lock in allocation", "Amber": "stagger purchases and hedge",
           "Green": "delay non-urgent buys, use spot, and avoid long-term price floors"}
 
@@ -26,7 +28,8 @@ def compact(latest):
     for p, r in latest["products"].items():
         prods[p] = {
             hz: {k: r[hz].get(k) for k in ("horizon", "composite", "state", "raw_state", "pending", "confidence", "agreement")}
-            | {"likely_range_from_past_quarters_in_this_state": r[hz].get("likely"),
+            | {"meaning": MEANING.get(r[hz].get("state"), "no call: fewer than two signal groups have current data"),
+               "likely_range_from_past_quarters_in_this_state": r[hz].get("likely"),
                "backtest_hit_rate_pct": latest["backtest"][p][hz]["hit_rate"],
                "backtest_naive_hit_rate_pct": latest["backtest"][p][hz]["persistence_hit_rate"],
                "backtest_calls": latest["backtest"][p][hz]["calls"],
@@ -63,17 +66,19 @@ def compact(latest):
 PROMPT = """You write the weekly note for a public memory-price early-warning dashboard read by PC and notebook procurement and finance teams.
 
 DATA (the only facts you may use) is below. It was computed by deterministic code from public data.
+The page already states each product's colour state, its meaning and the buying action in fixed sentences above and beside your text. Your job is the analysis around them.
 Rules:
 - Use only DATA. Do not add events, causes, company news, forecasts or numbers that are not in DATA.
 - Every number you write must appear in DATA (you may round it to one decimal place). Write horizons in words ("the next one to two quarters", "quarters three and four").
-- "Red" means strong upward cost pressure, "Amber" rising but moderating or mixed, "Green" flat to down. Say which way each state points for buyers.
-- A null state means no call: fewer than two signal groups had current data. Say so plainly and do not guess a direction.
-- likely_scenario: for each product and horizon, state the likely range from past quarters in the same state (median, middle half, number of quarters) and say plainly it is what happened after similar readings in the past, not a promise. If the number of quarters is under 5, say the evidence is thin.
+- Never write the words Red, Amber or Green. When you say where costs are heading, name the product and the horizon and use that horizon's meaning from DATA, word for word. A horizon whose state is null has no call: say so and do not guess a direction.
+- Do not say anything shifted or changed from earlier weeks unless state_changes_since_last_week in DATA shows it.
+- summary: two or three sentences on what drives this week's reading, by signal group (market tightness, demand pull, capacity cycle, corroboration), naming the strongest indicator of each.
+- dram and nand: two or three sentences each on that product's signals, which way each horizon points (by its meaning) and how much agreement there is.
+- likely_scenario: for each product and horizon, state the likely range from past quarters in the same state (median, middle half, number of quarters) and say plainly it is what happened after similar readings in the past, not a promise. If the number of quarters is under 5, say the evidence is thin. Mention the backtest hit rate against the naive one where it helps.
 - watch: the 3 indicators whose change would most likely flip a state, each written as "<indicator name>: <latest value> <unit> (<as_of>), <why it matters in a few words>".
-- procurement: one line per product using suggested_action_near_term.
-- caveats: one or two sentences on data gaps, failed sources, pending state changes or thin backtests in DATA. Data this pipeline could not fetch is a gap in this dashboard's inputs, not news about the companies: write "could not be fetched", never that a company failed to report.
+- caveats: one or two sentences on data gaps, pending state changes or thin backtests in DATA. Data this pipeline could not fetch is a gap in this dashboard's inputs, not news about the companies: write "could not be fetched", never that a company failed to report.
 - Plain English, no hype, no investment advice, no mention of any company's internal views.
-Return one JSON object with string fields headline (max 20 words), summary (3 sentences), dram (2-3 sentences), nand (2-3 sentences), likely_scenario (2-4 sentences), caveats, and list-of-string fields watch and procurement.
+Return one JSON object with string fields headline (max 14 words), summary, dram, nand, likely_scenario, caveats, and the list-of-strings field watch.
 
 DATA:
 """
@@ -130,6 +135,24 @@ def gemini(prompt, model):
     raise RuntimeError("Gemini stayed busy")
 
 
+def states_line(data):
+    """The colour states in fixed words, so the note can never misstate them."""
+    def one(x, label):
+        return f"{x['state']} for {label} ({MEANING[x['state']]})" if x["state"] else f"no call for {label}"
+    return " ".join(f"{p}: {one(r['near'], 'the next one to two quarters')}; {one(r['far'], 'quarters three and four')}."
+                    for p, r in data["products"].items())
+
+
+def procurement(data):
+    return [f"{p}, next one to two quarters: {r['suggested_action_near_term']}." if r["suggested_action_near_term"]
+            else f"{p}: no near-term call this week." for p, r in data["products"].items()]
+
+
+def colour_words(reply):
+    text = " ".join(" ".join(map(str, v)) if isinstance(v, list) else str(v) for v in reply.values())
+    return sorted({m.lower() for m in COLOUR.findall(text)})
+
+
 def template(data):
     """Plain sentences built from the numbers; used when no AI reply passes the checks."""
     def line(p):
@@ -153,7 +176,6 @@ def template(data):
         "likely_scenario": " ".join(likely(p, hz) for p in data["products"] for hz in ("near", "far")),
         "watch": [f"{i['name']}: {i['latest']} {i['unit']}" for i in sorted(
             [i for i in data["indicators"] if i["z_vs_trailing_8"] is not None], key=lambda i: -abs(i["z_vs_trailing_8"]))[:3]],
-        "procurement": [f"{p}: {data['products'][p]['suggested_action_near_term']}." for p in data["products"]],
         "caveats": ("Could not be fetched this week: " + "; ".join(data["data_this_pipeline_could_not_fetch_this_week"]) + "."
                     if data["data_this_pipeline_could_not_fetch_this_week"] else "All sources refreshed this week."),
     }
@@ -169,31 +191,36 @@ def main():
     reply, note = None, None
     if os.getenv("GEMINI_API_KEY"):
         prompt = PROMPT + json.dumps(data, ensure_ascii=False)
-        models = [m for m in (os.getenv("GEMINI_MODEL") or "gemini-3.6-flash", os.getenv("GEMINI_BACKUP_MODEL") or "gemini-3.1-flash-lite") if m]
+        models = [os.getenv("GEMINI_MODEL") or "gemini-3.6-flash", "gemini-3.5-flash-lite",
+                  os.getenv("GEMINI_BACKUP_MODEL") or "gemini-3.1-flash-lite"]
         for attempt in range(2):
             for model in dict.fromkeys(models):
                 try:
                     cand, usage = gemini(prompt, model)
                     missing = [k for k in FIELDS if k not in cand]
                     wrong = bad_numbers({k: cand.get(k, "") for k in FIELDS}, allowed)
+                    colours = colour_words({k: cand.get(k, "") for k in FIELDS})
                     out.setdefault("attempts", []).append({"model": model, "tokens": usage.get("totalTokenCount"),
-                                                           "missing_fields": missing, "numbers_not_in_data": wrong})
-                    if not missing and not wrong:
+                                                           "missing_fields": missing, "numbers_not_in_data": wrong,
+                                                           "colour_words": colours})
+                    if not missing and not wrong and not colours:
                         reply, out["model"], out["tokens"] = cand, model, usage.get("totalTokenCount")
                         break
                     prompt += ("\n\nYour previous answer was rejected. " + (f"Missing fields: {missing}. " if missing else "")
-                               + (f"These numbers are not in DATA: {wrong}. Remove them or use DATA's figures." if wrong else ""))
+                               + (f"These numbers are not in DATA: {wrong}. Remove them or use DATA's figures. " if wrong else "")
+                               + ("Do not write the words Red, Amber or Green; use each horizon's meaning instead." if colours else ""))
                 except Exception as e:  # noqa: BLE001
                     out.setdefault("attempts", []).append({"model": model, "error": str(e)[:200]})
             if reply:
                 break
         if not reply:
-            note = "The AI reply did not pass the number check, so this week's note is the plain template."
+            note = "No AI reply passed the checks (numbers from the data only, no colour words), so this week's note is the plain template."
     else:
         note = "No GEMINI_API_KEY secret is set, so this week's note is the plain template."
     out["source"] = "gemini" if reply else "template"
     out["note"] = note
-    out["text"] = {k: (reply or template(data)).get(k) for k in FIELDS}
+    out["text"] = {"states": states_line(data), **{k: (reply or template(data)).get(k) for k in FIELDS},
+                   "procurement": procurement(data)}
     write_json(f"{SITE_DATA}/summary.json", out)
     print(json.dumps({k: v for k, v in out.items() if k != "text"}, indent=1))
     print(out["text"]["headline"])
