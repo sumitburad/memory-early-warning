@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-14T17:50:28+00:00",
+ "generated": "2026-12-14T18:02:12+00:00",
  "run_date": "2026-12-14",
- "input_bytes": 6555,
+ "input_bytes": 6585,
  "attempts": [
   {
    "model": "gemini-3.6-flash",
@@ -9,30 +9,30 @@
   },
   {
    "model": "gemini-3.1-flash-lite",
-   "tokens": 3348,
+   "tokens": 3430,
    "missing_fields": [],
    "numbers_not_in_data": []
   }
  ],
  "model": "gemini-3.1-flash-lite",
- "tokens": 3348,
+ "tokens": 3430,
  "source": "gemini",
  "note": null,
  "text": {
-  "headline": "DRAM market signals green for buyers while NAND remains amber as procurement teams navigate mixed conditions.",
-  "summary": "DRAM is currently in a Green state, indicating flat to downward cost pressure for the next one to two quarters. NAND is in an Amber state, suggesting rising but moderated cost pressure for the same period. Quarters three and four currently have no call for either product due to insufficient data.",
-  "dram": "The DRAM market points toward lower costs for buyers in the next one to two quarters. This assessment is driven by current market tightness and corroboration indicators.",
-  "nand": "The NAND market reflects an Amber state, signaling mixed cost pressure for the next one to two quarters. This state is derived from conflicting signals between market tightness and corroboration indicators.",
-  "likely_scenario": "For NAND, the median price change in the past was 24.3% when in an Amber state, though this is based on only one quarter of evidence. For DRAM, there is no historical data for this specific state. These figures represent past occurrences and are not a promise of future performance.",
+  "headline": "Memory Market Update: DRAM Trends Green While NAND Remains Amber",
+  "summary": "DRAM procurement faces downward cost pressure as the market state shifts to Green. NAND remains in an Amber state, indicating rising but mixed cost pressure for buyers. No outlook is provided for quarters three and four for either product due to insufficient data.",
+  "dram": "DRAM is currently Green, signaling a favorable environment for buyers as cost pressures ease. Recent contract price growth has decelerated from 95.5% in 2026Q1 to 12.5% in 2026Q4.",
+  "nand": "NAND is currently Amber, reflecting mixed cost signals that warrant caution. Contract price growth has moderated from 57.5% in 2026Q2 to 10.5% in 2026Q4.",
+  "likely_scenario": "For NAND, the current Amber state has a median past quarterly change of 24.3%. This is based on only one quarter of data, so the evidence is thin and should not be viewed as a promise. DRAM has no historical data for the current state to provide a range.",
   "watch": [
-   "spot_ddr4: 40.2",
-   "spot_wafer: 10.1",
-   "nanya_rev: 461.4"
+   "DDR4 8Gb spot price: 40.2 $ per chip (2026-12-14), indicates DRAM market tightness",
+   "512Gb TLC NAND wafer spot price: 10.1 $ per 512Gb (2026-12-07), indicates NAND market tightness",
+   "Nanya Technology revenue: 461.4 % YoY (2026-11-30), provides corroboration for DRAM trends"
   ],
   "procurement": [
    "DRAM: delay non-urgent buys, use spot, and avoid long-term price floors",
    "NAND: stagger purchases and hedge"
   ],
-  "caveats": "The far horizon for both products has no call due to a lack of current data. Additionally, multiple data sources including several major company filings failed this week."
+  "caveats": "The outlook for quarters three and four is null for both products because fewer than two signal groups had current data. Several financial data sources, including Micron and major hyperscalers, failed to report this week."
  }
 }

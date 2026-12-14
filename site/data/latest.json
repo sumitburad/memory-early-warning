@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T17:50:27+00:00",
+ "generated": "2026-12-14T18:02:11+00:00",
  "run_date": "2026-12-14",
  "method": {
   "trailing_observations": 8,
@@ -382,46 +382,26 @@
   },
   {
    "id": "spread_ddr4",
-   "name": "DDR4 8Gb spot premium over contract",
+   "name": "DDR4 8Gb spot premium over the month's contract price",
    "products": [
     "DRAM"
    ],
    "group": "tightness",
    "direction": 1,
    "unit": "%",
-   "frequency": "weekly",
+   "frequency": "monthly",
    "source": "TrendForce DRAM contract price board",
    "source_url": "https://www.trendforce.com/price/dram/dram_contract",
-   "n": 6,
-   "latest": 46.3,
-   "as_of": "2026-12-14",
+   "n": 1,
+   "latest": 71.05,
+   "as_of": "2026-10-30",
    "mean8": null,
    "z": null,
    "vote": null,
    "history": [
     [
-     "2026-11-03",
-     70.25
-    ],
-    [
-     "2026-11-17",
-     60.91
-    ],
-    [
-     "2026-11-24",
-     57.53
-    ],
-    [
-     "2026-12-01",
-     52.95
-    ],
-    [
-     "2026-12-08",
-     48.36
-    ],
-    [
-     "2026-12-14",
-     46.3
+     "2026-10-30",
+     71.05
     ]
    ]
   },
@@ -612,31 +592,6 @@
     [
      "2026-12-07",
      10.069
-    ]
-   ]
-  },
-  {
-   "id": "spread_nand",
-   "name": "512Gb TLC wafer spot premium over contract",
-   "products": [
-    "NAND"
-   ],
-   "group": "tightness",
-   "direction": 1,
-   "unit": "%",
-   "frequency": "weekly",
-   "source": "TrendForce NAND Flash contract price board",
-   "source_url": "https://www.trendforce.com/price/flash/flash_contract",
-   "n": 1,
-   "latest": 0.0,
-   "as_of": "2026-12-07",
-   "mean8": null,
-   "z": null,
-   "vote": null,
-   "history": [
-    [
-     "2026-12-07",
-     0.0
     ]
    ]
   },
@@ -2083,10 +2038,10 @@
    "source": "Micron share price (weekly close)",
    "source_url": "https://finance.yahoo.com/quote/MU",
    "n": 784,
-   "latest": 772.69,
+   "latest": 768.74,
    "as_of": "2026-12-14",
    "mean8": 744.486,
-   "z": 0.29,
+   "z": 0.25,
    "vote": 0,
    "stale": false,
    "history": [
@@ -2144,7 +2099,7 @@
     ],
     [
      "2024-02-26",
-     94.3668
+     94.3667
     ],
     [
      "2024-03-04",
@@ -2440,7 +2395,7 @@
     ],
     [
      "2025-07-28",
-     104.6954
+     104.6955
     ],
     [
      "2025-08-04",
@@ -2464,11 +2419,11 @@
     ],
     [
      "2025-09-08",
-     156.9533
+     156.9534
     ],
     [
      "2025-09-15",
-     162.4437
+     162.4436
     ],
     [
      "2025-09-22",
@@ -2488,11 +2443,11 @@
     ],
     [
      "2025-10-20",
-     218.7716
+     218.7715
     ],
     [
      "2025-10-27",
-     223.5162
+     223.5161
     ],
     [
      "2025-11-03",
@@ -2504,7 +2459,7 @@
     ],
     [
      "2025-11-17",
-     207.1348
+     207.1347
     ],
     [
      "2025-11-24",
@@ -2516,11 +2471,11 @@
     ],
     [
      "2025-12-08",
-     240.8665
+     240.8664
     ],
     [
      "2025-12-15",
-     265.6183
+     265.6184
     ],
     [
      "2025-12-22",
@@ -2552,7 +2507,7 @@
     ],
     [
      "2026-02-09",
-     411.3592
+     411.3591
     ],
     [
      "2026-02-16",
@@ -2580,11 +2535,11 @@
     ],
     [
      "2026-03-30",
-     366.126
+     366.1261
     ],
     [
      "2026-04-06",
-     420.4592
+     420.4591
     ],
     [
      "2026-04-13",
@@ -2600,7 +2555,7 @@
     ],
     [
      "2026-05-04",
-     746.5776
+     746.5777
     ],
     [
      "2026-05-11",
@@ -2616,7 +2571,7 @@
     ],
     [
      "2026-06-01",
-     863.7412
+     863.7411
     ],
     [
      "2026-06-08",
@@ -2624,11 +2579,11 @@
     ],
     [
      "2026-06-15",
-     1133.6371
+     1133.6372
     ],
     [
      "2026-06-22",
-     1131.9778
+     1131.9777
     ],
     [
      "2026-06-29",
@@ -2728,7 +2683,7 @@
     ],
     [
      "2026-12-14",
-     772.69
+     768.74
     ]
    ]
   },
@@ -2754,15 +2709,15 @@
    "history": [
     [
      "2023-11-20",
-     123162.3906
+     123162.375
     ],
     [
      "2023-11-27",
-     127588.5234
+     127588.5312
     ],
     [
      "2023-12-04",
-     122681.2734
+     122681.2812
     ],
     [
      "2023-12-11",
@@ -2770,19 +2725,19 @@
     ],
     [
      "2023-12-18",
-     135286.2031
+     135286.1719
     ],
     [
      "2023-12-25",
-     136442.6562
+     136442.6875
     ],
     [
      "2024-01-01",
-     132585.6406
+     132585.6562
     ],
     [
      "2024-01-08",
-     129307.1562
+     129307.1406
     ],
     [
      "2024-01-15",
@@ -2798,23 +2753,23 @@
     ],
     [
      "2024-02-05",
-     137696.2031
+     137696.2188
     ],
     [
      "2024-02-12",
-     141553.2344
+     141553.25
     ],
     [
      "2024-02-19",
-     155631.4062
+     155631.4219
     ],
     [
      "2024-02-26",
-     150617.2656
+     150617.2969
     ],
     [
      "2024-03-04",
-     165756.1406
+     165756.1719
     ],
     [
      "2024-03-11",
@@ -2822,15 +2777,15 @@
     ],
     [
      "2024-03-18",
-     163731.2188
+     163731.2031
     ],
     [
      "2024-03-25",
-     176752.0625
+     176752.0781
     ],
     [
      "2024-04-01",
-     176558.8906
+     176558.9062
     ],
     [
      "2024-04-08",
@@ -2838,7 +2793,7 @@
     ],
     [
      "2024-04-15",
-     167383.2344
+     167383.2188
     ],
     [
      "2024-04-22",
@@ -2846,7 +2801,7 @@
     ],
     [
      "2024-04-29",
-     167286.6562
+     167286.6719
     ],
     [
      "2024-05-06",
@@ -2854,7 +2809,7 @@
     ],
     [
      "2024-05-13",
-     183416.5
+     183416.4844
     ],
     [
      "2024-05-20",
@@ -2862,7 +2817,7 @@
     ],
     [
      "2024-05-27",
-     182740.4062
+     182740.3906
     ],
     [
      "2024-06-03",
@@ -2870,27 +2825,27 @@
     ],
     [
      "2024-06-10",
-     213454.6562
+     213454.7031
     ],
     [
      "2024-06-17",
-     226010.8281
+     226010.8438
     ],
     [
      "2024-06-24",
-     228715.0156
+     228715.0
     ],
     [
      "2024-07-01",
-     228231.4844
+     228231.5
     ],
     [
      "2024-07-08",
-     225330.2031
+     225330.2188
     ],
     [
      "2024-07-15",
-     202603.7656
+     202603.7344
     ],
     [
      "2024-07-22",
@@ -2906,15 +2861,15 @@
     ],
     [
      "2024-08-12",
-     193126.3594
+     193126.375
     ],
     [
      "2024-08-19",
-     179393.7656
+     179393.8281
     ],
     [
      "2024-08-26",
-     167982.1875
+     167982.25
     ],
     [
      "2024-09-02",
@@ -2922,15 +2877,15 @@
     ],
     [
      "2024-09-09",
-     157441.0469
+     157441.0312
     ],
     [
      "2024-09-16",
-     151928.6406
+     151928.6562
     ],
     [
      "2024-09-23",
-     178045.0312
+     178045.0156
     ],
     [
      "2024-09-30",
@@ -2938,19 +2893,19 @@
     ],
     [
      "2024-10-07",
-     180176.125
+     180176.1562
     ],
     [
      "2024-10-14",
-     181435.4531
+     181435.4219
     ],
     [
      "2024-10-21",
-     194706.4688
+     194706.4844
     ],
     [
      "2024-10-28",
-     176495.125
+     176495.0938
     ],
     [
      "2024-11-04",
@@ -2958,11 +2913,11 @@
     ],
     [
      "2024-11-11",
-     172620.3594
+     172620.3906
     ],
     [
      "2024-11-18",
-     171167.3281
+     171167.3438
     ],
     [
      "2024-11-25",
@@ -2970,7 +2925,7 @@
     ],
     [
      "2024-12-02",
-     161867.9062
+     161867.9219
     ],
     [
      "2024-12-09",
@@ -2982,43 +2937,43 @@
     ],
     [
      "2024-12-23",
-     169036.2188
+     169036.2031
     ],
     [
      "2024-12-30",
-     176204.5156
+     176204.5312
     ],
     [
      "2025-01-06",
-     197128.2031
+     197128.1719
     ],
     [
      "2025-01-13",
-     207783.7656
+     207783.7812
     ],
     [
      "2025-01-20",
-     214080.2188
+     214080.2344
     ],
     [
      "2025-01-27",
-     192962.8125
+     192962.8281
     ],
     [
      "2025-02-03",
-     196643.8438
+     196643.8594
     ],
     [
      "2025-02-10",
-     203424.6562
+     203424.6719
     ],
     [
      "2025-02-17",
-     202940.3438
+     202940.3281
     ],
     [
      "2025-02-24",
-     185435.7812
+     185435.8125
     ],
     [
      "2025-03-03",
@@ -3026,27 +2981,27 @@
     ],
     [
      "2025-03-10",
-     199377.6094
+     199377.5938
     ],
     [
      "2025-03-17",
-     210102.0938
+     210102.0781
     ],
     [
      "2025-03-24",
-     194307.8594
+     194307.875
     ],
     [
      "2025-03-31",
-     177636.2031
+     177636.1875
     ],
     [
      "2025-04-07",
-     176271.2344
+     176271.2812
     ],
     [
      "2025-04-14",
-     170616.5469
+     170616.5312
     ],
     [
      "2025-04-21",
@@ -3058,15 +3013,15 @@
     ],
     [
      "2025-05-05",
-     185338.3125
+     185338.3281
     ],
     [
      "2025-05-12",
-     199377.6094
+     199377.5938
     ],
     [
      "2025-05-19",
-     194990.3281
+     194990.3438
     ],
     [
      "2025-05-26",
@@ -3078,7 +3033,7 @@
     ],
     [
      "2025-06-09",
-     230015.8125
+     230015.7969
     ],
     [
      "2025-06-16",
@@ -3086,15 +3041,15 @@
     ],
     [
      "2025-06-23",
-     277386.375
+     277386.3438
     ],
     [
      "2025-06-30",
-     264200.7188
+     264200.75
     ],
     [
      "2025-07-07",
-     287641.8438
+     287641.8125
     ],
     [
      "2025-07-14",
@@ -3102,7 +3057,7 @@
     ],
     [
      "2025-07-21",
-     259805.5625
+     259805.5469
     ],
     [
      "2025-07-28",
@@ -3110,23 +3065,23 @@
     ],
     [
      "2025-08-04",
-     250526.75
+     250526.7344
     ],
     [
      "2025-08-11",
-     270061.0
+     270061.0312
     ],
     [
      "2025-08-18",
-     245154.8594
+     245154.8438
     ],
     [
      "2025-08-25",
-     263115.1875
+     263115.1562
     ],
     [
      "2025-09-01",
-     267516.7188
+     267516.75
     ],
     [
      "2025-09-08",
@@ -3134,11 +3089,11 @@
     ],
     [
      "2025-09-15",
-     347722.8438
+     347722.8125
     ],
     [
      "2025-09-22",
-     329138.5
+     329138.4688
     ],
     [
      "2025-09-29",
@@ -3146,15 +3101,15 @@
     ],
     [
      "2025-10-06",
-     418636.7812
+     418636.75
     ],
     [
      "2025-10-13",
-     455316.4062
+     455316.4375
     ],
     [
      "2025-10-20",
-     498842.9062
+     498842.875
     ],
     [
      "2025-10-27",
@@ -3162,7 +3117,7 @@
     ],
     [
      "2025-11-03",
-     567311.4375
+     567311.5
     ],
     [
      "2025-11-10",
@@ -3174,11 +3129,11 @@
     ],
     [
      "2025-11-24",
-     518776.6562
+     518776.5938
     ],
     [
      "2025-12-01",
-     532480.125
+     532480.1875
     ],
     [
      "2025-12-08",
@@ -3190,7 +3145,7 @@
     ],
     [
      "2025-12-22",
-     586315.4375
+     586315.5
     ],
     [
      "2025-12-29",
@@ -3198,15 +3153,15 @@
     ],
     [
      "2026-01-05",
-     728244.875
+     728245.0
     ],
     [
      "2026-01-12",
-     739990.8125
+     739990.875
     ],
     [
      "2026-01-19",
-     750757.875
+     750757.8125
     ],
     [
      "2026-01-26",
@@ -3214,15 +3169,15 @@
     ],
     [
      "2026-02-02",
-     821233.1875
+     821233.25
     ],
     [
      "2026-02-09",
-     861364.9375
+     861365.0
     ],
     [
      "2026-02-16",
-     928903.8125
+     928903.75
     ],
     [
      "2026-02-23",
@@ -3230,11 +3185,11 @@
     ],
     [
      "2026-03-02",
-     906102.125
+     906102.0625
     ],
     [
      "2026-03-09",
-     892373.25
+     892373.3125
     ],
     [
      "2026-03-16",
@@ -3246,15 +3201,15 @@
     ],
     [
      "2026-03-30",
-     859031.9375
+     859031.875
     ],
     [
      "2026-04-06",
-     1007106.9375
+     1007107.0
     ],
     [
      "2026-04-13",
-     1106150.625
+     1106150.5
     ],
     [
      "2026-04-20",
@@ -3270,11 +3225,11 @@
     ],
     [
      "2026-05-11",
-     1783765.875
+     1783766.0
     ],
     [
      "2026-05-18",
-     1903402.875
+     1903402.75
     ],
     [
      "2026-05-25",
@@ -3306,7 +3261,7 @@
     ],
     [
      "2026-07-13",
-     1806622.375
+     1806622.5
     ],
     [
      "2026-07-20",
@@ -3314,7 +3269,7 @@
     ],
     [
      "2026-07-27",
-     1685004.125
+     1685004.0
     ],
     [
      "2026-08-03",
@@ -3404,6 +3359,8 @@
     "hits": 3,
     "hit_rate": 100,
     "persistence_hit_rate": 100,
+    "calls_on_actuals": 1,
+    "hit_rate_on_actuals": 100,
     "by_state": {
      "Red": {
       "n": 3,
@@ -3428,6 +3385,8 @@
     "hits": 0,
     "hit_rate": null,
     "persistence_hit_rate": null,
+    "calls_on_actuals": 0,
+    "hit_rate_on_actuals": null,
     "by_state": {
      "Red": {
       "n": 0
@@ -3449,6 +3408,8 @@
     "hits": 1,
     "hit_rate": 100,
     "persistence_hit_rate": 100,
+    "calls_on_actuals": 0,
+    "hit_rate_on_actuals": null,
     "by_state": {
      "Red": {
       "n": 1,
@@ -3478,6 +3439,8 @@
     "hits": 0,
     "hit_rate": null,
     "persistence_hit_rate": null,
+    "calls_on_actuals": 0,
+    "hit_rate_on_actuals": null,
     "by_state": {
      "Red": {
       "n": 0
@@ -3502,7 +3465,9 @@
    "far_state": null,
    "last_qoq": null,
    "realized_near": null,
-   "realized_far": 37.8
+   "realized_far": 37.8,
+   "near_uses_forecast": false,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2015Q4",
@@ -3513,7 +3478,9 @@
    "far_state": null,
    "last_qoq": null,
    "realized_near": null,
-   "realized_far": null
+   "realized_far": null,
+   "near_uses_forecast": false,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2016Q1",
@@ -3524,7 +3491,9 @@
    "far_state": null,
    "last_qoq": null,
    "realized_near": null,
-   "realized_far": 69.0
+   "realized_far": 69.0,
+   "near_uses_forecast": true,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2016Q1",
@@ -3535,7 +3504,9 @@
    "far_state": null,
    "last_qoq": null,
    "realized_near": null,
-   "realized_far": null
+   "realized_far": null,
+   "near_uses_forecast": false,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2016Q2",
@@ -3546,7 +3517,9 @@
    "far_state": null,
    "last_qoq": null,
    "realized_near": 37.8,
-   "realized_far": 45.6
+   "realized_far": 45.6,
+   "near_uses_forecast": true,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2016Q2",
@@ -3557,7 +3530,9 @@
    "far_state": null,
    "last_qoq": null,
    "realized_near": null,
-   "realized_far": 30.5
+   "realized_far": 30.5,
+   "near_uses_forecast": false,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2016Q3",
@@ -3568,7 +3543,9 @@
    "far_state": null,
    "last_qoq": 6.0,
    "realized_near": 69.0,
-   "realized_far": 17.6
+   "realized_far": 17.6,
+   "near_uses_forecast": false,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2016Q3",
@@ -3579,7 +3556,9 @@
    "far_state": null,
    "last_qoq": null,
    "realized_near": null,
-   "realized_far": null
+   "realized_far": null,
+   "near_uses_forecast": false,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2016Q4",
@@ -3590,7 +3569,9 @@
    "far_state": null,
    "last_qoq": 30.0,
    "realized_near": 45.6,
-   "realized_far": 15.5
+   "realized_far": 15.5,
+   "near_uses_forecast": false,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2016Q4",
@@ -3601,7 +3582,9 @@
    "far_state": null,
    "last_qoq": null,
    "realized_near": 30.5,
-   "realized_far": null
+   "realized_far": null,
+   "near_uses_forecast": false,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2017Q1",
@@ -3612,7 +3595,9 @@
    "far_state": null,
    "last_qoq": 30.0,
    "realized_near": 17.6,
-   "realized_far": 15.5
+   "realized_far": 15.5,
+   "near_uses_forecast": true,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2017Q1",
@@ -3623,7 +3608,9 @@
    "far_state": null,
    "last_qoq": 22.5,
    "realized_near": null,
-   "realized_far": null
+   "realized_far": null,
+   "near_uses_forecast": false,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2017Q2",
@@ -3634,7 +3621,9 @@
    "far_state": null,
    "last_qoq": 12.0,
    "realized_near": 15.5,
-   "realized_far": 8.2
+   "realized_far": 8.2,
+   "near_uses_forecast": true,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2017Q2",
@@ -3645,7 +3634,9 @@
    "far_state": null,
    "last_qoq": 6.5,
    "realized_near": null,
-   "realized_far": null
+   "realized_far": null,
+   "near_uses_forecast": false,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2017Q3",
@@ -3656,7 +3647,9 @@
    "far_state": null,
    "last_qoq": 5.0,
    "realized_near": 15.5,
-   "realized_far": 4.5
+   "realized_far": 4.5,
+   "near_uses_forecast": true,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2017Q3",
@@ -3667,7 +3660,9 @@
    "far_state": null,
    "last_qoq": null,
    "realized_near": null,
-   "realized_far": -27.8
+   "realized_far": -27.8,
+   "near_uses_forecast": false,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2017Q4",
@@ -3678,7 +3673,9 @@
    "far_state": null,
    "last_qoq": 10.0,
    "realized_near": 8.2,
-   "realized_far": -6.6
+   "realized_far": -6.6,
+   "near_uses_forecast": false,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2017Q4",
@@ -3689,7 +3686,9 @@
    "far_state": null,
    "last_qoq": null,
    "realized_near": null,
-   "realized_far": -28.2
+   "realized_far": -28.2,
+   "near_uses_forecast": false,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2018Q1",
@@ -3700,7 +3699,9 @@
    "far_state": null,
    "last_qoq": 5.0,
    "realized_near": 4.5,
-   "realized_far": -26.4
+   "realized_far": -26.4,
+   "near_uses_forecast": false,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2018Q1",
@@ -3711,7 +3712,9 @@
    "far_state": null,
    "last_qoq": null,
    "realized_near": -27.8,
-   "realized_far": -34.4
+   "realized_far": -34.4,
+   "near_uses_forecast": false,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2018Q2",
@@ -3722,7 +3725,9 @@
    "far_state": null,
    "last_qoq": 3.0,
    "realized_near": -6.6,
-   "realized_far": -40.0
+   "realized_far": -40.0,
+   "near_uses_forecast": false,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2018Q2",
@@ -3733,7 +3738,9 @@
    "far_state": null,
    "last_qoq": -17.5,
    "realized_near": -28.2,
-   "realized_far": -30.0
+   "realized_far": -30.0,
+   "near_uses_forecast": false,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2018Q3",
@@ -3744,7 +3751,9 @@
    "far_state": null,
    "last_qoq": 1.5,
    "realized_near": -26.4,
-   "realized_far": -40.0
+   "realized_far": -40.0,
+   "near_uses_forecast": true,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2018Q3",
@@ -3755,7 +3764,9 @@
    "far_state": null,
    "last_qoq": -12.5,
    "realized_near": -34.4,
-   "realized_far": null
+   "realized_far": null,
+   "near_uses_forecast": false,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2018Q4",
@@ -3766,7 +3777,9 @@
    "far_state": null,
    "last_qoq": -8.0,
    "realized_near": -40.0,
-   "realized_far": -24.0
+   "realized_far": -24.0,
+   "near_uses_forecast": true,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2018Q4",
@@ -3777,7 +3790,9 @@
    "far_state": null,
    "last_qoq": -18.0,
    "realized_near": -30.0,
-   "realized_far": null
+   "realized_far": null,
+   "near_uses_forecast": true,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2019Q1",
@@ -3788,7 +3803,9 @@
    "far_state": null,
    "last_qoq": -20.0,
    "realized_near": -40.0,
-   "realized_far": -2.6
+   "realized_far": -2.6,
+   "near_uses_forecast": true,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2019Q1",
@@ -3799,7 +3816,9 @@
    "far_state": null,
    "last_qoq": -20.0,
    "realized_near": null,
-   "realized_far": 3.5
+   "realized_far": 3.5,
+   "near_uses_forecast": true,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2019Q2",
@@ -3810,7 +3829,9 @@
    "far_state": null,
    "last_qoq": -25.0,
    "realized_near": -24.0,
-   "realized_far": 12.7
+   "realized_far": 12.7,
+   "near_uses_forecast": false,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2019Q2",
@@ -3821,7 +3842,9 @@
    "far_state": null,
    "last_qoq": -12.5,
    "realized_near": null,
-   "realized_far": 8.2
+   "realized_far": 8.2,
+   "near_uses_forecast": false,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2019Q3",
@@ -3832,7 +3855,9 @@
    "far_state": null,
    "last_qoq": -20.0,
    "realized_near": -2.6,
-   "realized_far": null
+   "realized_far": null,
+   "near_uses_forecast": false,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2019Q3",
@@ -3843,7 +3868,9 @@
    "far_state": null,
    "last_qoq": null,
    "realized_near": 3.5,
-   "realized_far": -6.3
+   "realized_far": -6.3,
+   "near_uses_forecast": false,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2019Q4",
@@ -3854,7 +3881,9 @@
    "far_state": null,
    "last_qoq": -5.0,
    "realized_near": 12.7,
-   "realized_far": null
+   "realized_far": null,
+   "near_uses_forecast": false,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2019Q4",
@@ -3865,7 +3894,9 @@
    "far_state": null,
    "last_qoq": -1.4,
    "realized_near": 8.2,
-   "realized_far": -17.2
+   "realized_far": -17.2,
+   "near_uses_forecast": false,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2020Q1",
@@ -3876,7 +3907,9 @@
    "far_state": null,
    "last_qoq": 2.5,
    "realized_near": null,
-   "realized_far": -2.4
+   "realized_far": -2.4,
+   "near_uses_forecast": false,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2020Q1",
@@ -3887,7 +3920,9 @@
    "far_state": null,
    "last_qoq": 5.0,
    "realized_near": -6.3,
-   "realized_far": null
+   "realized_far": null,
+   "near_uses_forecast": false,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2020Q2",
@@ -3898,7 +3933,9 @@
    "far_state": null,
    "last_qoq": 10.0,
    "realized_near": null,
-   "realized_far": 21.9
+   "realized_far": 21.9,
+   "near_uses_forecast": false,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2020Q2",
@@ -3909,7 +3946,9 @@
    "far_state": null,
    "last_qoq": 3.0,
    "realized_near": -17.2,
-   "realized_far": null
+   "realized_far": null,
+   "near_uses_forecast": false,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2020Q3",
@@ -3920,7 +3959,9 @@
    "far_state": null,
    "last_qoq": null,
    "realized_near": -2.4,
-   "realized_far": 21.9
+   "realized_far": 21.9,
+   "near_uses_forecast": false,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2020Q3",
@@ -3931,7 +3972,9 @@
    "far_state": null,
    "last_qoq": -9.0,
    "realized_near": null,
-   "realized_far": 9.7
+   "realized_far": 9.7,
+   "near_uses_forecast": false,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2020Q4",
@@ -3942,7 +3985,9 @@
    "far_state": null,
    "last_qoq": -7.5,
    "realized_near": 21.9,
-   "realized_far": -0.3
+   "realized_far": -0.3,
+   "near_uses_forecast": true,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2020Q4",
@@ -3953,7 +3998,9 @@
    "far_state": null,
    "last_qoq": -9.0,
    "realized_near": null,
-   "realized_far": 1.4
+   "realized_far": 1.4,
+   "near_uses_forecast": true,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2021Q1",
@@ -3964,7 +4011,9 @@
    "far_state": null,
    "last_qoq": 5.5,
    "realized_near": 21.9,
-   "realized_far": -15.4
+   "realized_far": -15.4,
+   "near_uses_forecast": true,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2021Q1",
@@ -3975,7 +4024,9 @@
    "far_state": null,
    "last_qoq": null,
    "realized_near": 9.7,
-   "realized_far": -4.7
+   "realized_far": -4.7,
+   "near_uses_forecast": true,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2021Q2",
@@ -3986,7 +4037,9 @@
    "far_state": null,
    "last_qoq": 15.5,
    "realized_near": -0.3,
-   "realized_far": -12.7
+   "realized_far": -12.7,
+   "near_uses_forecast": true,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2021Q2",
@@ -3997,7 +4050,9 @@
    "far_state": null,
    "last_qoq": 5.5,
    "realized_near": 1.4,
-   "realized_far": 3.6
+   "realized_far": 3.6,
+   "near_uses_forecast": true,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2021Q3",
@@ -4008,7 +4063,9 @@
    "far_state": null,
    "last_qoq": 5.5,
    "realized_near": -15.4,
-   "realized_far": -14.7
+   "realized_far": -14.7,
+   "near_uses_forecast": true,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2021Q3",
@@ -4019,7 +4076,9 @@
    "far_state": null,
    "last_qoq": 4.0,
    "realized_near": -4.7,
-   "realized_far": -13.4
+   "realized_far": -13.4,
+   "near_uses_forecast": true,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2021Q4",
@@ -4030,7 +4089,9 @@
    "far_state": null,
    "last_qoq": -5.5,
    "realized_near": -12.7,
-   "realized_far": -30.4
+   "realized_far": -30.4,
+   "near_uses_forecast": true,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2021Q4",
@@ -4041,7 +4102,9 @@
    "far_state": null,
    "last_qoq": -2.5,
    "realized_near": 3.6,
-   "realized_far": -36.9
+   "realized_far": -36.9,
+   "near_uses_forecast": false,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2022Q1",
@@ -4052,7 +4115,9 @@
    "far_state": null,
    "last_qoq": -10.5,
    "realized_near": -14.7,
-   "realized_far": -36.4
+   "realized_far": -36.4,
+   "near_uses_forecast": true,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2022Q1",
@@ -4063,7 +4128,9 @@
    "far_state": null,
    "last_qoq": -2.3,
    "realized_near": -13.4,
-   "realized_far": -32.5
+   "realized_far": -32.5,
+   "near_uses_forecast": false,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2022Q2",
@@ -4074,7 +4141,9 @@
    "far_state": null,
    "last_qoq": -2.5,
    "realized_near": -30.4,
-   "realized_far": -32.4
+   "realized_far": -32.4,
+   "near_uses_forecast": false,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2022Q2",
@@ -4085,7 +4154,9 @@
    "far_state": null,
    "last_qoq": 6.0,
    "realized_near": -36.9,
-   "realized_far": -21.7
+   "realized_far": -21.7,
+   "near_uses_forecast": false,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2022Q3",
@@ -4096,7 +4167,9 @@
    "far_state": null,
    "last_qoq": -12.5,
    "realized_near": -36.4,
-   "realized_far": -17.6
+   "realized_far": -17.6,
+   "near_uses_forecast": false,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2022Q3",
@@ -4107,7 +4180,9 @@
    "far_state": null,
    "last_qoq": -18.3,
    "realized_near": -32.5,
-   "realized_far": null
+   "realized_far": null,
+   "near_uses_forecast": true,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2022Q4",
@@ -4118,7 +4193,9 @@
    "far_state": null,
    "last_qoq": -20.5,
    "realized_near": -32.4,
-   "realized_far": 12.6
+   "realized_far": 12.6,
+   "near_uses_forecast": true,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2022Q4",
@@ -4129,7 +4206,9 @@
    "far_state": null,
    "last_qoq": -22.8,
    "realized_near": -21.7,
-   "realized_far": null
+   "realized_far": null,
+   "near_uses_forecast": true,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2023Q1",
@@ -4140,7 +4219,9 @@
    "far_state": null,
    "last_qoq": -20.0,
    "realized_near": -17.6,
-   "realized_far": 33.4
+   "realized_far": 33.4,
+   "near_uses_forecast": true,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2023Q1",
@@ -4151,7 +4232,9 @@
    "far_state": null,
    "last_qoq": -12.5,
    "realized_near": null,
-   "realized_far": 33.2
+   "realized_far": 33.2,
+   "near_uses_forecast": true,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2023Q2",
@@ -4162,7 +4245,9 @@
    "far_state": null,
    "last_qoq": -15.5,
    "realized_near": 12.6,
-   "realized_far": 33.4
+   "realized_far": 33.4,
+   "near_uses_forecast": true,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2023Q2",
@@ -4173,7 +4258,9 @@
    "far_state": null,
    "last_qoq": -10.5,
    "realized_near": null,
-   "realized_far": 41.6
+   "realized_far": 41.6,
+   "near_uses_forecast": true,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2023Q3",
@@ -4184,7 +4271,9 @@
    "far_state": null,
    "last_qoq": -2.5,
    "realized_near": 33.4,
-   "realized_far": 27.6
+   "realized_far": 27.6,
+   "near_uses_forecast": false,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2023Q3",
@@ -4195,7 +4284,9 @@
    "far_state": null,
    "last_qoq": null,
    "realized_near": 33.2,
-   "realized_far": 25.6
+   "realized_far": 25.6,
+   "near_uses_forecast": true,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2023Q4",
@@ -4206,7 +4297,9 @@
    "far_state": null,
    "last_qoq": 15.5,
    "realized_near": 33.4,
-   "realized_far": 13.3
+   "realized_far": 13.3,
+   "near_uses_forecast": false,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2023Q4",
@@ -4217,7 +4310,9 @@
    "far_state": null,
    "last_qoq": 10.5,
    "realized_near": 41.6,
-   "realized_far": 1.0
+   "realized_far": 1.0,
+   "near_uses_forecast": true,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2024Q1",
@@ -4228,7 +4323,9 @@
    "far_state": null,
    "last_qoq": 15.5,
    "realized_near": 27.6,
-   "realized_far": -8.3
+   "realized_far": -8.3,
+   "near_uses_forecast": false,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2024Q1",
@@ -4239,7 +4336,9 @@
    "far_state": null,
    "last_qoq": 20.5,
    "realized_near": 25.6,
-   "realized_far": -19.7
+   "realized_far": -19.7,
+   "near_uses_forecast": true,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2024Q2",
@@ -4250,7 +4349,9 @@
    "far_state": null,
    "last_qoq": 15.5,
    "realized_near": 13.3,
-   "realized_far": -5.6
+   "realized_far": -5.6,
+   "near_uses_forecast": true,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2024Q2",
@@ -4261,7 +4362,9 @@
    "far_state": null,
    "last_qoq": 17.5,
    "realized_near": 1.0,
-   "realized_far": null
+   "realized_far": null,
+   "near_uses_forecast": true,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2024Q3",
@@ -4272,7 +4375,9 @@
    "far_state": null,
    "last_qoq": 10.5,
    "realized_near": -8.3,
-   "realized_far": 18.7
+   "realized_far": 18.7,
+   "near_uses_forecast": true,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2024Q3",
@@ -4283,7 +4388,9 @@
    "far_state": null,
    "last_qoq": 6.9,
    "realized_near": -19.7,
-   "realized_far": null
+   "realized_far": null,
+   "near_uses_forecast": true,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2024Q4",
@@ -4294,7 +4401,9 @@
    "far_state": null,
    "last_qoq": 2.5,
    "realized_near": -5.6,
-   "realized_far": 65.9
+   "realized_far": 65.9,
+   "near_uses_forecast": true,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2024Q4",
@@ -4305,7 +4414,9 @@
    "far_state": null,
    "last_qoq": -5.5,
    "realized_near": null,
-   "realized_far": 15.6
+   "realized_far": 15.6,
+   "near_uses_forecast": false,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2025Q1",
@@ -4316,7 +4427,9 @@
    "far_state": null,
    "last_qoq": -10.5,
    "realized_near": 18.7,
-   "realized_far": 188.4
+   "realized_far": 188.4,
+   "near_uses_forecast": true,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2025Q1",
@@ -4327,7 +4440,9 @@
    "far_state": null,
    "last_qoq": -15.0,
    "realized_near": null,
-   "realized_far": 69.3
+   "realized_far": 69.3,
+   "near_uses_forecast": true,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2025Q2",
@@ -4338,7 +4453,9 @@
    "far_state": null,
    "last_qoq": 5.5,
    "realized_near": 65.9,
-   "realized_far": 213.8
+   "realized_far": 213.8,
+   "near_uses_forecast": true,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2025Q2",
@@ -4349,7 +4466,9 @@
    "far_state": null,
    "last_qoq": null,
    "realized_near": 15.6,
-   "realized_far": 148.1
+   "realized_far": 148.1,
+   "near_uses_forecast": true,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2025Q3",
@@ -4360,7 +4479,9 @@
    "far_state": null,
    "last_qoq": 12.5,
    "realized_near": 188.4,
-   "realized_far": 85.4
+   "realized_far": 85.4,
+   "near_uses_forecast": true,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2025Q3",
@@ -4371,7 +4492,9 @@
    "far_state": null,
    "last_qoq": 7.5,
    "realized_near": 69.3,
-   "realized_far": 77.2
+   "realized_far": 77.2,
+   "near_uses_forecast": true,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2025Q4",
@@ -4382,7 +4505,9 @@
    "far_state": null,
    "last_qoq": 47.5,
    "realized_near": 213.8,
-   "realized_far": 29.9
+   "realized_far": 29.9,
+   "near_uses_forecast": false,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2025Q4",
@@ -4393,7 +4518,9 @@
    "far_state": null,
    "last_qoq": 7.5,
    "realized_near": 148.1,
-   "realized_far": 24.3
+   "realized_far": 24.3,
+   "near_uses_forecast": true,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2026Q1",
@@ -4404,7 +4531,9 @@
    "far_state": null,
    "last_qoq": 95.5,
    "realized_near": 85.4,
-   "realized_far": null
+   "realized_far": null,
+   "near_uses_forecast": true,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2026Q1",
@@ -4415,7 +4544,9 @@
    "far_state": null,
    "last_qoq": 57.5,
    "realized_near": 77.2,
-   "realized_far": null
+   "realized_far": null,
+   "near_uses_forecast": true,
+   "far_uses_forecast": true
   },
   {
    "quarter": "2026Q2",
@@ -4426,7 +4557,9 @@
    "far_state": null,
    "last_qoq": 60.5,
    "realized_near": 29.9,
-   "realized_far": null
+   "realized_far": null,
+   "near_uses_forecast": true,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2026Q2",
@@ -4437,7 +4570,9 @@
    "far_state": null,
    "last_qoq": 57.5,
    "realized_near": 24.3,
-   "realized_far": null
+   "realized_far": null,
+   "near_uses_forecast": true,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2026Q3",
@@ -4448,7 +4583,9 @@
    "far_state": null,
    "last_qoq": 15.5,
    "realized_near": null,
-   "realized_far": null
+   "realized_far": null,
+   "near_uses_forecast": true,
+   "far_uses_forecast": false
   },
   {
    "quarter": "2026Q3",
@@ -4459,7 +4596,9 @@
    "far_state": null,
    "last_qoq": 12.5,
    "realized_near": null,
-   "realized_far": null
+   "realized_far": null,
+   "near_uses_forecast": true,
+   "far_uses_forecast": false
   }
  ],
  "contract_history": {
@@ -4950,7 +5089,7 @@
   "dram_spot": {
    "ok": true,
    "rows": 19,
-   "new": 19,
+   "new": 0,
    "as_of": [
     "2026-10-30 15:00",
     "2026-12-07 14:40",
@@ -4981,7 +5120,7 @@
   "dram_contract": {
    "ok": true,
    "rows": 19,
-   "new": 19,
+   "new": 0,
    "as_of": [
     "2026-10-30 15:00",
     "2026-12-07 14:40",
@@ -5012,42 +5151,7 @@
   "wafer_spot": {
    "ok": true,
    "rows": 22,
-   "new": 22,
-   "as_of": [
-    "2026-10-29 10:00",
-    "2026-10-30 10:00",
-    "2026-12-07 14:40",
-    "2026-12-11 10:30"
-   ],
-   "items": [
-    "SLC 2Gb 256MBx8",
-    "SLC 1Gb 128MBx8",
-    "MLC 64Gb 8GBx8",
-    "MLC 32Gb 4GBx8",
-    "NAND 128Gb 16Gx8 MLC",
-    "NAND 64Gb  8Gx8 MLC",
-    "NAND 32Gb 4Gx8 MLC",
-    "512Gb TLC",
-    "256Gb TLC",
-    "128Gb TLC",
-    "MicroSD 16GB",
-    "MicroSD 32GB",
-    "MicroSD 64GB",
-    "MicroSD 128GB",
-    "1TB-mSATA/M.2 TLC PCIe-Value Grade",
-    "512GB-mSATA/M.2 TLC PCIe-Value Grade",
-    "256GB-mSATA/M.2 TLC PCIe-Value Grade",
-    "ADATA",
-    "Kimtigo",
-    "Samsung",
-    "PNY",
-    "Silicon Power"
-   ]
-  },
-  "flash_contract": {
-   "ok": true,
-   "rows": 22,
-   "new": 22,
+   "new": 0,
    "as_of": [
     "2026-10-29 10:00",
     "2026-10-30 10:00",
@@ -5081,39 +5185,39 @@
   },
   "edgar_MU": {
    "ok": false,
-   "error": "403 Client Error: Forbidden for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json"
+   "error": "403 Client Error: Forbidden for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json | SEC.gov | Your Request Originates from an Undeclared Automated Tool html {height: 100%} body {height: 100%; margin:0; padding:0;} #header {background-color:#003"
   },
   "edgar_MSFT": {
    "ok": false,
-   "error": "403 Client Error: Forbidden for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json"
+   "error": "403 Client Error: Forbidden for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json | SEC.gov | Your Request Originates from an Undeclared Automated Tool html {height: 100%} body {height: 100%; margin:0; padding:0;} #header {background-color:#003"
   },
   "edgar_GOOGL": {
    "ok": false,
-   "error": "403 Client Error: Forbidden for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json"
+   "error": "403 Client Error: Forbidden for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json | SEC.gov | Your Request Originates from an Undeclared Automated Tool html {height: 100%} body {height: 100%; margin:0; padding:0;} #header {background-color:#003"
   },
   "edgar_AMZN": {
    "ok": false,
-   "error": "403 Client Error: Forbidden for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001018724.json"
+   "error": "403 Client Error: Forbidden for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001018724.json | SEC.gov | Your Request Originates from an Undeclared Automated Tool html {height: 100%} body {height: 100%; margin:0; padding:0;} #header {background-color:#003"
   },
   "edgar_META": {
    "ok": false,
-   "error": "403 Client Error: Forbidden for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json"
+   "error": "403 Client Error: Forbidden for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json | SEC.gov | Your Request Originates from an Undeclared Automated Tool html {height: 100%} body {height: 100%; margin:0; padding:0;} #header {background-color:#003"
   },
   "edgar_ORCL": {
    "ok": false,
-   "error": "403 Client Error: Forbidden for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001341439.json"
+   "error": "403 Client Error: Forbidden for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001341439.json | SEC.gov | Your Request Originates from an Undeclared Automated Tool html {height: 100%} body {height: 100%; margin:0; padding:0;} #header {background-color:#003"
   },
   "edgar_AMAT": {
    "ok": false,
-   "error": "403 Client Error: Forbidden for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json"
+   "error": "403 Client Error: Forbidden for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json | SEC.gov | Your Request Originates from an Undeclared Automated Tool html {height: 100%} body {height: 100%; margin:0; padding:0;} #header {background-color:#003"
   },
   "edgar_LRCX": {
    "ok": false,
-   "error": "403 Client Error: Forbidden for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000707549.json"
+   "error": "403 Client Error: Forbidden for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000707549.json | SEC.gov | Your Request Originates from an Undeclared Automated Tool html {height: 100%} body {height: 100%; margin:0; padding:0;} #header {background-color:#003"
   },
   "edgar_KLAC": {
    "ok": false,
-   "error": "403 Client Error: Forbidden for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000319201.json"
+   "error": "403 Client Error: Forbidden for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000319201.json | SEC.gov | Your Request Originates from an Undeclared Automated Tool html {height: 100%} body {height: 100%; margin:0; padding:0;} #header {background-color:#003"
   },
   "taiwan_2408": {
    "ok": true,
