@@ -44,7 +44,7 @@ Once a quarter, when TrendForce publishes the next quarter's figures, add one ro
 1. Make the repository public (Settings > General > Danger zone > Change visibility). It holds only code and public data. GitHub Pages needs a public repository on the free plan.
 2. Turn on Pages: Settings > Pages > Source: GitHub Actions.
 3. Add the Gemini key: Settings > Secrets and variables > Actions > New repository secret, name `GEMINI_API_KEY`.
-4. Add the SEC contact: Settings > Secrets and variables > Actions > Variables > New repository variable, name `SEC_USER_AGENT`, value your name and a real contact email, such as `Sumit Burad you@example.com`. The SEC refuses automated requests without one (a GitHub no-reply address is refused too), and the seven filing-based indicators stay empty until it is set.
+4. Add the SEC contact: Settings > Secrets and variables > Actions > Variables > New repository variable, name `SEC_USER_AGENT`, value your name and a real contact email, such as `Sumit Burad you@example.com`. The SEC refuses automated requests without one (a GitHub no-reply address is refused too), and the five filing-based indicators (Micron inventory days, capex and gross margin, hyperscaler capex, equipment makers' revenue) stay empty until it is set.
    Optional variables: `GEMINI_MODEL` (default `gemini-3.6-flash`) and `GEMINI_BACKUP_MODEL` (default `gemini-3.1-flash-lite`).
 5. Run it once: Actions > Weekly memory price update > Run workflow.
 
