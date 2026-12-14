@@ -45,9 +45,15 @@ def compact(latest):
                      "group": latest["method"]["group_names"][i["group"]], "latest": i["latest"], "unit": i["unit"],
                      "as_of": i["as_of"], "z_vs_trailing_8": i["z"], "vote": i["vote"], "stale": i.get("stale"),
                      "change_vs_4_readings_ago_pct": round((h[-1] / prev - 1) * 100, 1) if prev not in (None, 0) and h else None})
-    failed = [k for k, v in latest.get("fetch", {}).items() if not v.get("ok")]
+    failed = [k for k, v in latest.get("fetch", {}).items() if isinstance(v, dict) and not v.get("ok")]
+    names = {"dram_spot": "TrendForce DRAM price board", "dram_contract": "TrendForce DRAM contract board",
+             "wafer_spot": "TrendForce NAND price board", "taiwan_2408": "Nanya monthly revenue",
+             "taiwan_8299": "Phison monthly revenue", "equity_MU": "Micron share price",
+             "equity_000660.KS": "SK hynix share price", "equity_^SOX": "chip share index"}
+    sec = [k[6:] for k in failed if k.startswith("edgar_")]
+    failed = [names.get(k, k) for k in failed if not k.startswith("edgar_")] + (["SEC filings for " + ", ".join(sec)] if sec else [])
     return {"run_date": latest["run_date"], "products": prods, "indicators": inds, "state_changes_since_last_week": latest["changes"],
-            "failed_sources_this_week": failed,
+            "data_this_pipeline_could_not_fetch_this_week": failed,
             "method": "Votes from each indicator vs its trailing 8 readings (|z| >= 0.5); strongest member per group; "
                       "near = average of market tightness and corroboration; quarters 3-4 = average of market tightness, demand and capacity; "
                       "Red above 0.4, Green below -0.1; no call with fewer than two groups holding current data; "
@@ -65,7 +71,7 @@ Rules:
 - likely_scenario: for each product and horizon, state the likely range from past quarters in the same state (median, middle half, number of quarters) and say plainly it is what happened after similar readings in the past, not a promise. If the number of quarters is under 5, say the evidence is thin.
 - watch: the 3 indicators whose change would most likely flip a state, each written as "<indicator name>: <latest value> <unit> (<as_of>), <why it matters in a few words>".
 - procurement: one line per product using suggested_action_near_term.
-- caveats: one or two sentences on data gaps, failed sources, pending state changes or thin backtests in DATA. Failed sources are ones this pipeline could not fetch this week; never say a company failed to report.
+- caveats: one or two sentences on data gaps, failed sources, pending state changes or thin backtests in DATA. Data this pipeline could not fetch is a gap in this dashboard's inputs, not news about the companies: write "could not be fetched", never that a company failed to report.
 - Plain English, no hype, no investment advice, no mention of any company's internal views.
 Return one JSON object with string fields headline (max 20 words), summary (3 sentences), dram (2-3 sentences), nand (2-3 sentences), likely_scenario (2-4 sentences), caveats, and list-of-string fields watch and procurement.
 
@@ -148,8 +154,8 @@ def template(data):
         "watch": [f"{i['name']}: {i['latest']} {i['unit']}" for i in sorted(
             [i for i in data["indicators"] if i["z_vs_trailing_8"] is not None], key=lambda i: -abs(i["z_vs_trailing_8"]))[:3]],
         "procurement": [f"{p}: {data['products'][p]['suggested_action_near_term']}." for p in data["products"]],
-        "caveats": ("Sources that failed this week: " + ", ".join(data["failed_sources_this_week"]) + "."
-                    if data["failed_sources_this_week"] else "All sources refreshed this week."),
+        "caveats": ("Could not be fetched this week: " + "; ".join(data["data_this_pipeline_could_not_fetch_this_week"]) + "."
+                    if data["data_this_pipeline_could_not_fetch_this_week"] else "All sources refreshed this week."),
     }
 
 
