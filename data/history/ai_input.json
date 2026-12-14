@@ -1,0 +1,379 @@
+{
+ "run_date": "2026-12-14",
+ "products": {
+  "DRAM": {
+   "near": {
+    "horizon": "next 1-2 quarters",
+    "composite": -1.0,
+    "state": "Green",
+    "raw_state": "Green",
+    "pending": null,
+    "confidence": "Medium",
+    "agreement": 100,
+    "likely_range_from_past_quarters_in_this_state": {
+     "n": 0
+    },
+    "backtest_hit_rate_pct": 100,
+    "backtest_naive_hit_rate_pct": 100,
+    "backtest_calls": 3
+   },
+   "far": {
+    "horizon": "quarters 3-4",
+    "composite": null,
+    "state": null,
+    "raw_state": null,
+    "pending": null,
+    "confidence": "Low",
+    "agreement": null,
+    "likely_range_from_past_quarters_in_this_state": {
+     "n": 0
+    },
+    "backtest_hit_rate_pct": null,
+    "backtest_naive_hit_rate_pct": null,
+    "backtest_calls": 0
+   },
+   "groups": {
+    "Market tightness": {
+     "vote": -1,
+     "strongest_indicator": "spot_ddr4"
+    },
+    "Demand pull": {
+     "vote": null,
+     "strongest_indicator": null
+    },
+    "Capacity cycle": {
+     "vote": null,
+     "strongest_indicator": null
+    },
+    "Corroboration": {
+     "vote": -1,
+     "strongest_indicator": "nanya_rev"
+    }
+   },
+   "suggested_action_near_term": "delay non-urgent buys, use spot, and avoid long-term price floors",
+   "recent_contract_price_change_pct_by_quarter": [
+    [
+     "2026Q1",
+     95.5
+    ],
+    [
+     "2026Q2",
+     60.5
+    ],
+    [
+     "2026Q3",
+     15.5
+    ],
+    [
+     "2026Q4",
+     12.5
+    ]
+   ]
+  },
+  "NAND": {
+   "near": {
+    "horizon": "next 1-2 quarters",
+    "composite": 0.0,
+    "state": "Amber",
+    "raw_state": "Amber",
+    "pending": null,
+    "confidence": "Low",
+    "agreement": null,
+    "likely_range_from_past_quarters_in_this_state": {
+     "n": 1,
+     "median": 24.3,
+     "p25": 24.3,
+     "p75": 24.3,
+     "min": 24.3,
+     "max": 24.3
+    },
+    "backtest_hit_rate_pct": 100,
+    "backtest_naive_hit_rate_pct": 100,
+    "backtest_calls": 1
+   },
+   "far": {
+    "horizon": "quarters 3-4",
+    "composite": null,
+    "state": null,
+    "raw_state": null,
+    "pending": null,
+    "confidence": "Low",
+    "agreement": null,
+    "likely_range_from_past_quarters_in_this_state": {
+     "n": 0
+    },
+    "backtest_hit_rate_pct": null,
+    "backtest_naive_hit_rate_pct": null,
+    "backtest_calls": 0
+   },
+   "groups": {
+    "Market tightness": {
+     "vote": -1,
+     "strongest_indicator": "spot_wafer"
+    },
+    "Demand pull": {
+     "vote": null,
+     "strongest_indicator": null
+    },
+    "Capacity cycle": {
+     "vote": null,
+     "strongest_indicator": null
+    },
+    "Corroboration": {
+     "vote": 1,
+     "strongest_indicator": "phison_rev"
+    }
+   },
+   "suggested_action_near_term": "stagger purchases and hedge",
+   "recent_contract_price_change_pct_by_quarter": [
+    [
+     "2026Q1",
+     57.5
+    ],
+    [
+     "2026Q2",
+     57.5
+    ],
+    [
+     "2026Q3",
+     12.5
+    ],
+    [
+     "2026Q4",
+     10.5
+    ]
+   ]
+  }
+ },
+ "indicators": [
+  {
+   "id": "spot_ddr5",
+   "name": "DDR5 16Gb spot price",
+   "products": [
+    "DRAM"
+   ],
+   "group": "Market tightness",
+   "latest": 54.0,
+   "unit": "$ per chip",
+   "as_of": "2026-12-14",
+   "z_vs_trailing_8": null,
+   "vote": null,
+   "stale": null,
+   "change_vs_4_readings_ago_pct": null
+  },
+  {
+   "id": "spot_ddr4",
+   "name": "DDR4 8Gb spot price",
+   "products": [
+    "DRAM"
+   ],
+   "group": "Market tightness",
+   "latest": 40.232,
+   "unit": "$ per chip",
+   "as_of": "2026-12-14",
+   "z_vs_trailing_8": -1.97,
+   "vote": -1,
+   "stale": false,
+   "change_vs_4_readings_ago_pct": -9.1
+  },
+  {
+   "id": "spread_ddr4",
+   "name": "DDR4 8Gb spot premium over contract",
+   "products": [
+    "DRAM"
+   ],
+   "group": "Market tightness",
+   "latest": 46.3,
+   "unit": "%",
+   "as_of": "2026-12-14",
+   "z_vs_trailing_8": null,
+   "vote": null,
+   "stale": null,
+   "change_vs_4_readings_ago_pct": -24.0
+  },
+  {
+   "id": "spot_wafer",
+   "name": "512Gb TLC NAND wafer spot price",
+   "products": [
+    "NAND"
+   ],
+   "group": "Market tightness",
+   "latest": 10.069,
+   "unit": "$ per 512Gb",
+   "as_of": "2026-12-07",
+   "z_vs_trailing_8": -2.62,
+   "vote": -1,
+   "stale": false,
+   "change_vs_4_readings_ago_pct": -37.7
+  },
+  {
+   "id": "spread_nand",
+   "name": "512Gb TLC wafer spot premium over contract",
+   "products": [
+    "NAND"
+   ],
+   "group": "Market tightness",
+   "latest": 0.0,
+   "unit": "%",
+   "as_of": "2026-12-07",
+   "z_vs_trailing_8": null,
+   "vote": null,
+   "stale": null,
+   "change_vs_4_readings_ago_pct": null
+  },
+  {
+   "id": "mu_dio",
+   "name": "Micron inventory days",
+   "products": [
+    "DRAM",
+    "NAND"
+   ],
+   "group": "Market tightness",
+   "latest": null,
+   "unit": "days",
+   "as_of": null,
+   "z_vs_trailing_8": null,
+   "vote": null,
+   "stale": null,
+   "change_vs_4_readings_ago_pct": null
+  },
+  {
+   "id": "hyper_capex",
+   "name": "Hyperscaler capex growth (trailing four quarters)",
+   "products": [
+    "DRAM",
+    "NAND"
+   ],
+   "group": "Demand pull",
+   "latest": null,
+   "unit": "% YoY",
+   "as_of": null,
+   "z_vs_trailing_8": null,
+   "vote": null,
+   "stale": null,
+   "change_vs_4_readings_ago_pct": null
+  },
+  {
+   "id": "mu_capex",
+   "name": "Micron capex growth (trailing four quarters)",
+   "products": [
+    "DRAM",
+    "NAND"
+   ],
+   "group": "Capacity cycle",
+   "latest": null,
+   "unit": "% YoY",
+   "as_of": null,
+   "z_vs_trailing_8": null,
+   "vote": null,
+   "stale": null,
+   "change_vs_4_readings_ago_pct": null
+  },
+  {
+   "id": "equip_rev",
+   "name": "Chip-equipment makers' revenue growth (trailing four quarters)",
+   "products": [
+    "DRAM",
+    "NAND"
+   ],
+   "group": "Capacity cycle",
+   "latest": null,
+   "unit": "% YoY",
+   "as_of": null,
+   "z_vs_trailing_8": null,
+   "vote": null,
+   "stale": null,
+   "change_vs_4_readings_ago_pct": null
+  },
+  {
+   "id": "nanya_rev",
+   "name": "Nanya Technology revenue, three months, year on year",
+   "products": [
+    "DRAM"
+   ],
+   "group": "Corroboration",
+   "latest": 461.41,
+   "unit": "% YoY",
+   "as_of": "2026-11-30",
+   "z_vs_trailing_8": -3.41,
+   "vote": -1,
+   "stale": false,
+   "change_vs_4_readings_ago_pct": -33.2
+  },
+  {
+   "id": "phison_rev",
+   "name": "Phison revenue, three months, year on year",
+   "products": [
+    "NAND"
+   ],
+   "group": "Corroboration",
+   "latest": 348.42,
+   "unit": "% YoY",
+   "as_of": "2026-11-30",
+   "z_vs_trailing_8": 0.83,
+   "vote": 1,
+   "stale": false,
+   "change_vs_4_readings_ago_pct": 6.9
+  },
+  {
+   "id": "mu_gm",
+   "name": "Micron gross margin",
+   "products": [
+    "DRAM",
+    "NAND"
+   ],
+   "group": "Corroboration",
+   "latest": null,
+   "unit": "%",
+   "as_of": null,
+   "z_vs_trailing_8": null,
+   "vote": null,
+   "stale": null,
+   "change_vs_4_readings_ago_pct": null
+  },
+  {
+   "id": "eq_mu",
+   "name": "Micron share price",
+   "products": [
+    "DRAM",
+    "NAND"
+   ],
+   "group": "Corroboration",
+   "latest": 772.69,
+   "unit": "$",
+   "as_of": "2026-12-14",
+   "z_vs_trailing_8": 0.29,
+   "vote": 0,
+   "stale": false,
+   "change_vs_4_readings_ago_pct": 30.0
+  },
+  {
+   "id": "eq_skh",
+   "name": "SK hynix share price",
+   "products": [
+    "DRAM"
+   ],
+   "group": "Corroboration",
+   "latest": 1165000.0,
+   "unit": "KRW",
+   "as_of": "2026-12-07",
+   "z_vs_trailing_8": -0.43,
+   "vote": 0,
+   "stale": false,
+   "change_vs_4_readings_ago_pct": -2.3
+  }
+ ],
+ "state_changes_since_last_week": [],
+ "failed_sources_this_week": [
+  "edgar_MU",
+  "edgar_MSFT",
+  "edgar_GOOGL",
+  "edgar_AMZN",
+  "edgar_META",
+  "edgar_ORCL",
+  "edgar_AMAT",
+  "edgar_LRCX",
+  "edgar_KLAC"
+ ],
+ "method": "Votes from each indicator vs its trailing 8 readings (|z| >= 0.5); strongest member per group; near = average of market tightness and corroboration; quarters 3-4 = average of market tightness, demand and capacity; Red above 0.4, Green below -0.1; no call with fewer than two groups holding current data; a colour change shows after two weekly runs agree."
+}

@@ -1,0 +1,132 @@
+{
+ "DRAM": {
+  "groups": {
+   "tightness": {
+    "vote": -1,
+    "driver": "spot_ddr4",
+    "members": [
+     "spot_ddr4"
+    ]
+   },
+   "demand": {
+    "vote": null,
+    "driver": null,
+    "members": []
+   },
+   "capacity": {
+    "vote": null,
+    "driver": null,
+    "members": []
+   },
+   "corroboration": {
+    "vote": -1,
+    "driver": "nanya_rev",
+    "members": [
+     "nanya_rev",
+     "eq_mu",
+     "eq_skh"
+    ]
+   }
+  },
+  "near": {
+   "horizon": "next 1-2 quarters",
+   "composite": -1.0,
+   "state": "Green",
+   "confidence": "Medium",
+   "agreement": 100,
+   "groups_used": [
+    "tightness",
+    "corroboration"
+   ],
+   "raw_state": "Green",
+   "pending": null,
+   "likely": {
+    "n": 0
+   }
+  },
+  "far": {
+   "horizon": "quarters 3-4",
+   "composite": null,
+   "state": null,
+   "confidence": "Low",
+   "agreement": null,
+   "groups_used": [
+    "tightness",
+    "demand",
+    "capacity"
+   ],
+   "raw_state": null,
+   "pending": null,
+   "likely": {
+    "n": 0
+   }
+  }
+ },
+ "NAND": {
+  "groups": {
+   "tightness": {
+    "vote": -1,
+    "driver": "spot_wafer",
+    "members": [
+     "spot_wafer"
+    ]
+   },
+   "demand": {
+    "vote": null,
+    "driver": null,
+    "members": []
+   },
+   "capacity": {
+    "vote": null,
+    "driver": null,
+    "members": []
+   },
+   "corroboration": {
+    "vote": 1,
+    "driver": "phison_rev",
+    "members": [
+     "phison_rev",
+     "eq_mu"
+    ]
+   }
+  },
+  "near": {
+   "horizon": "next 1-2 quarters",
+   "composite": 0.0,
+   "state": "Amber",
+   "confidence": "Low",
+   "agreement": null,
+   "groups_used": [
+    "tightness",
+    "corroboration"
+   ],
+   "raw_state": "Amber",
+   "pending": null,
+   "likely": {
+    "n": 1,
+    "median": 24.3,
+    "p25": 24.3,
+    "p75": 24.3,
+    "min": 24.3,
+    "max": 24.3
+   }
+  },
+  "far": {
+   "horizon": "quarters 3-4",
+   "composite": null,
+   "state": null,
+   "confidence": "Low",
+   "agreement": null,
+   "groups_used": [
+    "tightness",
+    "demand",
+    "capacity"
+   ],
+   "raw_state": null,
+   "pending": null,
+   "likely": {
+    "n": 0
+   }
+  }
+ }
+}

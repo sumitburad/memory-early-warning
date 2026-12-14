@@ -1,0 +1,5 @@
+run_date,product,horizon,composite,raw_state,state
+2026-12-14,DRAM,near,-1.0,Green,Green
+2026-12-14,DRAM,far,,,
+2026-12-14,NAND,near,0.0,Amber,Amber
+2026-12-14,NAND,far,,,

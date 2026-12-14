@@ -1,0 +1,38 @@
+{
+ "generated": "2026-12-14T17:50:28+00:00",
+ "run_date": "2026-12-14",
+ "input_bytes": 6555,
+ "attempts": [
+  {
+   "model": "gemini-3.6-flash",
+   "error": "503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent"
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "tokens": 3348,
+   "missing_fields": [],
+   "numbers_not_in_data": []
+  }
+ ],
+ "model": "gemini-3.1-flash-lite",
+ "tokens": 3348,
+ "source": "gemini",
+ "note": null,
+ "text": {
+  "headline": "DRAM market signals green for buyers while NAND remains amber as procurement teams navigate mixed conditions.",
+  "summary": "DRAM is currently in a Green state, indicating flat to downward cost pressure for the next one to two quarters. NAND is in an Amber state, suggesting rising but moderated cost pressure for the same period. Quarters three and four currently have no call for either product due to insufficient data.",
+  "dram": "The DRAM market points toward lower costs for buyers in the next one to two quarters. This assessment is driven by current market tightness and corroboration indicators.",
+  "nand": "The NAND market reflects an Amber state, signaling mixed cost pressure for the next one to two quarters. This state is derived from conflicting signals between market tightness and corroboration indicators.",
+  "likely_scenario": "For NAND, the median price change in the past was 24.3% when in an Amber state, though this is based on only one quarter of evidence. For DRAM, there is no historical data for this specific state. These figures represent past occurrences and are not a promise of future performance.",
+  "watch": [
+   "spot_ddr4: 40.2",
+   "spot_wafer: 10.1",
+   "nanya_rev: 461.4"
+  ],
+  "procurement": [
+   "DRAM: delay non-urgent buys, use spot, and avoid long-term price floors",
+   "NAND: stagger purchases and hedge"
+  ],
+  "caveats": "The far horizon for both products has no call due to a lack of current data. Additionally, multiple data sources including several major company filings failed this week."
+ }
+}
