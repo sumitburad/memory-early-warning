@@ -4,6 +4,7 @@
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const fmt = (v, dp = 1) => (v == null || isNaN(v) ? '—' : (+v).toLocaleString('en-US', { maximumFractionDigits: dp, minimumFractionDigits: 0 }));
   const sgn = (v, dp = 1) => (v == null || isNaN(v) ? '—' : (v > 0 ? '+' : '') + fmt(v, dp));
+  const money = (v) => (v == null || isNaN(v) ? '—' : '$' + (+v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
   const safeUrl = (u) => (/^https:\/\//.test(u || '') ? u : null);
   const HZ = { near: 'Next 1–2 quarters', far: 'Quarters 3–4' };
   const MEANING = { Red: 'strong upward cost pressure', Amber: 'rising but moderating, or mixed', Green: 'flat to down', 'No call': 'fewer than two signal groups have current data' };
@@ -168,13 +169,67 @@
     Chart.defaults.color = col('--muted');
     Chart.defaults.borderColor = col('--line');
     const byId = Object.fromEntries(latest.indicators.map((i) => [i.id, i]));
-    const series = [['spot_ddr4', '#2f6fdb'], ['spot_ddr5', '#7a4fd6'], ['spot_wafer', '#1a9e77']].filter(([id]) => byId[id] && byId[id].history.length);
+    const COL = { ddr4: '#2f6fdb', ddr5: '#7a4fd6', nand: '#1a9e77' };
+    const series = [['spot_ddr4', COL.ddr4], ['spot_ddr5', COL.ddr5], ['spot_wafer', COL.nand]].filter(([id]) => byId[id] && byId[id].history.length);
+    // dots on every reading, so a series with only a few weeks of history still shows
+    const line = (label, pts, c, extra) => Object.assign({ label, data: pts, borderColor: c, backgroundColor: c, pointRadius: 2.5, pointHoverRadius: 5, borderWidth: 2, tension: 0, spanGaps: true }, extra || {});
+    const dates = (sets) => [...new Set(sets.flatMap((d) => d.data.map((p) => p.x)))].sort();
+    const spotSets = series.map(([id, c]) => line(byId[id].name, byId[id].history.map(([d, v]) => ({ x: d, y: v })), c));
     new Chart($('c-spot'), {
       type: 'line',
-      data: { datasets: series.map(([id, c]) => ({ label: byId[id].name, data: byId[id].history.map(([d, v]) => ({ x: d, y: v })), borderColor: c, backgroundColor: c, pointRadius: 0, borderWidth: 2, tension: 0 })) },
+      data: { datasets: spotSets },
       options: { maintainAspectRatio: false, parsing: true, interaction: { mode: 'nearest', intersect: false },
-        scales: { x: { type: 'category', labels: [...new Set(series.flatMap(([id]) => byId[id].history.map(([d]) => d)))].sort(), ticks: { maxTicksLimit: 8 } }, y: { title: { display: true, text: '$' } } } },
+        scales: { x: { type: 'category', labels: dates(spotSets), ticks: { maxTicksLimit: 8 } }, y: { title: { display: true, text: '$' } } } },
     });
+    $('spot-notes').replaceChildren(...series.filter(([id]) => byId[id].history.length < 8).map(([id]) => {
+      const h = byId[id].history;
+      return el('li', null, byId[id].name + ': ' + h.length + (h.length === 1 ? ' weekly reading' : ' weekly readings') + ' so far, from ' + h[0][0]
+        + '. The free price board shows only the current price and no history, so this line grows by one point each Monday.');
+    }));
+    const pc = (latest.price_compare || {}).items || [];
+    const usd = (it) => (it.unit === '$ per 512Gb' ? ' per 512Gb' : ' per chip');
+    const cSets = pc.filter((it) => it.contract.length).map((it) => line(it.name + ' contract', it.contract.map(([d, v]) => ({ x: d, y: v, src: it.basis })), COL[it.id], { borderDash: [6, 4], pointRadius: 4, stepped: 'before' }));
+    if (cSets.length) {
+      new Chart($('c-contract-usd'), {
+        type: 'line',
+        data: { datasets: cSets },
+        options: { maintainAspectRatio: false, interaction: { mode: 'nearest', intersect: false },
+          scales: { x: { type: 'category', labels: dates(cSets) }, y: { title: { display: true, text: '$' }, beginAtZero: true } } },
+      });
+    }
+    const tb = document.querySelector('#pc tbody');
+    tb.replaceChildren();
+    for (const it of pc) {
+      const s = it.spot[it.spot.length - 1], c = it.contract[it.contract.length - 1], sp = it.spread[it.spread.length - 1];
+      const r = el('tr');
+      r.append(el('td', null, it.name));
+      r.append(el('td', 'n', s ? money(s[1]) + usd(it) + ' (' + s[0] + ')' : '—'));
+      r.append(el('td', 'n', c ? money(c[1]) + usd(it) + ' (' + c[0] + ')' : 'no free data'));
+      r.append(el('td', 'n', sp ? sgn(sp[1]) + '%' : '—'));
+      const b = el('td', null, it.basis + ' ');
+      for (const [label, url] of it.sources || []) {
+        const u = safeUrl(url);
+        if (!u) continue;
+        const a = el('a', null, label);
+        a.href = u; a.rel = 'noopener'; a.target = '_blank';
+        b.append(a, document.createTextNode(' '));
+      }
+      r.append(b);
+      tb.append(r);
+    }
+    const sSets = pc.filter((it) => it.spread.length).map((it) => line(it.name, it.spread.map(([d, v, cd, cv]) => ({ x: d, y: v, cd, cv })), COL[it.id]));
+    if (sSets.length) {
+      new Chart($('c-spread'), {
+        type: 'line',
+        data: { datasets: sSets },
+        options: { maintainAspectRatio: false, interaction: { mode: 'nearest', intersect: false },
+          plugins: { tooltip: { callbacks: { afterLabel: (ctx) => 'vs contract price of ' + ctx.raw.cd + ' (' + money(ctx.raw.cv) + ')' } } },
+          scales: { x: { type: 'category', labels: dates(sSets), ticks: { maxTicksLimit: 8 } }, y: { title: { display: true, text: '% spot above contract' } } } },
+      });
+    }
+    $('spread-notes').replaceChildren(...pc.map((it) => el('li', null, it.name + ': ' + (it.spread.length
+      ? it.spread.length + (it.spread.length === 1 ? ' week' : ' weeks') + ' with a recent contract price, latest ' + sgn(it.spread[it.spread.length - 1][1]) + '% on ' + it.spread[it.spread.length - 1][0] + '.'
+      : (it.contract.length ? 'no spot week yet within two months of a published contract price.' : 'no line yet: there is no free contract price to compare with.')))));
     const ch = latest.contract_history;
     const qs = [...new Set([...ch.DRAM, ...ch.NAND].map((r) => r[0]))].sort();
     const val = (p) => qs.map((q) => { const r = ch[p].find((x) => x[0] === q); return r ? r[1] : null; });

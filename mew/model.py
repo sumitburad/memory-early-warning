@@ -266,15 +266,26 @@ NEAR = ["tightness", "corroboration"]
 FAR = ["tightness", "demand", "capacity"]
 
 
+def spot_series():
+    """Weekly spot series: DDR4 8Gb and DDR5 16Gb in $ per chip, 512Gb TLC wafer in $ per 512Gb."""
+    ddr4 = weekly(merge(seed_spot("spot_ddr4_8gb"), board_series("dram_spot", lambda i: i.startswith("DDR4 8Gb (1Gx8) 3200"))))
+    ddr5 = weekly(board_series("dram_spot", lambda i: i.startswith("DDR5 16Gb (2Gx8) 4800/5600") or i.startswith("DDR5 16G (2Gx8) 4800/5600")))
+    wafer = weekly(merge(seed_spot("spot_nand_wafer_512gb_tlc"), board_series("wafer_spot", lambda i: i.strip() == "512Gb TLC")))
+    return ddr4, ddr5, wafer
+
+
+def DDR4_CONTRACT(item):
+    """DDR4 8Gb chip on the contract table ('DDR4 8Gb 1Gx8'), not the spot item 'DDR4 8Gb (1Gx8) 3200'."""
+    return item.replace(" ", "").startswith("DDR48Gb1Gx8")
+
+
 def build_indicators(as_of):
     """Every indicator as a point-in-time series cut at as_of. Returns {id: dict}."""
     def cut(s):
         return [(d, a, v) for d, a, v in s if d and d <= as_of and (a is None or a <= as_of)]
 
-    ddr4 = weekly(merge(seed_spot("spot_ddr4_8gb"), board_series("dram_spot", lambda i: i.startswith("DDR4 8Gb (1Gx8) 3200"))))
-    ddr5 = weekly(board_series("dram_spot", lambda i: i.startswith("DDR5 16Gb (2Gx8) 4800/5600") or i.startswith("DDR5 16G (2Gx8) 4800/5600")))
-    wafer = weekly(merge(seed_spot("spot_nand_wafer_512gb_tlc"), board_series("wafer_spot", lambda i: i.strip() == "512Gb TLC")))
-    c_ddr4 = board_series("dram_contract", lambda i: i.replace(" ", "").startswith("DDR48Gb1Gx8"))
+    ddr4, ddr5, wafer = spot_series()
+    c_ddr4 = board_series("dram_contract", DDR4_CONTRACT)
     gm, dio, mu_capex = micron(as_of)
     hyper = group_ttm_yoy(["MSFT", "GOOGL", "AMZN", "META", "ORCL"], CAPEX, as_of)
     equip = group_ttm_yoy(["AMAT", "LRCX", "KLAC"], REV, as_of)
@@ -591,6 +602,75 @@ def signal_sections(ind, result, hist):
     return out
 
 
+# ---------------------------------------------------------------- spot against contract, in the same units
+MAX_CONTRACT_AGE = 62   # days: a spot week is compared only with a contract print at most this old
+SO_DIMM_CHIPS = 4       # a DDR5 8GB SO-DIMM carries four 16Gb chips (8GB = 64Gb = 4 x 16Gb)
+
+
+def manual_contract(pid):
+    """Hand-entered contract prints from data/manual/<pid>.csv, same columns as other hand-entered readings."""
+    return [(r["date"], r["date"], r["value"], r["note"] or "entered by hand", r["source_url"]) for r in manual_rows(pid)]
+
+
+def board_contract(match, label, divide=1):
+    url = SRC["tf_dram_contract"][1]
+    return [(d, a, round(v / divide, 4), label, url) for d, a, v in board_series("dram_contract", match)]
+
+
+def weekly_spread(spot, contract):
+    """Each spot week over the latest contract print published on or before it (at most MAX_CONTRACT_AGE days
+    old), in %. Weeks with no recent enough print are left out rather than compared with an old price."""
+    out = []
+    for d, _, v in spot:
+        prior = [c for c in contract if c[0] <= d and (d - c[0]).days <= MAX_CONTRACT_AGE]
+        if prior and prior[-1][2]:
+            c = prior[-1]
+            out.append([d.isoformat(), round((v / c[2] - 1) * 100, 2), c[0].isoformat(), c[2]])
+    return out
+
+
+def price_compare():
+    """Spot and contract prices per chip (DRAM) and per 512Gb (NAND wafer), with the spread between them.
+    Shown on the page for context; the scored signals are unchanged."""
+    ddr4, ddr5, wafer = spot_series()
+    tf = SRC["tf_dram_contract"]
+    items = [
+        dict(id="ddr4", name="DDR4 8Gb chip", unit="$ per chip", spot=ddr4, manual="contract_ddr4_8gb",
+             contract=board_contract(DDR4_CONTRACT, "TrendForce contract board: DDR4 8Gb 1Gx8"),
+             basis="TrendForce DRAM contract board, DDR4 8Gb (1Gx8) average. Published twice a month; the free board "
+                   "can lag the members' figures by a few weeks.",
+             sources=[list(tf)]),
+        dict(id="ddr5", name="DDR5 16Gb chip", unit="$ per chip", spot=ddr5, manual="contract_ddr5_16gb",
+             contract=board_contract(lambda i: i.replace(" ", "").upper() == "DDR58GBSO-DIMM",
+                                     "DDR5 8GB SO-DIMM contract price \u00f7 4 chips", SO_DIMM_CHIPS),
+             basis="The free board has no DDR5 chip contract price. Shown instead: the DDR5 8GB SO-DIMM contract price "
+                   "divided by 4, the number of 16Gb chips on that module. It still includes the module's own cost, so it "
+                   "reads a little high and the spread a little low.",
+             sources=[list(tf)]),
+        dict(id="nand", name="512Gb TLC NAND wafer", unit="$ per 512Gb", spot=wafer, manual="contract_nand_512gb_tlc",
+             contract=[],
+             basis="TrendForce lists the 512Gb TLC wafer contract price for paying members only, so there is no free "
+                   "series. Figures from a public source can be added by hand in data/manual/contract_nand_512gb_tlc.csv.",
+             sources=[["TrendForce NAND flash contract prices (members)", "https://www.trendforce.com/price/flash/flash_contract"]]),
+    ]
+    out = []
+    for it in items:
+        hand = manual_contract(it["manual"])
+        merged = {c[0]: c for c in hand}
+        merged.update({c[0]: c for c in it["contract"]})  # the board wins on the same date
+        contract = [merged[d] for d in sorted(merged)]
+        basis = it["basis"] + (f" Includes {len(hand)} figure(s) entered by hand in data/manual/{it['manual']}.csv."
+                               if hand else "")
+        sources = it["sources"] + [["Source of a hand-entered figure", c[4]] for c in hand if str(c[4]).startswith("https://")][-1:]
+        out.append({
+            "id": it["id"], "name": it["name"], "unit": it["unit"], "basis": basis, "sources": sources,
+            "spot": [[d.isoformat(), v] for d, _, v in it["spot"][-160:]],
+            "contract": [[c[0].isoformat(), c[2], c[3]] for c in contract],
+            "spread": weekly_spread(it["spot"], contract)[-160:],
+        })
+    return {"max_contract_age_days": MAX_CONTRACT_AGE, "items": out}
+
+
 def main():
     run = today()
     ind = build_indicators(run)
@@ -626,6 +706,7 @@ def main():
         "signal_sections": signal_sections({r["id"]: r for r in indicators}, result, hist),
         "backtest": bt,
         "backtest_rows": bt_rows,
+        "price_compare": price_compare(),
         "contract_history": {p: [[q, v["qoq"], v["basis"], v["source_url"]] for q, v in sorted(h.items())] for p, h in hist.items()},
         "state_history": states,
         "fetch": {k: v for k, v in fetch_log.items() if isinstance(v, dict)},

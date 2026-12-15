@@ -35,7 +35,7 @@ their source.
 | ABF substrate lead times | 6–12 months | Placeholder | Trade press |
 | Energy / materials costs | 6–12 months | Context: Brent crude price (energy only; no free materials series) | Yahoo Finance (EIA publishes the spot series) |
 | Spot price | 3–6 months | Scored: DDR5 16Gb, DDR4 8Gb, 512Gb TLC wafer | TrendForce price boards |
-| Spot-to-contract spread | 3–6 months | Scored for DDR4; NAND is a placeholder (no free TLC contract price) | TrendForce price boards |
+| Spot-to-contract spread | 3–6 months | Scored for DDR4; NAND is a placeholder (no free TLC contract price). The page also charts the weekly spread for DDR4, DDR5 and NAND for context (see below) | TrendForce price boards |
 | Supplier inventory | 3–6 months | Scored by proxy: Micron inventory days | SEC filings |
 | Fab utilization | 3–6 months | Placeholder | TrendForce (paid) |
 | PC shipments / channel inventory | 3–6 months | Placeholder | IDC, Gartner (paid) |
@@ -47,6 +47,22 @@ their source.
 
 Each signal shows its latest and previous reading, its push on costs, and a sentence built by fixed rules from those
 numbers. Placeholders can be filled by hand from public sources: see `data/manual/README.md`.
+
+## Spot and contract prices in the same units
+
+The page shows contract prices in dollars next to spot, in the spot chart's units, and the weekly spot-to-contract
+spread for the three spot items. These are shown for context; they do not change the scored signals.
+
+| Item | Spot | Contract | Spread |
+|---|---|---|---|
+| DDR4 8Gb chip, $ per chip | TrendForce DRAM spot board, DDR4 8Gb (1Gx8) 3200 | TrendForce DRAM contract board, DDR4 8Gb 1Gx8 (twice a month; the free board can lag) | Each spot week over the latest contract price from the two months before it |
+| DDR5 16Gb chip, $ per chip | TrendForce DRAM spot board, DDR5 16Gb (2Gx8) 4800/5600 | Not on the free board. Shown: the DDR5 8GB SO-DIMM contract price ÷ 4 (four 16Gb chips per module); it includes the module's own cost, so it reads a little high | Same rule |
+| 512Gb TLC NAND wafer, $ per 512Gb | TrendForce wafer spot board, 512Gb TLC | Members only (paid) on TrendForce. Public figures can be entered by hand in `data/manual/contract_nand_512gb_tlc.csv` | Same rule, once there is a contract figure |
+
+The DDR5 16Gb spot line starts on 14 December 2026: the free board shows only today's price, and TrendForce's weekly
+spot articles (the source of the earlier DDR4 and NAND history) do not quote a DDR5 chip price. It grows by one point
+each Monday. Contract prices can also be added by hand in `data/manual/contract_ddr4_8gb.csv` and
+`data/manual/contract_ddr5_16gb.csv` (same columns); a board figure wins on the same date.
 
 ## Method
 

@@ -15,3 +15,7 @@ date,value,unit,note,source_url
 The page shows the two latest rows as "Latest" and "Previous". Hand-entered readings are shown for context and are
 never scored, because they have no tested history. Ids: new_fabs, wwsems_billings, sme_book_to_bill, bit_supply,
 hbm_share, foundry_price, cowos, abf_lead_times, spread_nand, fab_utilization, pc_shipments, trade_policy.
+
+Contract prices for the spot-versus-contract comparison use the same columns, in dollars per chip (DRAM) or per
+512Gb (NAND wafer): `contract_nand_512gb_tlc.csv`, `contract_ddr4_8gb.csv`, `contract_ddr5_16gb.csv`. They are shown
+for context and never scored. A figure from the TrendForce board wins over a hand-entered one on the same date.
