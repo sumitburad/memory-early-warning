@@ -24,6 +24,7 @@ import sys
 
 import functools
 
+from . import catalog as cat
 from .common import (DATA, SITE_DATA, add_quarters, num, path, quarter_end, quarter_of, read_json,
                      today, write_csv, write_json)
 from .common import read_csv as _read_csv
@@ -234,6 +235,17 @@ def taiwan_3m_yoy(sid):
     return out
 
 
+def fred(sid):
+    """Monthly FRED series, dated at month end and treated as public 25 days later."""
+    out = []
+    for r in read_csv(path("fred", sid + ".csv")):
+        d = pdate(r["date"])
+        if d:
+            end = D(d.year + (d.month == 12), d.month % 12 + 1, 1) - dt.timedelta(days=1)
+            out.append((end, end + dt.timedelta(days=25), float(r["value"])))
+    return out
+
+
 def equity(sym):
     rows = read_csv(path("equities", sym.replace("^", "") + ".csv"))
     return [(pdate(r["date"]), pdate(r["date"]), float(r["close"])) for r in rows if pdate(r["date"])]
@@ -252,6 +264,7 @@ SRC = {
     "finmind_8299": ("Phison Electronics monthly revenue (TPEx, via FinMind open data)", "https://finmindtrade.com/"),
     "yahoo_mu": ("Micron share price (weekly close)", "https://finance.yahoo.com/quote/MU"),
     "yahoo_skh": ("SK hynix share price (weekly close)", "https://finance.yahoo.com/quote/000660.KS"),
+    "fred_lng": ("IMF Asian LNG price, via FRED", "https://fred.stlouisfed.org/series/PNGASJPUSDM"),
 }
 
 GROUPS = {
@@ -283,14 +296,16 @@ def build_indicators(as_of):
         ("spread_ddr4", "DDR4 8Gb spot premium over the month's contract price", ["DRAM"], "tightness", 1, "%", spread_series(ddr4, c_ddr4), "tf_dram_contract", "monthly"),
         ("spot_wafer", "512Gb TLC NAND wafer spot price", ["NAND"], "tightness", 1, "$ per 512Gb", wafer, "tf_wafer_spot", "weekly"),
         ("mu_dio", "Micron inventory days", ["DRAM", "NAND"], "tightness", -1, "days", dio, "sec_mu", "quarterly"),
-        ("hyper_capex", "Hyperscaler capex growth (trailing four quarters)", ["DRAM", "NAND"], "demand", 1, "% YoY", hyper, "sec_hyper", "quarterly"),
-        ("mu_capex", "Micron capex growth (trailing four quarters)", ["DRAM", "NAND"], "capacity", -1, "% YoY", mu_capex, "sec_mu", "quarterly"),
-        ("equip_rev", "Chip-equipment makers' revenue growth (trailing four quarters)", ["DRAM", "NAND"], "capacity", -1, "% YoY", equip, "sec_equip", "quarterly"),
-        ("nanya_rev", "Nanya Technology revenue, three months, year on year", ["DRAM"], "corroboration", 1, "% YoY", taiwan_3m_yoy("2408"), "finmind_2408", "monthly"),
-        ("phison_rev", "Phison revenue, three months, year on year", ["NAND"], "corroboration", 1, "% YoY", taiwan_3m_yoy("8299"), "finmind_8299", "monthly"),
+        ("hyper_capex", "Hyperscaler capex growth", ["DRAM", "NAND"], "demand", 1, "% YoY", hyper, "sec_hyper", "quarterly"),
+        ("mu_capex", "Micron capex growth", ["DRAM", "NAND"], "capacity", -1, "% YoY", mu_capex, "sec_mu", "quarterly"),
+        ("equip_rev", "Chip-equipment makers' revenue growth", ["DRAM", "NAND"], "capacity", -1, "% YoY", equip, "sec_equip", "quarterly"),
+        ("nanya_rev", "Nanya revenue growth", ["DRAM"], "corroboration", 1, "% YoY", taiwan_3m_yoy("2408"), "finmind_2408", "monthly"),
+        ("phison_rev", "Phison revenue growth", ["NAND"], "corroboration", 1, "% YoY", taiwan_3m_yoy("8299"), "finmind_8299", "monthly"),
         ("mu_gm", "Micron gross margin", ["DRAM", "NAND"], "corroboration", 1, "%", gm, "sec_mu", "quarterly"),
         ("eq_mu", "Micron share price", ["DRAM", "NAND"], "corroboration", 1, "$", equity("MU"), "yahoo_mu", "weekly"),
         ("eq_skh", "SK hynix share price", ["DRAM"], "corroboration", 1, "KRW", equity("000660.KS"), "yahoo_skh", "weekly"),
+        # context only: shown on the page, not in any group, so never scored
+        ("energy_lng", "Asian LNG price (energy for fabs)", ["DRAM", "NAND"], "context", 1, "$ per MMBtu", fred("PNGASJPUSDM"), "fred_lng", "monthly"),
     ]
     out = {}
     for iid, name, prods, grp, direction, unit, series, src, freq in defs:
@@ -358,7 +373,8 @@ def contract_history():
     rows = read_csv(path("seed", "contract_quarterly.csv"))
     out = {"DRAM": {}, "NAND": {}}
     for r in rows:
-        out[r["product"]][r["quarter"]] = {"qoq": float(r["qoq_pct"]), "basis": r["basis"], "source_url": r["source_url"].split(" ")[0]}
+        out[r["product"]][r["quarter"]] = {"qoq": float(r["qoq_pct"]), "basis": r["basis"], "source_url": r["source_url"].split(" ")[0],
+                                           "low": num(r.get("low_pct")), "high": num(r.get("high_pct"))}
     return out
 
 
@@ -458,6 +474,134 @@ def confirm_states(result, run_date):
     return rows
 
 
+# ---------------------------------------------------------------- the signal table on the page
+def _impact(rec, scored):
+    feeds = " and ".join(rec["products"])
+    if rec["latest"] is None:
+        return {"code": "none", "label": "No data this week"}
+    if rec["z"] is None:
+        return {"code": "wait", "label": f"Building history ({rec['n']} of {K + 1} readings)"}
+    if rec.get("stale"):
+        return {"code": "wait", "label": "Too old to count"}
+    raw = 1 if rec["z"] >= THR else -1 if rec["z"] <= -THR else 0
+    push = raw * rec["direction"]
+    code = {1: "up", -1: "down", 0: "flat"}[push]
+    if not scored:
+        return {"code": "ctx-" + code, "label": {1: "Up", -1: "Down", 0: "Neutral"}[push] + " · context, not scored"}
+    return {"code": code, "label": {1: f"Pushes {feeds} costs up", -1: f"Eases {feeds} costs", 0: "Neutral"}[push]}
+
+
+def _meaning(rec, m, prev):
+    if rec["latest"] is None:
+        return "No reading this week."
+    head = cat.change_words(rec["latest"], prev[1] if prev else None, rec["unit"])
+    if prev and head not in ("First reading", "—"):
+        head += " since " + cat.fmt_date(prev[0], rec["frequency"])
+    if rec["z"] is None:
+        return head + f". Counts once it has {K + 1} readings."
+    pos = cat.position_words(rec["z"])
+    if (head.startswith("Down") and rec["z"] >= THR) or (head.startswith("Up") and rec["z"] <= -THR):
+        pos = "still " + pos
+    if rec["z"] >= THR:
+        return f"{head}; {pos}, which {m['up']}."
+    if rec["z"] <= -THR:
+        return f"{head}; {pos}, which {m['down']}."
+    return f"{head}; {pos}, so no push either way."
+
+
+def _reading(value, display, as_of, frequency):
+    return None if value is None else {"value": value, "display": display, "as_of": str(as_of)[:10], "date": cat.fmt_date(as_of, frequency)}
+
+
+def manual_rows(pid):
+    out = []
+    for r in read_csv(path("manual", pid + ".csv")):
+        v, d = num(r.get("value")), pdate(r.get("date"))
+        if v is not None and d:
+            out.append({"date": d, "value": v, "unit": (r.get("unit") or "").strip(), "note": (r.get("note") or "").strip(),
+                        "source_url": (r.get("source_url") or "").strip()})
+    return sorted(out, key=lambda x: x["date"])
+
+
+def signal_sections(ind, result, hist):
+    """Every framework signal in the framework's lead-time sections, with latest and previous readings, its push on
+    costs, and a plain-English reading built by fixed rules (no AI)."""
+    rows = {}
+    for iid, rec in ind.items():
+        m = cat.META[iid]
+        h = rec["history"]
+        prev = h[-2] if len(h) >= 2 else None
+        scored = rec["group"] in GROUPS
+        rows[iid] = {
+            "id": iid, "name": rec["name"], "framework": m["framework"], "component": m["component"],
+            "kind": "scored" if scored else "context",
+            "latest": _reading(rec["latest"], cat.fmt_value(rec["latest"], rec["unit"]), rec["as_of"], rec["frequency"]),
+            "previous": _reading(prev[1], cat.fmt_value(prev[1], rec["unit"]), prev[0], rec["frequency"]) if prev else None,
+            "impact": _impact(rec, scored), "meaning": _meaning(rec, m, prev),
+            "strongest_for": [p for p in result if result[p]["groups"].get(rec["group"], {}).get("driver") == iid],
+            "details": {"Measured here": m["measure"], "Type": m["type"], "Lead": m["lead"],
+                        "Rule": f"Above its recent range it {m['up']}; below it, it {m['down']}.",
+                        "Frequency": rec["frequency"], "Reliability": m["reliability"], "False-signal risk": m["risk"],
+                        "vs last 8 readings (z)": rec["z"], "Readings so far": rec["n"]},
+            "sources": [[rec["source"], rec["source_url"]]],
+        }
+    for p in cat.PLACEHOLDERS:
+        mr = manual_rows(p["id"])
+        details = {"Type": p["type"], "Lead": p["lead"], "Rule": p["rule"], "Frequency": p["frequency"],
+                   "Reliability": p["reliability"], "False-signal risk": p["risk"], "Data": p["status"]}
+        row = {"id": p["id"], "name": p["name"], "framework": p["name"], "component": p["component"], "details": details,
+               "sources": [list(x) for x in p["sources"]], "strongest_for": []}
+        if mr:
+            last, before = mr[-1], (mr[-2] if len(mr) > 1 else None)
+            def show(x):
+                return cat.fmt_value(x["value"], x["unit"]) + (f" ({x['note']})" if x["note"] else "")
+            head = cat.change_words(last["value"], before["value"] if before else None, last["unit"])
+            if before and head != "First reading":
+                head += " since " + cat.fmt_date(before["date"], p["frequency"])
+            row.update(kind="manual", latest=_reading(last["value"], show(last), last["date"], p["frequency"]),
+                       previous=_reading(before["value"], show(before), before["date"], p["frequency"]) if before else None,
+                       impact={"code": "manual", "label": "Context · entered by hand"},
+                       meaning=f"{head}. {p['rule']} Shown for context; not scored.")
+            if last["source_url"].startswith("https://"):
+                row["sources"] = [["Source of the latest reading", last["source_url"]]] + row["sources"]
+        else:
+            row.update(kind="placeholder", latest=None, previous=None, impact={"code": "none", "label": "No free feed"},
+                       meaning=f"{p['rule']} Not scored: {p['status']}.")
+        rows[p["id"]] = row
+    for prod in ("DRAM", "NAND"):
+        qs = sorted(hist[prod])
+        last, before = qs[-1], qs[-2]
+        def show(q):
+            r = hist[prod][q]
+            rng = f", range {r['low']:+.0f}% to {r['high']:+.0f}%" if r.get("low") is not None and r.get("high") is not None else ""
+            return f"{r['qoq']:+.1f}% QoQ ({r['basis']}{rng})"
+        def qdate(q):
+            return quarter_end(q)
+        r = hist[prod][last]
+        rows["outcome_" + prod] = {
+            "id": "outcome_" + prod, "name": f"{prod} contract price print", "framework": "Contract price print", "component": prod,
+            "kind": "outcome", "latest": _reading(r["qoq"], show(last), qdate(last), "quarterly"),
+            "previous": _reading(hist[prod][before]["qoq"], show(before), qdate(before), "quarterly"),
+            "impact": {"code": "outcome", "label": "Outcome"},
+            "meaning": (f"TrendForce's published change for {cat.fmt_date(qdate(last), 'quarterly')} ({r['basis']}). "
+                        "This is what the signals try to anticipate, not an input."),
+            "strongest_for": [],
+            "details": {"Type": "Coincident", "Lead": "0", "Rule": "Confirms what happened.", "Frequency": "quarterly",
+                        "Reliability": "High", "False-signal risk": "Not a forecast input",
+                        "Data": "published quarterly figures, added by hand to data/seed/contract_quarterly.csv"},
+            "sources": [["TrendForce, as published", r["source_url"]]],
+        }
+    names = {i: r["name"] for i, r in ind.items()}
+    out = []
+    for sec in cat.SECTIONS:
+        g = sec["key"]
+        votes = None
+        if g in GROUPS:
+            votes = {p: {"vote": result[p]["groups"][g]["vote"], "driver": names.get(result[p]["groups"][g]["driver"])} for p in result}
+        out.append(dict(sec, group_votes=votes, rows=[rows[i] for i in cat.ORDER[g]]))
+    return out
+
+
 def main():
     run = today()
     ind = build_indicators(run)
@@ -490,6 +634,7 @@ def main():
         "products": result,
         "changes": changes,
         "indicators": indicators,
+        "signal_sections": signal_sections({r["id"]: r for r in indicators}, result, hist),
         "backtest": bt,
         "backtest_rows": bt_rows,
         "contract_history": {p: [[q, v["qoq"], v["basis"], v["source_url"]] for q, v in sorted(h.items())] for p, h in hist.items()},

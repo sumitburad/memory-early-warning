@@ -18,14 +18,35 @@ Every stored data point is in this repository, and git history keeps every week'
 
 ## Signals
 
-| Group | Indicators | Source |
-|---|---|---|
-| Market tightness | DDR5 16Gb and DDR4 8Gb spot, DDR4 spot premium over the month's contract price, 512Gb TLC wafer spot, Micron inventory days | TrendForce price boards, SEC filings |
-| Demand pull | Hyperscaler capex growth (Microsoft, Alphabet, Amazon, Meta, Oracle) | SEC filings |
-| Capacity cycle | Micron capex growth, chip-equipment makers' revenue growth (Applied Materials, Lam Research, KLA) | SEC filings |
-| Corroboration | Nanya and Phison monthly revenue, Micron gross margin, Micron and SK hynix share prices | TWSE/TPEx via FinMind, SEC, Yahoo Finance |
+Every signal from the source framework is on the page, in its lead-time section. Only signals with enough free
+history to backtest count toward the DRAM and NAND states; the others are shown for context, or as placeholders with
+their source.
 
-Signals with no free data (HBM allocation, fab utilisation, TLC NAND contract prices, paid PC trackers) and anything judgement-based are left out.
+| Framework signal | Lead | On the page | Data |
+|---|---|---|---|
+| New-fab timelines | 18–30 months | Placeholder | Company press releases (events) |
+| Equipment billings | 12–18 months | Scored by proxy: Applied Materials, Lam Research and KLA revenue growth. SEMI's quarterly WWSEMS headline shown for context, entered by hand | SEC filings; SEMI |
+| Memory supplier capex and bit supply | 12–18 months | Scored: Micron capex growth. Bit supply is a placeholder | SEC filings; TrendForce (paid) |
+| Equipment book-to-bill | 9–15 months | Placeholder: SEMI stopped publishing it in 2017 | SEMI |
+| HBM bit share / allocation | 6–12 months | Placeholder | TrendForce, TechInsights (paid) |
+| Hyperscaler capex | 6–12 months | Scored: reported capex of Microsoft, Alphabet, Amazon, Meta and Oracle (not guidance) | SEC filings |
+| Foundry price guidance | 6–12 months | Placeholder | TSMC, DigiTimes |
+| CoWoS / advanced-packaging capacity | 6–12 months | Placeholder | TrendForce, TSMC |
+| ABF substrate lead times | 6–12 months | Placeholder | Trade press |
+| Energy / materials costs | 6–12 months | Context: Asian LNG price (energy only; no free materials series) | IMF via FRED |
+| Spot price | 3–6 months | Scored: DDR5 16Gb, DDR4 8Gb, 512Gb TLC wafer | TrendForce price boards |
+| Spot-to-contract spread | 3–6 months | Scored for DDR4; NAND is a placeholder (no free TLC contract price) | TrendForce price boards |
+| Supplier inventory | 3–6 months | Scored by proxy: Micron inventory days | SEC filings |
+| Fab utilization | 3–6 months | Placeholder | TrendForce (paid) |
+| PC shipments / channel inventory | 3–6 months | Placeholder | IDC, Gartner (paid) |
+| Trade policy / export controls | any time | Placeholder | US Federal Register (BIS) |
+| Vendor revenue / ASP | same quarter | Scored: Nanya and Phison revenue growth, Micron gross margin | TWSE/TPEx via FinMind; SEC filings |
+| Contract price print | same quarter | The outcome the signals try to anticipate, not an input | TrendForce, as published |
+| PC BOM cost / ASP | lagging | Left out: internal company data | — |
+| Market view (added) | 0–6 months | Scored: Micron and SK hynix share prices | Yahoo Finance |
+
+Each signal shows its latest and previous reading, its push on costs, and a sentence built by fixed rules from those
+numbers. Placeholders can be filled by hand from public sources: see `data/manual/README.md`.
 
 ## Method
 

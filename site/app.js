@@ -8,7 +8,6 @@
   const HZ = { near: 'Next 1–2 quarters', far: 'Quarters 3–4' };
   const MEANING = { Red: 'strong upward cost pressure', Amber: 'rising but moderating, or mixed', Green: 'flat to down', 'No call': 'fewer than two signal groups have current data' };
   let latest = null;
-  let product = 'DRAM';
 
   function cards() {
     const box = $('cards');
@@ -47,34 +46,86 @@
     $('note-caveats').textContent = t.caveats || '';
   }
 
+  const CHIP = { up: '▲', down: '▼', flat: '●', wait: '◌', none: '○', manual: '✎', outcome: '◆', 'ctx-up': '▲', 'ctx-down': '▼', 'ctx-flat': '●' };
+  const voteWord = (v) => (v == null ? 'no data' : v > 0 ? '▲ up' : v < 0 ? '▼ eases' : '● neutral');
+
   function signals() {
-    const tb = document.querySelector('#sig tbody');
-    tb.replaceChildren();
-    const groups = latest.products[product].groups;
-    for (const g of Object.keys(latest.method.group_names)) {
-      const gv = groups[g];
-      const tr = el('tr', 'grp');
-      const td = el('td', null, latest.method.group_names[g] + ' · group vote ' + (gv.vote == null ? 'none' : sgn(gv.vote, 0)));
-      td.colSpan = 7;
-      tr.append(td);
-      tb.append(tr);
-      for (const i of latest.indicators.filter((x) => x.group === g && x.products.includes(product))) {
-        const r = el('tr');
-        r.append(el('td', null, ''));
-        r.append(el('td', null, i.name + (gv.driver === i.id ? ' (strongest)' : '') + (i.direction < 0 ? ' · rise points down' : '')));
-        r.append(el('td', 'n', i.latest == null ? '—' : fmt(i.latest, 2) + ' ' + i.unit));
-        r.append(el('td', null, (i.as_of || '—') + (i.stale ? ' (stale)' : '')));
-        r.append(el('td', 'n', i.z == null ? '—' : sgn(i.z, 2)));
-        const v = el('td', i.vote > 0 ? 'up' : i.vote < 0 ? 'down' : 'flat', i.vote == null ? 'too little history' : i.vote > 0 ? '▲ up' : i.vote < 0 ? '▼ down' : '• neutral');
-        r.append(v);
-        const s = el('td');
-        const u = safeUrl(i.source_url);
-        if (u) { const a = el('a', null, i.source); a.href = u; a.rel = 'noopener'; a.target = '_blank'; s.append(a); } else s.textContent = i.source;
-        r.append(s);
-        tb.append(r);
+    const box = $('sig');
+    box.replaceChildren();
+    const kinds = {};
+    for (const sec of latest.signal_sections || []) {
+      const wrap = el('div', 'sec');
+      const h = el('h3', null, sec.title + ' ');
+      h.append(el('span', 'lead', sec.lead));
+      wrap.append(h);
+      let note = sec.counts ? 'Counts toward ' + sec.counts + '.' : (sec.key === 'outcome' ? 'Not an input.' : 'Shown for context; not scored.');
+      if (sec.group_votes) {
+        const d = sec.group_votes.DRAM || {}, n = sec.group_votes.NAND || {};
+        const one = (g) => voteWord(g.vote) + (g.driver ? ', led by ' + g.driver : '');
+        note += ' Group reading now: ' + (d.vote === n.vote && d.driver === n.driver
+          ? one(d) + ', for DRAM and NAND.'
+          : 'DRAM ' + one(d) + ' · NAND ' + one(n) + '.');
       }
+      wrap.append(el('p', 'secnote', note));
+      const t = el('table', 'sig');
+      const hr = el('tr');
+      for (const c of ['Signal', 'Latest', 'Previous', 'Push on costs', 'What it means']) hr.append(el('th', null, c));
+      const thead = el('thead');
+      thead.append(hr);
+      t.append(thead);
+      const tb = el('tbody');
+      for (const r of sec.rows) {
+        kinds[r.kind] = (kinds[r.kind] || 0) + 1;
+        const tr = el('tr', 'k-' + r.kind);
+        const c1 = el('td');
+        c1.dataset.label = 'Signal';
+        const nm = el('div', 'nm', r.name);
+        nm.append(el('span', 'tag', r.component));
+        if (r.strongest_for && r.strongest_for.length) nm.append(el('span', 'tag star', '★ leads the ' + r.strongest_for.join(' and ') + ' group'));
+        c1.append(nm);
+        if (r.framework && r.framework !== r.name) c1.append(el('div', 'subl', r.framework));
+        tr.append(c1);
+        for (const [lab, rd] of [['Latest', r.latest], ['Previous', r.previous]]) {
+          const c = el('td', 'rd');
+          c.dataset.label = lab;
+          if (rd) { c.append(el('div', null, rd.display)); c.append(el('div', 'subl', rd.date)); } else c.append(el('div', 'subl', '—'));
+          tr.append(c);
+        }
+        const c4 = el('td');
+        c4.dataset.label = 'Push on costs';
+        c4.append(el('span', 'chip ' + r.impact.code, (CHIP[r.impact.code] ? CHIP[r.impact.code] + ' ' : '') + r.impact.label));
+        tr.append(c4);
+        const c5 = el('td');
+        c5.dataset.label = 'What it means';
+        c5.append(el('div', null, r.meaning));
+        const d = el('details');
+        d.append(el('summary', null, 'Details and source'));
+        const dl = el('dl');
+        for (const [k, v] of Object.entries(r.details || {})) {
+          if (v == null || v === '') continue;
+          dl.append(el('dt', null, k));
+          dl.append(el('dd', null, typeof v === 'number' ? fmt(v, 2) : String(v)));
+        }
+        d.append(dl);
+        const src = el('div', 'src');
+        for (const [label, url] of r.sources || []) {
+          const u = safeUrl(url);
+          if (!u) continue;
+          const a = el('a', null, label);
+          a.href = u; a.rel = 'noopener'; a.target = '_blank';
+          src.append(a);
+        }
+        d.append(src);
+        c5.append(d);
+        tr.append(c5);
+        tb.append(tr);
+      }
+      t.append(tb);
+      wrap.append(t);
+      box.append(wrap);
     }
-    document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', b.dataset.p === product ? 'true' : 'false'));
+    $('sig-count').textContent = (kinds.scored || 0) + ' scored signals, ' + ((kinds.context || 0) + (kinds.manual || 0)) + ' shown for context, '
+      + (kinds.placeholder || 0) + ' placeholders with no free feed, and the outcome.';
   }
 
   function backtest() {
@@ -139,7 +190,8 @@
         fetch('data/summary.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => null),
       ]);
       latest = l;
-      $('meta').textContent = 'Updated ' + l.run_date + ' · next update Monday · ' + l.indicators.length + ' indicators from public sources';
+      const scored = l.indicators.filter((i) => i.group in l.method.group_names).length;
+      $('meta').textContent = 'Updated ' + l.run_date + ' · next update Monday · ' + scored + ' scored signals from public sources';
       cards();
       note(s);
       signals();
@@ -151,6 +203,5 @@
       $('meta').textContent = 'The data could not be loaded: ' + e;
     }
   }
-  document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => { product = b.dataset.p; signals(); }));
   load();
 })();

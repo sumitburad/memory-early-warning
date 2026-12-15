@@ -43,12 +43,13 @@
 
   <section id="signals" class="panel">
     <h2>Signals</h2>
-    <p class="hint">Each indicator is compared with its own last eight readings. A clear rise or fall (z of 0.5 or more) is a vote; the vote is flipped for indicators where a rise means lower prices later. Each group takes its strongest member, so one move is not counted twice.</p>
-    <div class="tabs" role="tablist">
-      <button class="tab" data-p="DRAM" aria-selected="true">DRAM</button>
-      <button class="tab" data-p="NAND" aria-selected="false">NAND</button>
+    <p class="hint">Every signal in the framework, grouped by how far ahead it tends to lead contract prices. Each reading is compared with that signal's own last 8 readings: one clearly above or below them pushes costs up or eases them. Only signals with enough free history to test count toward the DRAM and NAND states; the rest are shown for context, with their source.</p>
+    <div class="chips" aria-label="Legend">
+      <span class="chip up">▲ Pushes costs up</span><span class="chip down">▼ Eases costs</span><span class="chip flat">● Neutral</span>
+      <span class="chip wait">◌ Not counted yet</span><span class="chip manual">✎ Context, entered by hand</span><span class="chip none">○ No free feed</span>
     </div>
-    <div class="tablewrap"><table id="sig"><thead><tr><th>Group</th><th>Indicator</th><th class="n">Latest</th><th>As of</th><th class="n">z</th><th>Vote</th><th>Source</th></tr></thead><tbody></tbody></table></div>
+    <p class="meta" id="sig-count"></p>
+    <div id="sig"></div>
   </section>
 
   <section class="panel">

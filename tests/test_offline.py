@@ -45,6 +45,7 @@ def test_degraded(tmp):
     for name, boards in (("seed_only", False), ("first_run", True)):
         data, site = os.path.join(tmp, name, "data"), os.path.join(tmp, name, "site")
         shutil.copytree(os.path.join(ROOT, "data", "seed"), os.path.join(data, "seed"))
+        shutil.copytree(os.path.join(ROOT, "data", "manual"), os.path.join(data, "manual"))
         os.makedirs(site)
         if boards:
             from mew import fetch
@@ -60,6 +61,9 @@ def test_degraded(tmp):
         # only one signal group has data, so there must be no call rather than a colour
         assert all(v[h]["state"] is None for v in latest["products"].values() for h in ("near", "far")), latest["products"]
         assert summary["source"] == "template" and "no call" in summary["text"]["headline"], summary["text"]
+        rows = [r for sec in latest["signal_sections"] for r in sec["rows"]]
+        assert len(rows) == 28 and all(r["sources"] and all(u.startswith("https://") for _, u in r["sources"]) for r in rows if r["kind"] != "outcome"), rows
+        assert {r["kind"] for r in rows} >= {"scored", "placeholder", "manual", "outcome", "context"}, {r["kind"] for r in rows}
         print(name, "ok:", {p: (v["near"]["state"], v["far"]["state"]) for p, v in latest["products"].items()},
               "| indicators voting:", sum(1 for i in latest["indicators"] if i.get("vote")))
 
