@@ -18,8 +18,10 @@
         const st = r.state || 'No call';
         const c = el('div', 'card ' + (r.state ? st.toLowerCase() : 'nocall'));
         c.append(el('div', 'label', p + ' · ' + HZ[hz]));
-        c.append(el('div', 'state', st));
-        c.append(el('div', null, MEANING[st] || 'not enough data'));
+        // the box colour shows the state; its name stays readable for screen readers only
+        const m = el('div', 'meaning');
+        m.append(el('span', 'sr-only', st + ': '), document.createTextNode(r.state ? MEANING[st] : 'No call: ' + MEANING[st]));
+        c.append(m);
         c.append(el('div', 'small', 'Composite ' + sgn(r.composite, 2) + ' · ' + r.confidence + ' confidence' + (r.agreement != null ? ' (' + r.agreement + '% of votes agree)' : '')));
         const l = r.likely || {};
         c.append(el('div', 'small', l.n ? ('After past quarters in this state: median ' + sgn(l.median) + '%, middle half ' + sgn(l.p25) + '% to ' + sgn(l.p75) + '% (' + l.n + ' quarters)') : 'No past quarters in this state yet.'));
