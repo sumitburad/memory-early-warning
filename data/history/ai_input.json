@@ -366,13 +366,13 @@
    ],
    "counts_toward_score": true,
    "group": "Corroboration",
-   "latest": 1135000.0,
+   "latest": 1138000.0,
    "unit": "KRW",
    "as_of": "2026-12-14",
-   "z_vs_trailing_8": -0.65,
+   "z_vs_trailing_8": -0.61,
    "vote": -1,
    "stale": false,
-   "change_vs_4_readings_ago_pct": 4.0
+   "change_vs_4_readings_ago_pct": 4.2
   },
   {
    "name": "Brent crude price (energy cost proxy)",
@@ -382,13 +382,13 @@
    ],
    "counts_toward_score": false,
    "group": "context only",
-   "latest": 84.77,
+   "latest": 84.78,
    "unit": "$ per barrel",
-   "as_of": "2026-12-07",
-   "z_vs_trailing_8": -1.73,
+   "as_of": "2026-12-14",
+   "z_vs_trailing_8": -1.29,
    "vote": -1,
    "stale": false,
-   "change_vs_4_readings_ago_pct": -11.6
+   "change_vs_4_readings_ago_pct": -8.4
   }
  ],
  "state_changes_since_last_week": [],
