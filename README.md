@@ -87,6 +87,11 @@ Once a quarter, when TrendForce publishes the next quarter's figures, add one ro
 
 Without the Gemini key everything still runs; the note is then a plain template.
 
+To refresh before Monday, use the **Refresh now** button at the top of the page. It opens this workflow on GitHub,
+where the repository owner taps Run workflow; the page updates in about 5 minutes. A public page cannot run the
+workflow by itself without exposing a GitHub key, so the run stays on GitHub, where only people with write access can
+start it.
+
 ## Run locally
 
 ```

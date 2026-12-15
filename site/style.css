@@ -85,3 +85,8 @@ dt { color: var(--muted); } dd { margin: 0; }
   dl { grid-template-columns: 1fr; } dt { margin-top: 4px; }
   tr.k-placeholder td.rd { display: none; }
 }
+.refresh { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.btn { display: inline-block; padding: 5px 14px; border-radius: 6px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 600; text-decoration: none; }
+.btn:hover, .btn:focus-visible { filter: brightness(1.1); }
+@media (prefers-color-scheme: dark) { .btn { color: #111; } }
+.refresh .hint { font-size: 12px; }
