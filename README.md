@@ -33,7 +33,7 @@ their source.
 | Foundry price guidance | 6–12 months | Placeholder | TSMC, DigiTimes |
 | CoWoS / advanced-packaging capacity | 6–12 months | Placeholder | TrendForce, TSMC |
 | ABF substrate lead times | 6–12 months | Placeholder | Trade press |
-| Energy / materials costs | 6–12 months | Context: Asian LNG price (energy only; no free materials series) | IMF via FRED |
+| Energy / materials costs | 6–12 months | Context: Brent crude price (energy only; no free materials series) | Yahoo Finance (EIA publishes the spot series) |
 | Spot price | 3–6 months | Scored: DDR5 16Gb, DDR4 8Gb, 512Gb TLC wafer | TrendForce price boards |
 | Spot-to-contract spread | 3–6 months | Scored for DDR4; NAND is a placeholder (no free TLC contract price) | TrendForce price boards |
 | Supplier inventory | 3–6 months | Scored by proxy: Micron inventory days | SEC filings |

@@ -235,17 +235,6 @@ def taiwan_3m_yoy(sid):
     return out
 
 
-def fred(sid):
-    """Monthly FRED series, dated at month end and treated as public 25 days later."""
-    out = []
-    for r in read_csv(path("fred", sid + ".csv")):
-        d = pdate(r["date"])
-        if d:
-            end = D(d.year + (d.month == 12), d.month % 12 + 1, 1) - dt.timedelta(days=1)
-            out.append((end, end + dt.timedelta(days=25), float(r["value"])))
-    return out
-
-
 def equity(sym):
     rows = read_csv(path("equities", sym.replace("^", "") + ".csv"))
     return [(pdate(r["date"]), pdate(r["date"]), float(r["close"])) for r in rows if pdate(r["date"])]
@@ -264,7 +253,7 @@ SRC = {
     "finmind_8299": ("Phison Electronics monthly revenue (TPEx, via FinMind open data)", "https://finmindtrade.com/"),
     "yahoo_mu": ("Micron share price (weekly close)", "https://finance.yahoo.com/quote/MU"),
     "yahoo_skh": ("SK hynix share price (weekly close)", "https://finance.yahoo.com/quote/000660.KS"),
-    "fred_lng": ("IMF Asian LNG price, via FRED", "https://fred.stlouisfed.org/series/PNGASJPUSDM"),
+    "yahoo_brent": ("Brent crude futures, weekly close (EIA publishes the spot series)", "https://finance.yahoo.com/quote/BZ%3DF"),
 }
 
 GROUPS = {
@@ -305,7 +294,7 @@ def build_indicators(as_of):
         ("eq_mu", "Micron share price", ["DRAM", "NAND"], "corroboration", 1, "$", equity("MU"), "yahoo_mu", "weekly"),
         ("eq_skh", "SK hynix share price", ["DRAM"], "corroboration", 1, "KRW", equity("000660.KS"), "yahoo_skh", "weekly"),
         # context only: shown on the page, not in any group, so never scored
-        ("energy_lng", "Asian LNG price (energy for fabs)", ["DRAM", "NAND"], "context", 1, "$ per MMBtu", fred("PNGASJPUSDM"), "fred_lng", "monthly"),
+        ("energy", "Brent crude price (energy cost proxy)", ["DRAM", "NAND"], "context", 1, "$ per barrel", equity("BZ=F"), "yahoo_brent", "weekly"),
     ]
     out = {}
     for iid, name, prods, grp, direction, unit, series, src, freq in defs:

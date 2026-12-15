@@ -54,7 +54,7 @@ def compact(latest):
              "wafer_spot": "TrendForce NAND price board", "taiwan_2408": "Nanya monthly revenue",
              "taiwan_8299": "Phison monthly revenue", "equity_MU": "Micron share price",
              "equity_000660.KS": "SK hynix share price", "equity_^SOX": "chip share index",
-             "fred_PNGASJPUSDM": "Asian LNG price (FRED)"}
+             "equity_BZ=F": "Brent crude price"}
     sec = [k[6:] for k in failed if k.startswith("edgar_")]
     failed = [names.get(k, k) for k in failed if not k.startswith("edgar_")] + (["SEC filings for " + ", ".join(sec)] if sec else [])
     return {"run_date": latest["run_date"], "products": prods, "indicators": inds, "state_changes_since_last_week": latest["changes"],

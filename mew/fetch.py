@@ -163,7 +163,7 @@ def fetch_taiwan(log):
 
 
 # ---------------------------------------------------------------- equities (weekly closes)
-EQUITIES = {"MU": "Micron", "000660.KS": "SK hynix", "^SOX": "PHLX Semiconductor index"}
+EQUITIES = {"MU": "Micron", "000660.KS": "SK hynix", "^SOX": "PHLX Semiconductor index", "BZ=F": "Brent crude futures"}
 STOOQ = {"MU": "mu.us", "^SOX": "^sox"}
 
 
@@ -202,30 +202,9 @@ def fetch_equities(log):
             log["equity_" + sym] = {"ok": False, "error": err or f"{len(rows)} weeks"}
 
 
-FRED = {"PNGASJPUSDM": "Asian LNG price (IMF, monthly)"}
-
-
-def fetch_fred(log):
-    """Public FRED series as CSV (no key needed)."""
-    for sid in FRED:
-        try:
-            r = get("https://fred.stlouisfed.org/graph/fredgraph.csv", params={"id": sid})
-            rows = []
-            for line in r.text.strip().splitlines()[1:]:
-                d, _, v = line.partition(",")
-                if v.strip() not in ("", "."):
-                    rows.append({"date": d.strip(), "value": float(v)})
-            if len(rows) < 24:
-                raise ValueError(f"only {len(rows)} rows")
-            write_csv(path("fred", sid + ".csv"), rows, ["date", "value"])
-            log["fred_" + sid] = {"ok": True, "rows": len(rows), "latest": rows[-1]["date"]}
-        except Exception as e:  # noqa: BLE001
-            log["fred_" + sid] = {"ok": False, "error": str(e)[:200]}
-
-
 def main():
     log = {"started": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
-    for step in (fetch_boards, fetch_edgar, fetch_taiwan, fetch_equities, fetch_fred):
+    for step in (fetch_boards, fetch_edgar, fetch_taiwan, fetch_equities):
         try:
             step(log)
         except Exception:  # noqa: BLE001

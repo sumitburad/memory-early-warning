@@ -80,9 +80,9 @@ META = {
                    lead="0–6 months", reliability="Not rated", risk="Moves with the wider stock market", measure="SK hynix weekly closing share price",
                    up="suggests investors expect firmer memory prices",
                    down="suggests investors expect softer memory prices"),
-    "energy_lng": dict(framework="Energy / materials costs", component="Wafers (all chips)", type="Leading / coincident",
-                       lead="6–12 months", reliability="Low-Med", risk="A small share of wafer cost",
-                       measure="Energy only: IMF Asian LNG price, monthly (no free series for wafer materials)",
+    "energy": dict(framework="Energy / materials costs", component="Wafers (all chips)", type="Leading / coincident",
+                   lead="6–12 months", reliability="Low-Med", risk="A small share of wafer cost",
+                   measure="Energy only: Brent crude futures, weekly close (no free series for wafer materials)",
                        up="raises wafer costs, a small share of the total",
                        down="trims wafer costs, a small share of the total"),
 }
@@ -139,7 +139,7 @@ PLACEHOLDERS = [
 # Row order inside each section, following the framework table. "outcome_DRAM"/"outcome_NAND" are the contract prints.
 ORDER = {
     "capacity": ["new_fabs", "wwsems_billings", "equip_rev", "sme_book_to_bill", "mu_capex", "bit_supply"],
-    "demand": ["hbm_share", "hyper_capex", "foundry_price", "cowos", "abf_lead_times", "energy_lng"],
+    "demand": ["hbm_share", "hyper_capex", "foundry_price", "cowos", "abf_lead_times", "energy"],
     "tightness": ["spot_ddr5", "spot_ddr4", "spot_wafer", "spread_ddr4", "spread_nand", "mu_dio", "fab_utilization", "pc_shipments"],
     "policy": ["trade_policy"],
     "corroboration": ["nanya_rev", "phison_rev", "mu_gm", "eq_mu", "eq_skh"],
@@ -158,8 +158,8 @@ def fmt_value(v, unit):
         return f"${v:,.2f} per chip"
     if unit == "$ per 512Gb":
         return f"${v:,.2f} per 512Gb"
-    if unit == "$ per MMBtu":
-        return f"${v:,.2f} per MMBtu"
+    if unit == "$ per barrel":
+        return f"${v:,.2f} per barrel"
     if unit == "$":
         return f"${v:,.2f}"
     if unit == "$bn":
