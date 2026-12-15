@@ -39,8 +39,8 @@
    "horizon": "next 1-2 quarters",
    "composite": -1.0,
    "state": "Green",
-   "confidence": "High",
-   "agreement": 75,
+   "confidence": "Medium",
+   "agreement": 67,
    "groups_used": [
     "tightness",
     "corroboration"

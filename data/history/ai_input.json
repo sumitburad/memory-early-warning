@@ -8,8 +8,8 @@
     "state": "Green",
     "raw_state": "Green",
     "pending": null,
-    "confidence": "High",
-    "agreement": 75,
+    "confidence": "Medium",
+    "agreement": 67,
     "meaning": "flat to down",
     "likely_range_from_past_quarters_in_this_state": {
      "n": 15,
@@ -180,9 +180,9 @@
    ],
    "counts_toward_score": true,
    "group": "Market tightness",
-   "latest": 54.0,
+   "latest": 53.2,
    "unit": "$ per chip",
-   "as_of": "2026-12-14",
+   "as_of": "2026-12-15",
    "z_vs_trailing_8": null,
    "vote": null,
    "stale": null,
@@ -195,13 +195,13 @@
    ],
    "counts_toward_score": true,
    "group": "Market tightness",
-   "latest": 40.232,
+   "latest": 40.143,
    "unit": "$ per chip",
-   "as_of": "2026-12-14",
-   "z_vs_trailing_8": -1.97,
+   "as_of": "2026-12-15",
+   "z_vs_trailing_8": -2.01,
    "vote": -1,
    "stale": false,
-   "change_vs_4_readings_ago_pct": -9.1
+   "change_vs_4_readings_ago_pct": -9.3
   },
   {
    "name": "DDR4 8Gb spot premium over the month's contract price",
@@ -351,13 +351,13 @@
    ],
    "counts_toward_score": true,
    "group": "Corroboration",
-   "latest": 756.75,
+   "latest": 762.815,
    "unit": "$",
-   "as_of": "2026-12-07",
-   "z_vs_trailing_8": -0.03,
+   "as_of": "2026-12-14",
+   "z_vs_trailing_8": 0.19,
    "vote": 0,
    "stale": false,
-   "change_vs_4_readings_ago_pct": -2.8
+   "change_vs_4_readings_ago_pct": 28.3
   },
   {
    "name": "SK hynix share price",
@@ -366,13 +366,13 @@
    ],
    "counts_toward_score": true,
    "group": "Corroboration",
-   "latest": 1138000.0,
+   "latest": 1155000.0,
    "unit": "KRW",
    "as_of": "2026-12-14",
-   "z_vs_trailing_8": -0.61,
-   "vote": -1,
+   "z_vs_trailing_8": -0.43,
+   "vote": 0,
    "stale": false,
-   "change_vs_4_readings_ago_pct": 4.2
+   "change_vs_4_readings_ago_pct": 5.8
   },
   {
    "name": "Brent crude price (energy cost proxy)",
@@ -382,13 +382,13 @@
    ],
    "counts_toward_score": false,
    "group": "context only",
-   "latest": 84.78,
+   "latest": 82.31,
    "unit": "$ per barrel",
    "as_of": "2026-12-14",
-   "z_vs_trailing_8": -1.29,
+   "z_vs_trailing_8": -1.52,
    "vote": -1,
    "stale": false,
-   "change_vs_4_readings_ago_pct": -8.4
+   "change_vs_4_readings_ago_pct": -11.1
   }
  ],
  "state_changes_since_last_week": [],
