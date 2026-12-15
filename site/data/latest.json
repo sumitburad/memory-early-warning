@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-14T18:33:37+00:00",
- "run_date": "2026-12-14",
+ "generated": "2026-12-15T01:55:54+00:00",
+ "run_date": "2026-12-15",
  "method": {
   "trailing_observations": 8,
   "vote_threshold_z": 0.5,
@@ -64,8 +64,8 @@
     "horizon": "next 1-2 quarters",
     "composite": -1.0,
     "state": "Green",
-    "confidence": "Medium",
-    "agreement": 67,
+    "confidence": "High",
+    "agreement": 75,
     "groups_used": [
      "tightness",
      "corroboration"
@@ -913,7 +913,7 @@
   },
   {
    "id": "hyper_capex",
-   "name": "Hyperscaler capex growth (trailing four quarters)",
+   "name": "Hyperscaler capex growth",
    "products": [
     "DRAM",
     "NAND"
@@ -1152,7 +1152,7 @@
   },
   {
    "id": "mu_capex",
-   "name": "Micron capex growth (trailing four quarters)",
+   "name": "Micron capex growth",
    "products": [
     "DRAM",
     "NAND"
@@ -1419,7 +1419,7 @@
   },
   {
    "id": "equip_rev",
-   "name": "Chip-equipment makers' revenue growth (trailing four quarters)",
+   "name": "Chip-equipment makers' revenue growth",
    "products": [
     "DRAM",
     "NAND"
@@ -1690,7 +1690,7 @@
   },
   {
    "id": "nanya_rev",
-   "name": "Nanya Technology revenue, three months, year on year",
+   "name": "Nanya revenue growth",
    "products": [
     "DRAM"
    ],
@@ -2352,7 +2352,7 @@
   },
   {
    "id": "phison_rev",
-   "name": "Phison revenue, three months, year on year",
+   "name": "Phison revenue growth",
    "products": [
     "NAND"
    ],
@@ -3324,14 +3324,18 @@
    "frequency": "weekly",
    "source": "Micron share price (weekly close)",
    "source_url": "https://finance.yahoo.com/quote/MU",
-   "n": 784,
-   "latest": 773.2801,
-   "as_of": "2026-12-14",
-   "mean8": 744.486,
-   "z": 0.3,
+   "n": 783,
+   "latest": 756.75,
+   "as_of": "2026-12-07",
+   "mean8": 759.747,
+   "z": -0.03,
    "vote": 0,
    "stale": false,
    "history": [
+    [
+     "2023-11-20",
+     76.1353
+    ],
     [
      "2023-11-27",
      75.2043
@@ -3386,7 +3390,7 @@
     ],
     [
      "2024-02-26",
-     94.3667
+     94.3668
     ],
     [
      "2024-03-04",
@@ -3410,7 +3414,7 @@
     ],
     [
      "2024-04-08",
-     121.6288
+     121.6287
     ],
     [
      "2024-04-15",
@@ -3682,7 +3686,7 @@
     ],
     [
      "2025-07-28",
-     104.6954
+     104.6955
     ],
     [
      "2025-08-04",
@@ -3702,11 +3706,11 @@
     ],
     [
      "2025-09-01",
-     131.1388
+     131.1389
     ],
     [
      "2025-09-08",
-     156.9534
+     156.9533
     ],
     [
      "2025-09-15",
@@ -3730,11 +3734,11 @@
     ],
     [
      "2025-10-20",
-     218.7716
+     218.7715
     ],
     [
      "2025-10-27",
-     223.5162
+     223.5161
     ],
     [
      "2025-11-03",
@@ -3746,7 +3750,7 @@
     ],
     [
      "2025-11-17",
-     207.1348
+     207.1347
     ],
     [
      "2025-11-24",
@@ -3758,11 +3762,11 @@
     ],
     [
      "2025-12-08",
-     240.8665
+     240.8664
     ],
     [
      "2025-12-15",
-     265.6184
+     265.6183
     ],
     [
      "2025-12-22",
@@ -3806,11 +3810,11 @@
     ],
     [
      "2026-03-02",
-     370.0294
+     370.0293
     ],
     [
      "2026-03-09",
-     425.8186
+     425.8185
     ],
     [
      "2026-03-16",
@@ -3822,11 +3826,11 @@
     ],
     [
      "2026-03-30",
-     366.126
+     366.1261
     ],
     [
      "2026-04-06",
-     420.4592
+     420.4591
     ],
     [
      "2026-04-13",
@@ -3842,7 +3846,7 @@
     ],
     [
      "2026-05-04",
-     746.5776
+     746.5777
     ],
     [
      "2026-05-11",
@@ -3858,7 +3862,7 @@
     ],
     [
      "2026-06-01",
-     863.7412
+     863.7411
     ],
     [
      "2026-06-08",
@@ -3866,11 +3870,11 @@
     ],
     [
      "2026-06-15",
-     1133.6371
+     1133.6372
     ],
     [
      "2026-06-22",
-     1131.9778
+     1131.9777
     ],
     [
      "2026-06-29",
@@ -3967,10 +3971,6 @@
     [
      "2026-12-07",
      756.75
-    ],
-    [
-     "2026-12-14",
-     773.2801
     ]
    ]
   },
@@ -3986,33 +3986,29 @@
    "frequency": "weekly",
    "source": "SK hynix share price (weekly close)",
    "source_url": "https://finance.yahoo.com/quote/000660.KS",
-   "n": 783,
-   "latest": 1165000.0,
-   "as_of": "2026-12-07",
-   "mean8": 1206239.641,
-   "z": -0.43,
-   "vote": 0,
+   "n": 784,
+   "latest": 1144500.0,
+   "as_of": "2026-12-14",
+   "mean8": 1195884.594,
+   "z": -0.55,
+   "vote": -1,
    "stale": false,
    "history": [
     [
-     "2023-11-20",
-     123162.375
-    ],
-    [
      "2023-11-27",
-     127588.5234
+     127588.5156
     ],
     [
      "2023-12-04",
-     122681.2734
+     122681.2812
     ],
     [
      "2023-12-11",
-     134708.8594
+     134708.8438
     ],
     [
      "2023-12-18",
-     135286.1562
+     135286.125
     ],
     [
      "2023-12-25",
@@ -4020,11 +4016,11 @@
     ],
     [
      "2024-01-01",
-     132585.6406
+     132585.625
     ],
     [
      "2024-01-08",
-     129307.1641
+     129307.1406
     ],
     [
      "2024-01-15",
@@ -4032,11 +4028,11 @@
     ],
     [
      "2024-01-22",
-     131139.25
+     131139.2344
     ],
     [
      "2024-01-29",
-     130078.5469
+     130078.5859
     ],
     [
      "2024-02-05",
@@ -4044,11 +4040,11 @@
     ],
     [
      "2024-02-12",
-     141553.25
+     141553.2344
     ],
     [
      "2024-02-19",
-     155631.4219
+     155631.4375
     ],
     [
      "2024-02-26",
@@ -4056,19 +4052,19 @@
     ],
     [
      "2024-03-04",
-     165756.1406
+     165756.1562
     ],
     [
      "2024-03-11",
-     155438.5938
+     155438.5781
     ],
     [
      "2024-03-18",
-     163731.1875
+     163731.2188
     ],
     [
      "2024-03-25",
-     176752.0938
+     176752.0469
     ],
     [
      "2024-04-01",
@@ -4080,19 +4076,19 @@
     ],
     [
      "2024-04-15",
-     167383.2344
+     167383.2656
     ],
     [
      "2024-04-22",
-     171729.5938
+     171729.625
     ],
     [
      "2024-04-29",
-     167286.6719
+     167286.6406
     ],
     [
      "2024-05-06",
-     173757.9219
+     173757.8906
     ],
     [
      "2024-05-13",
@@ -4100,11 +4096,11 @@
     ],
     [
      "2024-05-20",
-     191819.4375
+     191819.4531
     ],
     [
      "2024-05-27",
-     182740.375
+     182740.3906
     ],
     [
      "2024-06-03",
@@ -4116,7 +4112,7 @@
     ],
     [
      "2024-06-17",
-     226010.8281
+     226010.8438
     ],
     [
      "2024-06-24",
@@ -4124,23 +4120,23 @@
     ],
     [
      "2024-07-01",
-     228231.4375
+     228231.4844
     ],
     [
      "2024-07-08",
-     225330.2031
+     225330.2188
     ],
     [
      "2024-07-15",
-     202603.7656
+     202603.7812
     ],
     [
      "2024-07-22",
-     185486.4062
+     185486.3906
     ],
     [
      "2024-07-29",
-     167498.6875
+     167498.6719
     ],
     [
      "2024-08-05",
@@ -4156,7 +4152,7 @@
     ],
     [
      "2024-08-26",
-     167982.2344
+     167982.2188
     ],
     [
      "2024-09-02",
@@ -4164,43 +4160,43 @@
     ],
     [
      "2024-09-09",
-     157441.0312
+     157441.0156
     ],
     [
      "2024-09-16",
-     151928.6719
+     151928.6562
     ],
     [
      "2024-09-23",
-     178045.0
+     178045.0156
     ],
     [
      "2024-09-30",
-     168648.75
+     168648.7188
     ],
     [
      "2024-10-07",
-     180176.1406
+     180176.1562
     ],
     [
      "2024-10-14",
-     181435.4219
+     181435.4531
     ],
     [
      "2024-10-21",
-     194706.4844
+     194706.4531
     ],
     [
      "2024-10-28",
-     176495.1406
+     176495.125
     ],
     [
      "2024-11-04",
-     194222.0938
+     194222.1406
     ],
     [
      "2024-11-11",
-     172620.375
+     172620.3438
     ],
     [
      "2024-11-18",
@@ -4208,7 +4204,7 @@
     ],
     [
      "2024-11-25",
-     154893.3438
+     154893.3594
     ],
     [
      "2024-12-02",
@@ -4220,15 +4216,15 @@
     ],
     [
      "2024-12-16",
-     163224.0781
+     163224.0625
     ],
     [
      "2024-12-23",
-     169036.2031
+     169036.2188
     ],
     [
      "2024-12-30",
-     176204.5
+     176204.5156
     ],
     [
      "2025-01-06",
@@ -4236,35 +4232,35 @@
     ],
     [
      "2025-01-13",
-     207783.7812
+     207783.7656
     ],
     [
      "2025-01-20",
-     214080.2656
+     214080.25
     ],
     [
      "2025-01-27",
-     192962.8281
+     192962.8125
     ],
     [
      "2025-02-03",
-     196643.8594
+     196643.8438
     ],
     [
      "2025-02-10",
-     203424.6875
+     203424.6562
     ],
     [
      "2025-02-17",
-     202940.3125
+     202940.3438
     ],
     [
      "2025-02-24",
-     185435.8125
+     185435.7969
     ],
     [
      "2025-03-03",
-     187580.7188
+     187580.7031
     ],
     [
      "2025-03-10",
@@ -4272,7 +4268,7 @@
     ],
     [
      "2025-03-17",
-     210102.0938
+     210102.0781
     ],
     [
      "2025-03-24",
@@ -4280,7 +4276,7 @@
     ],
     [
      "2025-03-31",
-     177636.2031
+     177636.1875
     ],
     [
      "2025-04-07",
@@ -4288,15 +4284,15 @@
     ],
     [
      "2025-04-14",
-     170616.5312
+     170616.5469
     ],
     [
      "2025-04-21",
-     179781.0781
+     179781.0938
     ],
     [
      "2025-04-28",
-     181341.0
+     181341.0156
     ],
     [
      "2025-05-05",
@@ -4308,7 +4304,7 @@
     ],
     [
      "2025-05-19",
-     194990.3281
+     194990.3438
     ],
     [
      "2025-05-26",
@@ -4320,15 +4316,15 @@
     ],
     [
      "2025-06-09",
-     230015.7969
+     230015.8125
     ],
     [
      "2025-06-16",
-     251015.125
+     251015.1094
     ],
     [
      "2025-06-23",
-     277386.375
+     277386.3438
     ],
     [
      "2025-06-30",
@@ -4336,15 +4332,15 @@
     ],
     [
      "2025-07-07",
-     287641.8438
+     287641.8125
     ],
     [
      "2025-07-14",
-     262735.6562
+     262735.6875
     ],
     [
      "2025-07-21",
-     259805.5312
+     259805.5469
     ],
     [
      "2025-07-28",
@@ -4356,15 +4352,15 @@
     ],
     [
      "2025-08-11",
-     270061.0312
+     270061.0625
     ],
     [
      "2025-08-18",
-     245154.8438
+     245154.8125
     ],
     [
      "2025-08-25",
-     263115.1562
+     263115.1875
     ],
     [
      "2025-09-01",
@@ -4376,15 +4372,15 @@
     ],
     [
      "2025-09-15",
-     347722.8438
+     347722.8125
     ],
     [
      "2025-09-22",
-     329138.5312
+     329138.4688
     ],
     [
      "2025-09-29",
-     386847.75
+     386847.7812
     ],
     [
      "2025-10-06",
@@ -4392,19 +4388,19 @@
     ],
     [
      "2025-10-13",
-     455316.375
+     455316.4375
     ],
     [
      "2025-10-20",
-     498842.875
+     498842.8438
     ],
     [
      "2025-10-27",
-     546770.9375
+     546770.875
     ],
     [
      "2025-11-03",
-     567311.5625
+     567311.5
     ],
     [
      "2025-11-10",
@@ -4412,11 +4408,11 @@
     ],
     [
      "2025-11-17",
-     509602.25
+     509602.2188
     ],
     [
      "2025-11-24",
-     518776.625
+     518776.5938
     ],
     [
      "2025-12-01",
@@ -4424,11 +4420,11 @@
     ],
     [
      "2025-12-08",
-     558908.5
+     558908.4375
     ],
     [
      "2025-12-15",
-     535416.5625
+     535416.625
     ],
     [
      "2025-12-22",
@@ -4444,15 +4440,15 @@
     ],
     [
      "2026-01-12",
-     739990.75
+     739990.8125
     ],
     [
      "2026-01-19",
-     750757.8125
+     750757.875
     ],
     [
      "2026-01-26",
-     889750.8125
+     889750.875
     ],
     [
      "2026-02-02",
@@ -4460,11 +4456,11 @@
     ],
     [
      "2026-02-09",
-     861364.875
+     861364.9375
     ],
     [
      "2026-02-16",
-     928903.875
+     928903.8125
     ],
     [
      "2026-02-23",
@@ -4472,7 +4468,7 @@
     ],
     [
      "2026-03-02",
-     906102.125
+     906102.0625
     ],
     [
      "2026-03-09",
@@ -4480,11 +4476,11 @@
     ],
     [
      "2026-03-16",
-     987494.4375
+     987494.375
     ],
     [
      "2026-03-23",
-     914927.75
+     914927.8125
     ],
     [
      "2026-03-30",
@@ -4492,7 +4488,7 @@
     ],
     [
      "2026-04-06",
-     1007106.9375
+     1007107.0
     ],
     [
      "2026-04-13",
@@ -4516,7 +4512,7 @@
     ],
     [
      "2026-05-18",
-     1903402.875
+     1903402.75
     ],
     [
      "2026-05-25",
@@ -4633,7 +4629,1188 @@
     [
      "2026-12-07",
      1165000.0
+    ],
+    [
+     "2026-12-14",
+     1144500.0
     ]
+   ]
+  },
+  {
+   "id": "energy_lng",
+   "name": "Asian LNG price (energy for fabs)",
+   "products": [
+    "DRAM",
+    "NAND"
+   ],
+   "group": "context",
+   "direction": 1,
+   "unit": "$ per MMBtu",
+   "frequency": "monthly",
+   "source": "IMF Asian LNG price, via FRED",
+   "source_url": "https://fred.stlouisfed.org/series/PNGASJPUSDM",
+   "n": 0,
+   "latest": null,
+   "as_of": null,
+   "mean8": null,
+   "z": null,
+   "vote": null,
+   "history": []
+  }
+ ],
+ "signal_sections": [
+  {
+   "key": "capacity",
+   "title": "Capacity",
+   "lead": "12–30 months ahead",
+   "counts": "quarters 3–4",
+   "group_votes": {
+    "DRAM": {
+     "vote": -1,
+     "driver": "Chip-equipment makers' revenue growth"
+    },
+    "NAND": {
+     "vote": -1,
+     "driver": "Chip-equipment makers' revenue growth"
+    }
+   },
+   "rows": [
+    {
+     "id": "new_fabs",
+     "name": "New-fab timelines",
+     "framework": "New-fab timelines",
+     "component": "DRAM / wafers",
+     "details": {
+      "Type": "Leading",
+      "Lead": "18–30 months",
+      "Rule": "A new fab coming online adds supply and eases prices later; delays keep supply tight.",
+      "Frequency": "event",
+      "Reliability": "Med",
+      "False-signal risk": "Ramp and qualification slips",
+      "Data": "event-based (company announcements)"
+     },
+     "sources": [
+      [
+       "Micron investor news",
+       "https://investors.micron.com/"
+      ],
+      [
+       "SK hynix newsroom",
+       "https://news.skhynix.com/"
+      ],
+      [
+       "Samsung newsroom",
+       "https://news.samsung.com/global/"
+      ]
+     ],
+     "strongest_for": [],
+     "kind": "placeholder",
+     "latest": null,
+     "previous": null,
+     "impact": {
+      "code": "none",
+      "label": "No free feed"
+     },
+     "meaning": "A new fab coming online adds supply and eases prices later; delays keep supply tight. Not scored: event-based (company announcements)."
+    },
+    {
+     "id": "wwsems_billings",
+     "name": "Equipment billings, worldwide (SEMI WWSEMS)",
+     "framework": "Equipment billings, worldwide (SEMI WWSEMS)",
+     "component": "Wafers (all chips)",
+     "details": {
+      "Type": "Leading",
+      "Lead": "12–18 months",
+      "Rule": "Rising equipment billings mean more chip capacity in 12–18 months.",
+      "Frequency": "quarterly",
+      "Reliability": "Med-High",
+      "False-signal risk": "Capacity is not the same as qualified parts",
+      "Data": "free quarterly headline only, entered by hand"
+     },
+     "sources": [
+      [
+       "Source of the latest reading",
+       "https://www.semi.org/en/semi-press-release/global-semiconductor-equipment-billings-increased-45-percent-year-over-year-in-q3-2026-semi-reports"
+      ],
+      [
+       "SEMI WWSEMS press releases",
+       "https://www.semi.org/en/semi-press-release/global-semiconductor-equipment-billings-increased-45-percent-year-over-year-in-q3-2026-semi-reports"
+      ]
+     ],
+     "strongest_for": [],
+     "kind": "manual",
+     "latest": {
+      "value": 48.84,
+      "display": "$48.84bn (+45% YoY, +21% QoQ)",
+      "as_of": "2026-09-30",
+      "date": "Q3 2026"
+     },
+     "previous": {
+      "value": 40.53,
+      "display": "$40.53bn (+23% YoY, +11% QoQ)",
+      "as_of": "2026-06-30",
+      "date": "Q2 2026"
+     },
+     "impact": {
+      "code": "manual",
+      "label": "Context · entered by hand"
+     },
+     "meaning": "Up 20.5% since Q2 2026. Rising equipment billings mean more chip capacity in 12–18 months. Shown for context; not scored."
+    },
+    {
+     "id": "equip_rev",
+     "name": "Chip-equipment makers' revenue growth",
+     "framework": "Equipment billings",
+     "component": "Wafers (all chips)",
+     "kind": "scored",
+     "latest": {
+      "value": 24.13,
+      "display": "+24.1% YoY",
+      "as_of": "2026-09-30",
+      "date": "Q3 2026"
+     },
+     "previous": {
+      "value": 14.26,
+      "display": "+14.3% YoY",
+      "as_of": "2026-06-30",
+      "date": "Q2 2026"
+     },
+     "impact": {
+      "code": "down",
+      "label": "Eases DRAM and NAND costs"
+     },
+     "meaning": "Up 9.9 pts since Q2 2026; far above its last 8 readings, which adds chip capacity in 12–18 months and tends to ease prices then.",
+     "strongest_for": [
+      "DRAM",
+      "NAND"
+     ],
+     "details": {
+      "Measured here": "Proxy: Applied Materials, Lam Research and KLA revenue, trailing four quarters vs a year earlier",
+      "Type": "Leading",
+      "Lead": "12–18 months",
+      "Rule": "Above its recent range it adds chip capacity in 12–18 months and tends to ease prices then; below it, it means less new capacity in 12–18 months.",
+      "Frequency": "quarterly",
+      "Reliability": "Med-High",
+      "False-signal risk": "Capacity is not the same as qualified parts",
+      "vs last 8 readings (z)": 2.98,
+      "Readings so far": 62
+     },
+     "sources": [
+      [
+       "Applied Materials, Lam Research and KLA filings (SEC XBRL)",
+       "https://www.sec.gov/edgar/search/"
+      ]
+     ]
+    },
+    {
+     "id": "sme_book_to_bill",
+     "name": "Equipment book-to-bill",
+     "framework": "Equipment book-to-bill",
+     "component": "Wafers (all chips)",
+     "details": {
+      "Type": "Leading",
+      "Lead": "9–15 months",
+      "Rule": "Above 1 means equipment orders exceed shipments, so more capacity is coming.",
+      "Frequency": "monthly",
+      "Reliability": "Med",
+      "False-signal risk": "Noisy month to month",
+      "Data": "discontinued (SEMI stopped publishing book-to-bill in 2017)"
+     },
+     "sources": [
+      [
+       "SEMI billings report notice",
+       "https://www.semi.org/en/MarketInfo/billings"
+      ]
+     ],
+     "strongest_for": [],
+     "kind": "placeholder",
+     "latest": null,
+     "previous": null,
+     "impact": {
+      "code": "none",
+      "label": "No free feed"
+     },
+     "meaning": "Above 1 means equipment orders exceed shipments, so more capacity is coming. Not scored: discontinued (SEMI stopped publishing book-to-bill in 2017)."
+    },
+    {
+     "id": "mu_capex",
+     "name": "Micron capex growth",
+     "framework": "Memory supplier capex and bit supply",
+     "component": "DRAM + NAND",
+     "kind": "scored",
+     "latest": {
+      "value": 93.68,
+      "display": "+93.7% YoY",
+      "as_of": "2026-09-30",
+      "date": "Q3 2026"
+     },
+     "previous": {
+      "value": 89.65,
+      "display": "+89.7% YoY",
+      "as_of": "2026-06-30",
+      "date": "Q2 2026"
+     },
+     "impact": {
+      "code": "down",
+      "label": "Eases DRAM and NAND costs"
+     },
+     "meaning": "Up 4.0 pts since Q2 2026; above its last 8 readings, which adds supply in 12–18 months and tends to ease prices then.",
+     "strongest_for": [],
+     "details": {
+      "Measured here": "Micron capex, trailing four quarters vs a year earlier (Samsung and SK hynix do not file with the SEC)",
+      "Type": "Leading",
+      "Lead": "12–18 months",
+      "Rule": "Above its recent range it adds supply in 12–18 months and tends to ease prices then; below it, it limits supply in 12–18 months and tends to firm prices then.",
+      "Frequency": "quarterly",
+      "Reliability": "Med-High",
+      "False-signal risk": "Node migration dilutes added capacity",
+      "vs last 8 readings (z)": 0.72,
+      "Readings so far": 61
+     },
+     "sources": [
+      [
+       "Micron 10-Q and 10-K filings (SEC XBRL)",
+       "https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json"
+      ]
+     ]
+    },
+    {
+     "id": "bit_supply",
+     "name": "Memory bit-supply growth",
+     "framework": "Memory bit-supply growth",
+     "component": "DRAM + NAND",
+     "details": {
+      "Type": "Leading",
+      "Lead": "12–18 months",
+      "Rule": "Slower bit-supply growth tightens supply later and lifts prices.",
+      "Frequency": "quarterly",
+      "Reliability": "Med-High",
+      "False-signal risk": "Node migration dilutes added capacity",
+      "Data": "paid data (TrendForce)"
+     },
+     "sources": [
+      [
+       "TrendForce press center",
+       "https://www.trendforce.com/presscenter/news"
+      ]
+     ],
+     "strongest_for": [],
+     "kind": "placeholder",
+     "latest": null,
+     "previous": null,
+     "impact": {
+      "code": "none",
+      "label": "No free feed"
+     },
+     "meaning": "Slower bit-supply growth tightens supply later and lifts prices. Not scored: paid data (TrendForce)."
+    }
+   ]
+  },
+  {
+   "key": "demand",
+   "title": "Demand and input costs",
+   "lead": "6–12 months ahead",
+   "counts": "quarters 3–4",
+   "group_votes": {
+    "DRAM": {
+     "vote": 1,
+     "driver": "Hyperscaler capex growth"
+    },
+    "NAND": {
+     "vote": 1,
+     "driver": "Hyperscaler capex growth"
+    }
+   },
+   "rows": [
+    {
+     "id": "hbm_share",
+     "name": "HBM bit share / allocation",
+     "framework": "HBM bit share / allocation",
+     "component": "DRAM",
+     "details": {
+      "Type": "Leading",
+      "Lead": "6–12 months",
+      "Rule": "More wafers moved to HBM leave less for standard DRAM (an HBM bit takes about three times the wafer area), lifting DDR5 prices.",
+      "Frequency": "quarterly",
+      "Reliability": "High",
+      "False-signal risk": "HBM yield swings",
+      "Data": "paid data (TrendForce, TechInsights)"
+     },
+     "sources": [
+      [
+       "TrendForce press center",
+       "https://www.trendforce.com/presscenter/news"
+      ],
+      [
+       "TechInsights",
+       "https://www.techinsights.com/"
+      ]
+     ],
+     "strongest_for": [],
+     "kind": "placeholder",
+     "latest": null,
+     "previous": null,
+     "impact": {
+      "code": "none",
+      "label": "No free feed"
+     },
+     "meaning": "More wafers moved to HBM leave less for standard DRAM (an HBM bit takes about three times the wafer area), lifting DDR5 prices. Not scored: paid data (TrendForce, TechInsights)."
+    },
+    {
+     "id": "hyper_capex",
+     "name": "Hyperscaler capex growth",
+     "framework": "Hyperscaler capex",
+     "component": "All",
+     "kind": "scored",
+     "latest": {
+      "value": 93.47,
+      "display": "+93.5% YoY",
+      "as_of": "2026-09-30",
+      "date": "Q3 2026"
+     },
+     "previous": {
+      "value": 81.2,
+      "display": "+81.2% YoY",
+      "as_of": "2026-06-30",
+      "date": "Q2 2026"
+     },
+     "impact": {
+      "code": "up",
+      "label": "Pushes DRAM and NAND costs up"
+     },
+     "meaning": "Up 12.3 pts since Q2 2026; far above its last 8 readings, which adds memory demand over the next 6–12 months.",
+     "strongest_for": [
+      "DRAM",
+      "NAND"
+     ],
+     "details": {
+      "Measured here": "Microsoft, Alphabet, Amazon, Meta and Oracle capex, trailing four quarters vs a year earlier (reported, not guidance)",
+      "Type": "Leading",
+      "Lead": "6–12 months",
+      "Rule": "Above its recent range it adds memory demand over the next 6–12 months; below it, it means less new memory demand over the next 6–12 months.",
+      "Frequency": "quarterly",
+      "Reliability": "Med-High",
+      "False-signal risk": "Cost-driven vs demand-driven raises",
+      "vs last 8 readings (z)": 1.99,
+      "Readings so far": 54
+     },
+     "sources": [
+      [
+       "Microsoft, Alphabet, Amazon, Meta and Oracle filings (SEC XBRL)",
+       "https://www.sec.gov/edgar/search/"
+      ]
+     ]
+    },
+    {
+     "id": "foundry_price",
+     "name": "Foundry price guidance",
+     "framework": "Foundry price guidance",
+     "component": "CPU / GPU / wafers",
+     "details": {
+      "Type": "Leading",
+      "Lead": "6–12 months",
+      "Rule": "Higher foundry prices raise CPU and GPU costs.",
+      "Frequency": "event",
+      "Reliability": "High",
+      "False-signal risk": "Customer- and volume-specific",
+      "Data": "event-based (earnings calls and trade press)"
+     },
+     "sources": [
+      [
+       "TSMC investor relations",
+       "https://investor.tsmc.com/english"
+      ],
+      [
+       "DigiTimes",
+       "https://www.digitimes.com/"
+      ]
+     ],
+     "strongest_for": [],
+     "kind": "placeholder",
+     "latest": null,
+     "previous": null,
+     "impact": {
+      "code": "none",
+      "label": "No free feed"
+     },
+     "meaning": "Higher foundry prices raise CPU and GPU costs. Not scored: event-based (earnings calls and trade press)."
+    },
+    {
+     "id": "cowos",
+     "name": "CoWoS / advanced-packaging capacity",
+     "framework": "CoWoS / advanced-packaging capacity",
+     "component": "GPU, shared capacity",
+     "details": {
+      "Type": "Leading",
+      "Lead": "6–12 months",
+      "Rule": "Tighter advanced-packaging capacity raises AI chip costs and can pull shared supply from PCs.",
+      "Frequency": "quarterly",
+      "Reliability": "Med-High",
+      "False-signal risk": "Mostly AI; indirect for PC supply",
+      "Data": "paid data or press estimates"
+     },
+     "sources": [
+      [
+       "TrendForce press center",
+       "https://www.trendforce.com/presscenter/news"
+      ],
+      [
+       "TSMC investor relations",
+       "https://investor.tsmc.com/english"
+      ]
+     ],
+     "strongest_for": [],
+     "kind": "placeholder",
+     "latest": null,
+     "previous": null,
+     "impact": {
+      "code": "none",
+      "label": "No free feed"
+     },
+     "meaning": "Tighter advanced-packaging capacity raises AI chip costs and can pull shared supply from PCs. Not scored: paid data or press estimates."
+    },
+    {
+     "id": "abf_lead_times",
+     "name": "ABF substrate lead times",
+     "framework": "ABF substrate lead times",
+     "component": "CPU / GPU",
+     "details": {
+      "Type": "Leading",
+      "Lead": "6–12 months",
+      "Rule": "Longer substrate lead times point to rising CPU and GPU costs.",
+      "Frequency": "quarterly",
+      "Reliability": "Med",
+      "False-signal risk": "Supplier-specific",
+      "Data": "event-based (trade press)"
+     },
+     "sources": [
+      [
+       "DigiTimes",
+       "https://www.digitimes.com/"
+      ]
+     ],
+     "strongest_for": [],
+     "kind": "placeholder",
+     "latest": null,
+     "previous": null,
+     "impact": {
+      "code": "none",
+      "label": "No free feed"
+     },
+     "meaning": "Longer substrate lead times point to rising CPU and GPU costs. Not scored: event-based (trade press)."
+    },
+    {
+     "id": "energy_lng",
+     "name": "Asian LNG price (energy for fabs)",
+     "framework": "Energy / materials costs",
+     "component": "Wafers (all chips)",
+     "kind": "context",
+     "latest": null,
+     "previous": null,
+     "impact": {
+      "code": "none",
+      "label": "No data this week"
+     },
+     "meaning": "No reading this week.",
+     "strongest_for": [],
+     "details": {
+      "Measured here": "Energy only: IMF Asian LNG price, monthly (no free series for wafer materials)",
+      "Type": "Leading / coincident",
+      "Lead": "6–12 months",
+      "Rule": "Above its recent range it raises wafer costs, a small share of the total; below it, it trims wafer costs, a small share of the total.",
+      "Frequency": "monthly",
+      "Reliability": "Low-Med",
+      "False-signal risk": "A small share of wafer cost",
+      "vs last 8 readings (z)": null,
+      "Readings so far": 0
+     },
+     "sources": [
+      [
+       "IMF Asian LNG price, via FRED",
+       "https://fred.stlouisfed.org/series/PNGASJPUSDM"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "tightness",
+   "title": "Market tightness",
+   "lead": "3–6 months ahead",
+   "counts": "both horizons",
+   "group_votes": {
+    "DRAM": {
+     "vote": -1,
+     "driver": "DDR4 8Gb spot price"
+    },
+    "NAND": {
+     "vote": -1,
+     "driver": "512Gb TLC NAND wafer spot price"
+    }
+   },
+   "rows": [
+    {
+     "id": "spot_ddr5",
+     "name": "DDR5 16Gb spot price",
+     "framework": "Spot price",
+     "component": "DRAM",
+     "kind": "scored",
+     "latest": {
+      "value": 54.0,
+      "display": "$54.00 per chip",
+      "as_of": "2026-12-14",
+      "date": "14 Dec 2026"
+     },
+     "previous": null,
+     "impact": {
+      "code": "wait",
+      "label": "Building history (1 of 9 readings)"
+     },
+     "meaning": "First reading. Counts once it has 9 readings.",
+     "strongest_for": [],
+     "details": {
+      "Measured here": "TrendForce DDR5 16Gb (2Gx8) 4800/5600 session average",
+      "Type": "Leading",
+      "Lead": "3–6 months",
+      "Rule": "Above its recent range it tends to pull contract prices up within 3–6 months; below it, it tends to pull contract prices down within 3–6 months.",
+      "Frequency": "weekly",
+      "Reliability": "High",
+      "False-signal risk": "Thin and volatile; can whipsaw",
+      "vs last 8 readings (z)": null,
+      "Readings so far": 1
+     },
+     "sources": [
+      [
+       "TrendForce DRAM spot price board",
+       "https://www.trendforce.com/price/dram/dram_spot"
+      ]
+     ]
+    },
+    {
+     "id": "spot_ddr4",
+     "name": "DDR4 8Gb spot price",
+     "framework": "Spot price",
+     "component": "DRAM",
+     "kind": "scored",
+     "latest": {
+      "value": 40.232,
+      "display": "$40.23 per chip",
+      "as_of": "2026-12-14",
+      "date": "14 Dec 2026"
+     },
+     "previous": {
+      "value": 40.8,
+      "display": "$40.80 per chip",
+      "as_of": "2026-12-08",
+      "date": "8 Dec 2026"
+     },
+     "impact": {
+      "code": "down",
+      "label": "Eases DRAM costs"
+     },
+     "meaning": "Down 1.4% since 8 Dec 2026; far below its last 8 readings, which tends to pull contract prices down within 3–6 months.",
+     "strongest_for": [
+      "DRAM"
+     ],
+     "details": {
+      "Measured here": "TrendForce DDR4 8Gb (1Gx8) 3200 session average",
+      "Type": "Leading",
+      "Lead": "3–6 months",
+      "Rule": "Above its recent range it tends to pull contract prices up within 3–6 months; below it, it tends to pull contract prices down within 3–6 months.",
+      "Frequency": "weekly",
+      "Reliability": "High",
+      "False-signal risk": "Thin and volatile; can whipsaw",
+      "vs last 8 readings (z)": -1.97,
+      "Readings so far": 44
+     },
+     "sources": [
+      [
+       "TrendForce DRAM spot price board",
+       "https://www.trendforce.com/price/dram/dram_spot"
+      ]
+     ]
+    },
+    {
+     "id": "spot_wafer",
+     "name": "512Gb TLC NAND wafer spot price",
+     "framework": "Spot price",
+     "component": "NAND",
+     "kind": "scored",
+     "latest": {
+      "value": 10.069,
+      "display": "$10.07 per 512Gb",
+      "as_of": "2026-12-07",
+      "date": "7 Dec 2026"
+     },
+     "previous": {
+      "value": 12.659,
+      "display": "$12.66 per 512Gb",
+      "as_of": "2026-11-30",
+      "date": "30 Nov 2026"
+     },
+     "impact": {
+      "code": "down",
+      "label": "Eases NAND costs"
+     },
+     "meaning": "Down 20.5% since 30 Nov 2026; far below its last 8 readings, which tends to pull NAND contract prices down within 3–6 months.",
+     "strongest_for": [
+      "NAND"
+     ],
+     "details": {
+      "Measured here": "TrendForce 512Gb TLC wafer spot, weekly",
+      "Type": "Leading",
+      "Lead": "3–6 months",
+      "Rule": "Above its recent range it tends to pull NAND contract prices up within 3–6 months; below it, it tends to pull NAND contract prices down within 3–6 months.",
+      "Frequency": "weekly",
+      "Reliability": "High",
+      "False-signal risk": "Thin and volatile; can whipsaw",
+      "vs last 8 readings (z)": -2.62,
+      "Readings so far": 42
+     },
+     "sources": [
+      [
+       "TrendForce NAND wafer spot price board",
+       "https://www.trendforce.com/price/flash/wafer_spot"
+      ]
+     ]
+    },
+    {
+     "id": "spread_ddr4",
+     "name": "DDR4 8Gb spot premium over the month's contract price",
+     "framework": "Spot-to-contract spread",
+     "component": "DRAM",
+     "kind": "scored",
+     "latest": {
+      "value": 71.05,
+      "display": "71.0%",
+      "as_of": "2026-10-30",
+      "date": "Oct 2026"
+     },
+     "previous": null,
+     "impact": {
+      "code": "wait",
+      "label": "Building history (1 of 9 readings)"
+     },
+     "meaning": "First reading. Counts once it has 9 readings.",
+     "strongest_for": [],
+     "details": {
+      "Measured here": "DDR4 8Gb spot near each month-end contract print, over that contract price",
+      "Type": "Leading",
+      "Lead": "3–6 months",
+      "Rule": "Above its recent range it tends to lift contract prices within 3–6 months; below it, it leaves contract prices less room to rise.",
+      "Frequency": "monthly",
+      "Reliability": "High",
+      "False-signal risk": "Rare; small sample",
+      "vs last 8 readings (z)": null,
+      "Readings so far": 1
+     },
+     "sources": [
+      [
+       "TrendForce DRAM contract price board",
+       "https://www.trendforce.com/price/dram/dram_contract"
+      ]
+     ]
+    },
+    {
+     "id": "spread_nand",
+     "name": "NAND spot-to-contract spread",
+     "framework": "NAND spot-to-contract spread",
+     "component": "NAND",
+     "details": {
+      "Type": "Leading",
+      "Lead": "3–6 months",
+      "Rule": "A wide or inverted spot-to-contract gap points to contract price moves within 3–6 months.",
+      "Frequency": "weekly",
+      "Reliability": "High",
+      "False-signal risk": "Rare; small sample",
+      "Data": "paid data (the free price board has no TLC contract price)"
+     },
+     "sources": [
+      [
+       "TrendForce NAND contract prices",
+       "https://www.trendforce.com/price/flash/flash_contract"
+      ]
+     ],
+     "strongest_for": [],
+     "kind": "placeholder",
+     "latest": null,
+     "previous": null,
+     "impact": {
+      "code": "none",
+      "label": "No free feed"
+     },
+     "meaning": "A wide or inverted spot-to-contract gap points to contract price moves within 3–6 months. Not scored: paid data (the free price board has no TLC contract price)."
+    },
+    {
+     "id": "mu_dio",
+     "name": "Micron inventory days",
+     "framework": "Supplier inventory weeks",
+     "component": "DRAM + NAND",
+     "kind": "scored",
+     "latest": {
+      "value": 131.4,
+      "display": "131 days",
+      "as_of": "2026-09-30",
+      "date": "Q3 2026"
+     },
+     "previous": {
+      "value": 121.8,
+      "display": "122 days",
+      "as_of": "2026-06-30",
+      "date": "Q2 2026"
+     },
+     "impact": {
+      "code": "flat",
+      "label": "Neutral"
+     },
+     "meaning": "Up 10 days since Q2 2026; within the range of its last 8 readings, so no push either way.",
+     "strongest_for": [],
+     "details": {
+      "Measured here": "Proxy: Micron inventory days (all inventory, including work in progress), from its filings",
+      "Type": "Leading",
+      "Lead": "3–6 months",
+      "Rule": "Above its recent range it tends to soften prices within 3–6 months; below it, it tends to firm prices within 3–6 months.",
+      "Frequency": "quarterly",
+      "Reliability": "High",
+      "False-signal risk": "Disclosure lag",
+      "vs last 8 readings (z)": -0.36,
+      "Readings so far": 66
+     },
+     "sources": [
+      [
+       "Micron 10-Q and 10-K filings (SEC XBRL)",
+       "https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json"
+      ]
+     ]
+    },
+    {
+     "id": "fab_utilization",
+     "name": "Fab utilization (advanced and 8-inch)",
+     "framework": "Fab utilization (advanced and 8-inch)",
+     "component": "CPU / wafers",
+     "details": {
+      "Type": "Leading",
+      "Lead": "3–6 months",
+      "Rule": "Utilization above 85–90% points to price increases.",
+      "Frequency": "quarterly",
+      "Reliability": "High",
+      "False-signal risk": "Mix-dependent",
+      "Data": "paid data (TrendForce); partly in earnings calls"
+     },
+     "sources": [
+      [
+       "TrendForce press center",
+       "https://www.trendforce.com/presscenter/news"
+      ],
+      [
+       "TSMC investor relations",
+       "https://investor.tsmc.com/english"
+      ]
+     ],
+     "strongest_for": [],
+     "kind": "placeholder",
+     "latest": null,
+     "previous": null,
+     "impact": {
+      "code": "none",
+      "label": "No free feed"
+     },
+     "meaning": "Utilization above 85–90% points to price increases. Not scored: paid data (TrendForce); partly in earnings calls."
+    },
+    {
+     "id": "pc_shipments",
+     "name": "PC shipments / channel inventory",
+     "framework": "PC shipments / channel inventory",
+     "component": "CPU / SoC",
+     "details": {
+      "Type": "Leading",
+      "Lead": "3–6 months",
+      "Rule": "Pulled-forward PC shipments (channel stocking) tend to be followed by weaker demand later.",
+      "Frequency": "quarterly",
+      "Reliability": "Med",
+      "False-signal risk": "Pull-in distortion",
+      "Data": "paid data; free quarterly headlines only"
+     },
+     "sources": [
+      [
+       "IDC",
+       "https://www.idc.com/"
+      ],
+      [
+       "Gartner newsroom",
+       "https://www.gartner.com/en/newsroom"
+      ]
+     ],
+     "strongest_for": [],
+     "kind": "placeholder",
+     "latest": null,
+     "previous": null,
+     "impact": {
+      "code": "none",
+      "label": "No free feed"
+     },
+     "meaning": "Pulled-forward PC shipments (channel stocking) tend to be followed by weaker demand later. Not scored: paid data; free quarterly headlines only."
+    }
+   ]
+  },
+  {
+   "key": "policy",
+   "title": "Policy",
+   "lead": "any time",
+   "counts": null,
+   "group_votes": null,
+   "rows": [
+    {
+     "id": "trade_policy",
+     "name": "Trade policy / export controls",
+     "framework": "Trade policy / export controls",
+     "component": "All",
+     "details": {
+      "Type": "Leading / coincident",
+      "Lead": "variable",
+      "Rule": "New restrictions tend to raise prices or limit supply.",
+      "Frequency": "event",
+      "Reliability": "Med",
+      "False-signal risk": "Hard to quantify",
+      "Data": "event-based (government notices)"
+     },
+     "sources": [
+      [
+       "US Federal Register: Bureau of Industry and Security",
+       "https://www.federalregister.gov/agencies/industry-and-security-bureau"
+      ]
+     ],
+     "strongest_for": [],
+     "kind": "placeholder",
+     "latest": null,
+     "previous": null,
+     "impact": {
+      "code": "none",
+      "label": "No free feed"
+     },
+     "meaning": "New restrictions tend to raise prices or limit supply. Not scored: event-based (government notices)."
+    }
+   ]
+  },
+  {
+   "key": "corroboration",
+   "title": "Confirmation",
+   "lead": "same quarter",
+   "counts": "the next 1–2 quarters",
+   "group_votes": {
+    "DRAM": {
+     "vote": -1,
+     "driver": "Nanya revenue growth"
+    },
+    "NAND": {
+     "vote": 1,
+     "driver": "Micron gross margin"
+    }
+   },
+   "rows": [
+    {
+     "id": "nanya_rev",
+     "name": "Nanya revenue growth",
+     "framework": "Vendor revenue / ASP",
+     "component": "DRAM",
+     "kind": "scored",
+     "latest": {
+      "value": 461.41,
+      "display": "+461.4% YoY",
+      "as_of": "2026-11-30",
+      "date": "Nov 2026"
+     },
+     "previous": {
+      "value": 538.68,
+      "display": "+538.7% YoY",
+      "as_of": "2026-10-31",
+      "date": "Oct 2026"
+     },
+     "impact": {
+      "code": "down",
+      "label": "Eases DRAM costs"
+     },
+     "meaning": "Down 77.3 pts since Oct 2026; far below its last 8 readings, which suggests DRAM price gains are fading.",
+     "strongest_for": [
+      "DRAM"
+     ],
+     "details": {
+      "Measured here": "Nanya Technology monthly revenue, last three months vs a year earlier",
+      "Type": "Coincident",
+      "Lead": "same quarter",
+      "Rule": "Above its recent range it confirms rising DRAM prices now; below it, it suggests DRAM price gains are fading.",
+      "Frequency": "monthly",
+      "Reliability": "High",
+      "False-signal risk": "Price vs bit mix",
+      "vs last 8 readings (z)": -3.41,
+      "Readings so far": 166
+     },
+     "sources": [
+      [
+       "Nanya Technology monthly revenue (TWSE, via FinMind open data)",
+       "https://finmindtrade.com/"
+      ]
+     ]
+    },
+    {
+     "id": "phison_rev",
+     "name": "Phison revenue growth",
+     "framework": "Vendor revenue / ASP",
+     "component": "NAND",
+     "kind": "scored",
+     "latest": {
+      "value": 348.42,
+      "display": "+348.4% YoY",
+      "as_of": "2026-11-30",
+      "date": "Nov 2026"
+     },
+     "previous": {
+      "value": 363.48,
+      "display": "+363.5% YoY",
+      "as_of": "2026-10-31",
+      "date": "Oct 2026"
+     },
+     "impact": {
+      "code": "up",
+      "label": "Pushes NAND costs up"
+     },
+     "meaning": "Down 15.1 pts since Oct 2026; still above its last 8 readings, which confirms firm NAND demand now.",
+     "strongest_for": [],
+     "details": {
+      "Measured here": "Phison monthly revenue, last three months vs a year earlier",
+      "Type": "Coincident",
+      "Lead": "same quarter",
+      "Rule": "Above its recent range it confirms firm NAND demand now; below it, it suggests NAND demand is cooling.",
+      "Frequency": "monthly",
+      "Reliability": "High",
+      "False-signal risk": "Price vs bit mix",
+      "vs last 8 readings (z)": 0.83,
+      "Readings so far": 166
+     },
+     "sources": [
+      [
+       "Phison Electronics monthly revenue (TPEx, via FinMind open data)",
+       "https://finmindtrade.com/"
+      ]
+     ]
+    },
+    {
+     "id": "mu_gm",
+     "name": "Micron gross margin",
+     "framework": "Vendor revenue / ASP",
+     "component": "DRAM + NAND",
+     "kind": "scored",
+     "latest": {
+      "value": 86.76,
+      "display": "86.8%",
+      "as_of": "2026-09-30",
+      "date": "Q3 2026"
+     },
+     "previous": {
+      "value": 84.56,
+      "display": "84.6%",
+      "as_of": "2026-06-30",
+      "date": "Q2 2026"
+     },
+     "impact": {
+      "code": "up",
+      "label": "Pushes DRAM and NAND costs up"
+     },
+     "meaning": "Up 2.2 pts since Q2 2026; far above its last 8 readings, which confirms suppliers' pricing power.",
+     "strongest_for": [
+      "NAND"
+     ],
+     "details": {
+      "Measured here": "Micron gross margin per quarter, from its filings",
+      "Type": "Coincident",
+      "Lead": "same quarter",
+      "Rule": "Above its recent range it confirms suppliers' pricing power; below it, it suggests suppliers' pricing power is fading.",
+      "Frequency": "quarterly",
+      "Reliability": "High",
+      "False-signal risk": "Price vs bit mix",
+      "vs last 8 readings (z)": 2.01,
+      "Readings so far": 69
+     },
+     "sources": [
+      [
+       "Micron 10-Q and 10-K filings (SEC XBRL)",
+       "https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json"
+      ]
+     ]
+    },
+    {
+     "id": "eq_mu",
+     "name": "Micron share price",
+     "framework": "Market view (added; not in the framework)",
+     "component": "DRAM + NAND",
+     "kind": "scored",
+     "latest": {
+      "value": 756.75,
+      "display": "$756.75",
+      "as_of": "2026-12-07",
+      "date": "7 Dec 2026"
+     },
+     "previous": {
+      "value": 727.08,
+      "display": "$727.08",
+      "as_of": "2026-11-30",
+      "date": "30 Nov 2026"
+     },
+     "impact": {
+      "code": "flat",
+      "label": "Neutral"
+     },
+     "meaning": "Up 4.1% since 30 Nov 2026; within the range of its last 8 readings, so no push either way.",
+     "strongest_for": [],
+     "details": {
+      "Measured here": "Micron weekly closing share price",
+      "Type": "Leading",
+      "Lead": "0–6 months",
+      "Rule": "Above its recent range it suggests investors expect firmer memory prices; below it, it suggests investors expect softer memory prices.",
+      "Frequency": "weekly",
+      "Reliability": "Not rated",
+      "False-signal risk": "Moves with the wider stock market",
+      "vs last 8 readings (z)": -0.03,
+      "Readings so far": 783
+     },
+     "sources": [
+      [
+       "Micron share price (weekly close)",
+       "https://finance.yahoo.com/quote/MU"
+      ]
+     ]
+    },
+    {
+     "id": "eq_skh",
+     "name": "SK hynix share price",
+     "framework": "Market view (added; not in the framework)",
+     "component": "DRAM",
+     "kind": "scored",
+     "latest": {
+      "value": 1144500.0,
+      "display": "₩1,144,500",
+      "as_of": "2026-12-14",
+      "date": "14 Dec 2026"
+     },
+     "previous": {
+      "value": 1165000.0,
+      "display": "₩1,165,000",
+      "as_of": "2026-12-07",
+      "date": "7 Dec 2026"
+     },
+     "impact": {
+      "code": "down",
+      "label": "Eases DRAM costs"
+     },
+     "meaning": "Down 1.8% since 7 Dec 2026; below its last 8 readings, which suggests investors expect softer memory prices.",
+     "strongest_for": [],
+     "details": {
+      "Measured here": "SK hynix weekly closing share price",
+      "Type": "Leading",
+      "Lead": "0–6 months",
+      "Rule": "Above its recent range it suggests investors expect firmer memory prices; below it, it suggests investors expect softer memory prices.",
+      "Frequency": "weekly",
+      "Reliability": "Not rated",
+      "False-signal risk": "Moves with the wider stock market",
+      "vs last 8 readings (z)": -0.55,
+      "Readings so far": 784
+     },
+     "sources": [
+      [
+       "SK hynix share price (weekly close)",
+       "https://finance.yahoo.com/quote/000660.KS"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "outcome",
+   "title": "Outcome",
+   "lead": "what the signals try to anticipate",
+   "counts": null,
+   "group_votes": null,
+   "rows": [
+    {
+     "id": "outcome_DRAM",
+     "name": "DRAM contract price print",
+     "framework": "Contract price print",
+     "component": "DRAM",
+     "kind": "outcome",
+     "latest": {
+      "value": 12.5,
+      "display": "+12.5% QoQ (forecast, range +10% to +15%)",
+      "as_of": "2026-12-31",
+      "date": "Q4 2026"
+     },
+     "previous": {
+      "value": 15.5,
+      "display": "+15.5% QoQ (forecast, range +13% to +18%)",
+      "as_of": "2026-09-30",
+      "date": "Q3 2026"
+     },
+     "impact": {
+      "code": "outcome",
+      "label": "Outcome"
+     },
+     "meaning": "TrendForce's published change for Q4 2026 (forecast). This is what the signals try to anticipate, not an input.",
+     "strongest_for": [],
+     "details": {
+      "Type": "Coincident",
+      "Lead": "0",
+      "Rule": "Confirms what happened.",
+      "Frequency": "quarterly",
+      "Reliability": "High",
+      "False-signal risk": "Not a forecast input",
+      "Data": "published quarterly figures, added by hand to data/seed/contract_quarterly.csv"
+     },
+     "sources": [
+      [
+       "TrendForce, as published",
+       "https://www.trendforce.com/presscenter/news/20260930-13258.html"
+      ]
+     ]
+    },
+    {
+     "id": "outcome_NAND",
+     "name": "NAND contract price print",
+     "framework": "Contract price print",
+     "component": "NAND",
+     "kind": "outcome",
+     "latest": {
+      "value": 10.5,
+      "display": "+10.5% QoQ (forecast, range +8% to +13%)",
+      "as_of": "2026-12-31",
+      "date": "Q4 2026"
+     },
+     "previous": {
+      "value": 12.5,
+      "display": "+12.5% QoQ (forecast, range +10% to +15%)",
+      "as_of": "2026-09-30",
+      "date": "Q3 2026"
+     },
+     "impact": {
+      "code": "outcome",
+      "label": "Outcome"
+     },
+     "meaning": "TrendForce's published change for Q4 2026 (forecast). This is what the signals try to anticipate, not an input.",
+     "strongest_for": [],
+     "details": {
+      "Type": "Coincident",
+      "Lead": "0",
+      "Rule": "Confirms what happened.",
+      "Frequency": "quarterly",
+      "Reliability": "High",
+      "False-signal risk": "Not a forecast input",
+      "Data": "published quarterly figures, added by hand to data/seed/contract_quarterly.csv"
+     },
+     "sources": [
+      [
+       "TrendForce, as published",
+       "https://www.trendforce.com/presscenter/news/20261119-13314.html"
+      ]
+     ]
+    }
    ]
   }
  ],
@@ -6383,7 +7560,7 @@
    "run_date": "2026-12-14",
    "product": "DRAM",
    "horizon": "near",
-   "composite": -1.0,
+   "composite": "-1.0",
    "raw_state": "Green",
    "state": "Green"
   },
@@ -6391,7 +7568,7 @@
    "run_date": "2026-12-14",
    "product": "DRAM",
    "horizon": "far",
-   "composite": -0.33,
+   "composite": "-0.33",
    "raw_state": "Green",
    "state": "Green"
   },
@@ -6399,12 +7576,44 @@
    "run_date": "2026-12-14",
    "product": "NAND",
    "horizon": "near",
-   "composite": 0.0,
+   "composite": "0.0",
    "raw_state": "Amber",
    "state": "Amber"
   },
   {
    "run_date": "2026-12-14",
+   "product": "NAND",
+   "horizon": "far",
+   "composite": "-0.33",
+   "raw_state": "Green",
+   "state": "Green"
+  },
+  {
+   "run_date": "2026-12-15",
+   "product": "DRAM",
+   "horizon": "near",
+   "composite": -1.0,
+   "raw_state": "Green",
+   "state": "Green"
+  },
+  {
+   "run_date": "2026-12-15",
+   "product": "DRAM",
+   "horizon": "far",
+   "composite": -0.33,
+   "raw_state": "Green",
+   "state": "Green"
+  },
+  {
+   "run_date": "2026-12-15",
+   "product": "NAND",
+   "horizon": "near",
+   "composite": 0.0,
+   "raw_state": "Amber",
+   "state": "Amber"
+  },
+  {
+   "run_date": "2026-12-15",
    "product": "NAND",
    "horizon": "far",
    "composite": -0.33,
@@ -6585,18 +7794,22 @@
   },
   "equity_MU": {
    "ok": true,
-   "weeks": 784,
-   "latest": "2026-12-14"
+   "weeks": 783,
+   "latest": "2026-12-07"
   },
   "equity_000660.KS": {
    "ok": true,
-   "weeks": 783,
-   "latest": "2026-12-07"
+   "weeks": 784,
+   "latest": "2026-12-14"
   },
   "equity_^SOX": {
    "ok": true,
    "weeks": 784,
    "latest": "2026-12-14"
+  },
+  "fred_PNGASJPUSDM": {
+   "ok": false,
+   "error": "HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=60)"
   }
  }
 }

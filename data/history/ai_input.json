@@ -1,5 +1,5 @@
 {
- "run_date": "2026-12-14",
+ "run_date": "2026-12-15",
  "products": {
   "DRAM": {
    "near": {
@@ -8,8 +8,8 @@
     "state": "Green",
     "raw_state": "Green",
     "pending": null,
-    "confidence": "Medium",
-    "agreement": 67,
+    "confidence": "High",
+    "agreement": 75,
     "meaning": "flat to down",
     "likely_range_from_past_quarters_in_this_state": {
      "n": 15,
@@ -55,15 +55,15 @@
     },
     "Demand pull": {
      "vote": 1,
-     "strongest_indicator": "Hyperscaler capex growth (trailing four quarters)"
+     "strongest_indicator": "Hyperscaler capex growth"
     },
     "Capacity cycle": {
      "vote": -1,
-     "strongest_indicator": "Chip-equipment makers' revenue growth (trailing four quarters)"
+     "strongest_indicator": "Chip-equipment makers' revenue growth"
     },
     "Corroboration": {
      "vote": -1,
-     "strongest_indicator": "Nanya Technology revenue, three months, year on year"
+     "strongest_indicator": "Nanya revenue growth"
     }
    },
    "suggested_action_near_term": "delay non-urgent buys, use spot, and avoid long-term price floors",
@@ -140,11 +140,11 @@
     },
     "Demand pull": {
      "vote": 1,
-     "strongest_indicator": "Hyperscaler capex growth (trailing four quarters)"
+     "strongest_indicator": "Hyperscaler capex growth"
     },
     "Capacity cycle": {
      "vote": -1,
-     "strongest_indicator": "Chip-equipment makers' revenue growth (trailing four quarters)"
+     "strongest_indicator": "Chip-equipment makers' revenue growth"
     },
     "Corroboration": {
      "vote": 1,
@@ -178,6 +178,7 @@
    "products": [
     "DRAM"
    ],
+   "counts_toward_score": true,
    "group": "Market tightness",
    "latest": 54.0,
    "unit": "$ per chip",
@@ -192,6 +193,7 @@
    "products": [
     "DRAM"
    ],
+   "counts_toward_score": true,
    "group": "Market tightness",
    "latest": 40.232,
    "unit": "$ per chip",
@@ -206,6 +208,7 @@
    "products": [
     "DRAM"
    ],
+   "counts_toward_score": true,
    "group": "Market tightness",
    "latest": 71.05,
    "unit": "%",
@@ -220,6 +223,7 @@
    "products": [
     "NAND"
    ],
+   "counts_toward_score": true,
    "group": "Market tightness",
    "latest": 10.069,
    "unit": "$ per 512Gb",
@@ -235,6 +239,7 @@
     "DRAM",
     "NAND"
    ],
+   "counts_toward_score": true,
    "group": "Market tightness",
    "latest": 131.4,
    "unit": "days",
@@ -245,11 +250,12 @@
    "change_vs_4_readings_ago_pct": 8.2
   },
   {
-   "name": "Hyperscaler capex growth (trailing four quarters)",
+   "name": "Hyperscaler capex growth",
    "products": [
     "DRAM",
     "NAND"
    ],
+   "counts_toward_score": true,
    "group": "Demand pull",
    "latest": 93.47,
    "unit": "% YoY",
@@ -260,11 +266,12 @@
    "change_vs_4_readings_ago_pct": 28.5
   },
   {
-   "name": "Micron capex growth (trailing four quarters)",
+   "name": "Micron capex growth",
    "products": [
     "DRAM",
     "NAND"
    ],
+   "counts_toward_score": true,
    "group": "Capacity cycle",
    "latest": 93.68,
    "unit": "% YoY",
@@ -275,11 +282,12 @@
    "change_vs_4_readings_ago_pct": 5.2
   },
   {
-   "name": "Chip-equipment makers' revenue growth (trailing four quarters)",
+   "name": "Chip-equipment makers' revenue growth",
    "products": [
     "DRAM",
     "NAND"
    ],
+   "counts_toward_score": true,
    "group": "Capacity cycle",
    "latest": 24.13,
    "unit": "% YoY",
@@ -290,10 +298,11 @@
    "change_vs_4_readings_ago_pct": 71.5
   },
   {
-   "name": "Nanya Technology revenue, three months, year on year",
+   "name": "Nanya revenue growth",
    "products": [
     "DRAM"
    ],
+   "counts_toward_score": true,
    "group": "Corroboration",
    "latest": 461.41,
    "unit": "% YoY",
@@ -304,10 +313,11 @@
    "change_vs_4_readings_ago_pct": -33.2
   },
   {
-   "name": "Phison revenue, three months, year on year",
+   "name": "Phison revenue growth",
    "products": [
     "NAND"
    ],
+   "counts_toward_score": true,
    "group": "Corroboration",
    "latest": 348.42,
    "unit": "% YoY",
@@ -323,6 +333,7 @@
     "DRAM",
     "NAND"
    ],
+   "counts_toward_score": true,
    "group": "Corroboration",
    "latest": 86.76,
    "unit": "%",
@@ -338,31 +349,51 @@
     "DRAM",
     "NAND"
    ],
+   "counts_toward_score": true,
    "group": "Corroboration",
-   "latest": 773.2801,
+   "latest": 756.75,
    "unit": "$",
-   "as_of": "2026-12-14",
-   "z_vs_trailing_8": 0.3,
+   "as_of": "2026-12-07",
+   "z_vs_trailing_8": -0.03,
    "vote": 0,
    "stale": false,
-   "change_vs_4_readings_ago_pct": 30.1
+   "change_vs_4_readings_ago_pct": -2.8
   },
   {
    "name": "SK hynix share price",
    "products": [
     "DRAM"
    ],
+   "counts_toward_score": true,
    "group": "Corroboration",
-   "latest": 1165000.0,
+   "latest": 1144500.0,
    "unit": "KRW",
-   "as_of": "2026-12-07",
-   "z_vs_trailing_8": -0.43,
-   "vote": 0,
+   "as_of": "2026-12-14",
+   "z_vs_trailing_8": -0.55,
+   "vote": -1,
    "stale": false,
-   "change_vs_4_readings_ago_pct": -2.3
+   "change_vs_4_readings_ago_pct": 4.8
+  },
+  {
+   "name": "Asian LNG price (energy for fabs)",
+   "products": [
+    "DRAM",
+    "NAND"
+   ],
+   "counts_toward_score": false,
+   "group": "context only",
+   "latest": null,
+   "unit": "$ per MMBtu",
+   "as_of": null,
+   "z_vs_trailing_8": null,
+   "vote": null,
+   "stale": null,
+   "change_vs_4_readings_ago_pct": null
   }
  ],
  "state_changes_since_last_week": [],
- "data_this_pipeline_could_not_fetch_this_week": [],
+ "data_this_pipeline_could_not_fetch_this_week": [
+  "Asian LNG price (FRED)"
+ ],
  "method": "Votes from each indicator vs its trailing 8 readings (|z| >= 0.5); strongest member per group; near = average of market tightness and corroboration; quarters 3-4 = average of market tightness, demand and capacity; Red above 0.4, Green below -0.1; no call with fewer than two groups holding current data; a colour change shows after two weekly runs agree."
 }
