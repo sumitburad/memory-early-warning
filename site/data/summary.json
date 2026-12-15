@@ -1,41 +1,33 @@
 {
- "generated": "2026-12-15T15:29:55+00:00",
+ "generated": "2026-12-15T16:14:58+00:00",
  "run_date": "2026-12-15",
- "input_bytes": 7446,
+ "input_bytes": 7447,
  "attempts": [
   {
    "model": "gemini-3.6-flash",
-   "error": "HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=120)"
-  },
-  {
-   "model": "gemini-3.5-flash-lite",
-   "error": "503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
-  },
-  {
-   "model": "gemini-3.1-flash-lite",
-   "tokens": 4129,
+   "tokens": 7587,
    "missing_fields": [],
    "numbers_not_in_data": [],
    "colour_words": []
   }
  ],
- "model": "gemini-3.1-flash-lite",
- "tokens": 4129,
+ "model": "gemini-3.6-flash",
+ "tokens": 7587,
  "source": "gemini",
  "note": null,
  "text": {
   "states": "DRAM: Green for the next one to two quarters (flat to down); Green for quarters three and four (flat to down). NAND: Amber for the next one to two quarters (rising but moderating, or mixed); Green for quarters three and four (flat to down).",
-  "headline": "Memory market signals indicate flat to down pricing trends for upcoming quarters",
-  "summary": "Market tightness and capacity cycle indicators are the primary drivers for this week's reading, both signaling downward pressure. Demand pull remains the strongest indicator for upward pressure, while corroboration signals are mixed across product lines.",
-  "dram": "DRAM signals for both the next one to two quarters and quarters three and four point to flat to down. There is moderate to high agreement among the indicators supporting these outlooks.",
-  "nand": "NAND signals for the next one to two quarters are rising but moderating, or mixed, while quarters three and four point to flat to down. There is high agreement for the longer horizon, but no agreement data is available for the near term.",
-  "likely_scenario": "For DRAM, the next one to two quarters has a median of -17.6% over 15 quarters, and quarters three and four has a median of 8.2% over 15 quarters. For NAND, the next one to two quarters has a median of -28.2% over 3 quarters, and quarters three and four has a median of 1.4% over 9 quarters. These ranges represent past outcomes after similar readings and are not promises. Evidence is thin for the NAND near-term horizon as the number of quarters is under 5.",
+  "headline": "Memory price signals indicate flat to down trends across upcoming quarters",
+  "summary": "This week's reading across signal groups is driven by key individual indicators. Market tightness is led by DDR4 8Gb spot price and 512Gb TLC NAND wafer spot price, while Demand pull is driven by Hyperscaler capex growth. Capacity cycle is anchored by Chip-equipment makers' revenue growth, and Corroboration is led by Nanya revenue growth and Micron gross margin.",
+  "dram": "For DRAM, price signals for the next one to two quarters point to flat to down with 67% agreement among indicators. In quarters three and four, price signals also point to flat to down with 75% agreement.",
+  "nand": "For NAND, price indicators for the next one to two quarters point to rising but moderating, or mixed, though there is no agreement figure available. For quarters three and four, signals point to flat to down with 75% agreement.",
+  "likely_scenario": "Historical outcomes show what happened after similar past readings, not a promise. For DRAM in the next one to two quarters (15 quarters), the median price change was -17.6% with a middle half of -31.4% to 5.0%, where the 81% backtest hit rate outperformed the 77% naive hit rate. For DRAM in quarters three and four (15 quarters), the median change was 8.2% with a middle half of -15.3% to 21.9%. For NAND in the next one to two quarters (3 quarters), the median was -28.2% with a middle half of -31.3% to -1.9%, but the evidence is thin; its backtest hit rate reached 73% against 56% naive. For NAND in quarters three and four (9 quarters), the median change was 1.4% with a middle half of -28.2% to 25.6%, backed by a 65% hit rate versus 45% naive.",
   "watch": [
-   "DDR4 8Gb spot price: 40.1 $ per chip (2026-12-15), indicates market tightness for DRAM",
-   "512Gb TLC NAND wafer spot price: 10.1 $ per 512Gb (2026-12-07), indicates market tightness for NAND",
-   "Chip-equipment makers' revenue growth: 24.1 % YoY (2026-09-30), indicates capacity cycle pressure"
+   "DDR4 8Gb spot price: 40.1 $ per chip (2026-12-15), key indicator driving DRAM market tightness",
+   "512Gb TLC NAND wafer spot price: 10.1 $ per 512Gb (2026-12-07), key indicator driving NAND market tightness",
+   "Hyperscaler capex growth: 93.5 % YoY (2026-09-30), key indicator driving demand pull"
   ],
-  "caveats": "The backtest for the NAND near-term horizon does not perform better than the naive one. No state changes have occurred since last week.",
+  "caveats": "The evidence is thin for NAND in the next one to two quarters because it relies on only 3 quarters of historical data. Furthermore, for DRAM in quarters three and four, the model's 52% backtest hit rate performs no better than the 52% naive baseline.",
   "procurement": [
    "DRAM, next one to two quarters: delay non-urgent buys, use spot, and avoid long-term price floors.",
    "NAND, next one to two quarters: stagger purchases and hedge."
