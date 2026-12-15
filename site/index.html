@@ -56,6 +56,21 @@
     <h2>Spot prices, weekly</h2>
     <p class="hint">Spot is the first public price to turn. DDR4 and DDR5 chips in dollars per chip; NAND as 512Gb TLC wafer, dollars per 512Gb.</p>
     <div class="chart"><canvas id="c-spot" aria-label="Weekly spot prices"></canvas></div>
+    <ul class="hint" id="spot-notes"></ul>
+  </section>
+
+  <section class="panel">
+    <h2>Contract prices in dollars, next to spot</h2>
+    <p class="hint">The same three items and units as the spot chart: DDR4 and DDR5 chips in dollars per chip, NAND as 512Gb TLC wafer, dollars per 512Gb. Each dot is one published contract price.</p>
+    <div class="chart"><canvas id="c-contract-usd" aria-label="Contract prices in dollars"></canvas></div>
+    <div class="tablewrap"><table id="pc"><thead><tr><th>Item</th><th class="n">Spot, latest</th><th class="n">Contract, latest</th><th class="n">Spot over contract</th><th>Where the contract price comes from</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="panel">
+    <h2>Spot-to-contract spread, weekly</h2>
+    <p class="hint">How far each week's spot price sits above (or below) the latest published contract price, in %. A wide premium tends to pull contract prices up within 3–6 months; a shrinking or negative one leaves them less room to rise. A week is compared only with a contract price published in the two months before it.</p>
+    <div class="chart"><canvas id="c-spread" aria-label="Spot-to-contract spread"></canvas></div>
+    <ul class="hint" id="spread-notes"></ul>
   </section>
 
   <section class="panel">

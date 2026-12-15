@@ -57,6 +57,11 @@ def test_degraded(tmp):
         run("mew.model", data, site)
         run("mew.summarize", data, site)
         latest = json.load(open(os.path.join(site, "latest.json")))
+        pc = {it["id"]: it for it in latest["price_compare"]["items"]}
+        assert set(pc) == {"ddr4", "ddr5", "nand"}, pc.keys()
+        assert pc["nand"]["contract"] == [] and pc["nand"]["spread"] == [], pc["nand"]
+        if boards:
+            assert len(pc["ddr5"]["spot"]) == 1, pc["ddr5"]
         summary = json.load(open(os.path.join(site, "summary.json")))
         # only one signal group has data, so there must be no call rather than a colour
         assert all(v[h]["state"] is None for v in latest["products"].values() for h in ("near", "far")), latest["products"]
