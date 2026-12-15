@@ -1,5 +1,5 @@
 {
- "started": "2026-12-15T01:52:15+00:00",
+ "started": "2026-12-15T01:58:08+00:00",
  "dram_spot": {
   "ok": true,
   "rows": 19,
@@ -185,9 +185,10 @@
   "weeks": 784,
   "latest": "2026-12-14"
  },
- "fred_PNGASJPUSDM": {
-  "ok": false,
-  "error": "HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=60)"
+ "equity_BZ=F": {
+  "ok": true,
+  "weeks": 783,
+  "latest": "2026-12-07"
  },
- "finished": "2026-12-15T01:55:53+00:00"
+ "finished": "2026-12-15T01:58:36+00:00"
 }

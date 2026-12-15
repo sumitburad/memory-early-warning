@@ -366,34 +366,32 @@
    ],
    "counts_toward_score": true,
    "group": "Corroboration",
-   "latest": 1144500.0,
+   "latest": 1135000.0,
    "unit": "KRW",
    "as_of": "2026-12-14",
-   "z_vs_trailing_8": -0.55,
+   "z_vs_trailing_8": -0.65,
    "vote": -1,
    "stale": false,
-   "change_vs_4_readings_ago_pct": 4.8
+   "change_vs_4_readings_ago_pct": 4.0
   },
   {
-   "name": "Asian LNG price (energy for fabs)",
+   "name": "Brent crude price (energy cost proxy)",
    "products": [
     "DRAM",
     "NAND"
    ],
    "counts_toward_score": false,
    "group": "context only",
-   "latest": null,
-   "unit": "$ per MMBtu",
-   "as_of": null,
-   "z_vs_trailing_8": null,
-   "vote": null,
-   "stale": null,
-   "change_vs_4_readings_ago_pct": null
+   "latest": 84.77,
+   "unit": "$ per barrel",
+   "as_of": "2026-12-07",
+   "z_vs_trailing_8": -1.73,
+   "vote": -1,
+   "stale": false,
+   "change_vs_4_readings_ago_pct": -11.6
   }
  ],
  "state_changes_since_last_week": [],
- "data_this_pipeline_could_not_fetch_this_week": [
-  "Asian LNG price (FRED)"
- ],
+ "data_this_pipeline_could_not_fetch_this_week": [],
  "method": "Votes from each indicator vs its trailing 8 readings (|z| >= 0.5); strongest member per group; near = average of market tightness and corroboration; quarters 3-4 = average of market tightness, demand and capacity; Red above 0.4, Green below -0.1; no call with fewer than two groups holding current data; a colour change shows after two weekly runs agree."
 }
