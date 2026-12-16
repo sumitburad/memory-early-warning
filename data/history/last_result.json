@@ -75,11 +75,11 @@
    "raw_state": "Red",
    "pending": null,
    "likely": {
-    "n": 3,
-    "median": 188.4,
-    "p25": 98.3,
-    "p75": 201.1,
-    "rose": 3
+    "n": 4,
+    "median": 108.0,
+    "p25": 22.8,
+    "p75": 194.8,
+    "rose": 4
    },
    "validated": true,
    "validation": "Beat the persistence rule on the same realized quarters."
@@ -99,11 +99,11 @@
    "raw_state": "Red",
    "pending": null,
    "likely": {
-    "n": 4,
-    "median": 90.9,
-    "p25": -14.1,
-    "p75": 194.8,
-    "rose": 2
+    "n": 3,
+    "median": -6.6,
+    "p25": -21.5,
+    "p75": 103.6,
+    "rose": 1
    },
    "validated": false,
    "validation": "Did no better than assuming the last quarter repeats, on the same realized quarters."

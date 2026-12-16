@@ -13,16 +13,16 @@
     "validated_in_replay": true,
     "validation_note": "Beat the persistence rule on the same realized quarters.",
     "after_past_quarters_in_this_state_realized_only": {
-     "n": 3,
-     "median": 188.4,
-     "p25": 98.3,
-     "p75": 201.1,
-     "rose": 3
+     "n": 4,
+     "median": 108.0,
+     "p25": 22.8,
+     "p75": 194.8,
+     "rose": 4
     },
-    "replay_calls_realized": 11,
-    "replay_hit_rate_pct": 82,
-    "persistence_hit_rate_same_dates_pct": 80,
-    "missed_increases": 2,
+    "replay_calls_realized": 13,
+    "replay_hit_rate_pct": 77,
+    "persistence_hit_rate_same_dates_pct": 75,
+    "missed_increases": 3,
     "false_alarms": 0,
     "held_at_amber_by_confirmation": null
    },
@@ -37,16 +37,16 @@
     "validated_in_replay": false,
     "validation_note": "Did no better than assuming the last quarter repeats, on the same realized quarters.",
     "after_past_quarters_in_this_state_realized_only": {
-     "n": 4,
-     "median": 90.9,
-     "p25": -14.1,
-     "p75": 194.8,
-     "rose": 2
+     "n": 3,
+     "median": -6.6,
+     "p25": -21.5,
+     "p75": 103.6,
+     "rose": 1
     },
     "replay_calls_realized": 10,
-    "replay_hit_rate_pct": 40,
+    "replay_hit_rate_pct": 30,
     "persistence_hit_rate_same_dates_pct": 44,
-    "missed_increases": 4,
+    "missed_increases": 5,
     "false_alarms": 2,
     "held_at_amber_by_confirmation": null
    },
@@ -225,10 +225,10 @@
    ],
    "counts_toward_score": true,
    "group": "Market tightness",
-   "latest": 7.76,
+   "latest": 7.55,
    "unit": "%",
    "as_of": "2026-12-16",
-   "display": "7.8%",
+   "display": "7.5%",
    "z_vs_trailing_8": null,
    "vote": 1,
    "rule": "band",
@@ -236,7 +236,7 @@
     -5,
     5
    ],
-   "change_vs_4_readings_ago": -11.28
+   "change_vs_4_readings_ago": -11.25
   },
   {
    "name": "DDR5 16Gb spot momentum (last 13 weeks vs the 13 before)",
@@ -245,10 +245,10 @@
    ],
    "counts_toward_score": true,
    "group": "Market tightness",
-   "latest": 14.91,
+   "latest": 15.13,
    "unit": "%",
    "as_of": "2026-12-16",
-   "display": "14.9%",
+   "display": "15.1%",
    "z_vs_trailing_8": null,
    "vote": 1,
    "rule": "band",
@@ -256,7 +256,7 @@
     -5,
     5
    ],
-   "change_vs_4_readings_ago": -5.93
+   "change_vs_4_readings_ago": -6.04
   },
   {
    "name": "DDR5 chips vs module: 8 x 16Gb chip spot over the 16GB module spot",
@@ -316,7 +316,7 @@
     -10,
     10
    ],
-   "change_vs_4_readings_ago": 1.4
+   "change_vs_4_readings_ago": -3.6
   },
   {
    "name": "NAND wafer spot momentum (last 13 weeks vs the 13 before)",
@@ -325,10 +325,10 @@
    ],
    "counts_toward_score": true,
    "group": "Market tightness",
-   "latest": -18.43,
+   "latest": -17.68,
    "unit": "%",
    "as_of": "2026-12-16",
-   "display": "-18.4%",
+   "display": "-17.7%",
    "z_vs_trailing_8": null,
    "vote": -1,
    "rule": "band",
@@ -336,7 +336,7 @@
     -5,
     5
    ],
-   "change_vs_4_readings_ago": -7.95
+   "change_vs_4_readings_ago": -7.73
   },
   {
    "name": "Micron inventory days",
@@ -514,7 +514,7 @@
    "unit": "$ per chip",
    "as_of": "2026-12-16",
    "display": "$53.20 per chip",
-   "z_vs_trailing_8": 1.05,
+   "z_vs_trailing_8": 1.18,
    "vote": 1,
    "rule": "z",
    "band": null,
@@ -531,7 +531,7 @@
    "unit": "$ per chip",
    "as_of": "2026-12-16",
    "display": "$40.14 per chip",
-   "z_vs_trailing_8": 0.89,
+   "z_vs_trailing_8": 1.04,
    "vote": 1,
    "rule": "z",
    "band": null,
@@ -548,7 +548,7 @@
    "unit": "$ per 512Gb",
    "as_of": "2026-12-16",
    "display": "$10.07 per 512Gb",
-   "z_vs_trailing_8": -0.39,
+   "z_vs_trailing_8": -0.2,
    "vote": 0,
    "rule": "z",
    "band": null,
@@ -616,15 +616,15 @@
    ],
    "counts_toward_score": false,
    "group": "context only",
-   "latest": 743.26,
+   "latest": 784.8,
    "unit": "$",
    "as_of": "2026-12-14",
-   "display": "$743.26",
-   "z_vs_trailing_8": 0.95,
+   "display": "$784.80",
+   "z_vs_trailing_8": 1.07,
    "vote": 1,
    "rule": "z",
    "band": null,
-   "change_vs_4_readings_ago": 148.75
+   "change_vs_4_readings_ago": 190.29
   },
   {
    "name": "SK hynix share price",
@@ -651,31 +651,31 @@
    ],
    "counts_toward_score": false,
    "group": "context only",
-   "latest": 84.14,
+   "latest": 84.71,
    "unit": "$ per barrel",
    "as_of": "2026-12-14",
-   "display": "$84.14 per barrel",
-   "z_vs_trailing_8": 0.29,
+   "display": "$84.71 per barrel",
+   "z_vs_trailing_8": 0.33,
    "vote": 0,
    "rule": "z",
    "band": null,
-   "change_vs_4_readings_ago": -8.43
+   "change_vs_4_readings_ago": -7.86
   }
  ],
  "pc_cost_per_notebook_public_prices": [
   {
    "configuration": "Mainstream notebook (16GB DDR5 + 512GB SSD)",
    "memory_and_storage_usd": 536.88,
-   "change_vs_12_months_pct": 517.8,
+   "change_vs_12_months_pct": 478.5,
    "next_quarter_planning_middle_usd": 551.0,
-   "next_quarter_planning_high_usd": 596.0
+   "next_quarter_planning_high_usd": 573.0
   },
   {
    "configuration": "Premium notebook (32GB DDR5 + 1TB SSD)",
    "memory_and_storage_usd": 995.13,
-   "change_vs_12_months_pct": 512.0,
+   "change_vs_12_months_pct": 474.9,
    "next_quarter_planning_middle_usd": 1034.0,
-   "next_quarter_planning_high_usd": 1120.0
+   "next_quarter_planning_high_usd": 1074.0
   }
  ],
  "alerts_this_week": [

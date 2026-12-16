@@ -47,14 +47,14 @@ NAND,near,2017-03-31,2017Q1,2017Q2–2017Q3,0.53,Red,rise,rise,,,unknown,,,,,201
 NAND,far,2017-03-31,2017Q1,2017Q4–2018Q1,0.64,Red,rise,rise,,,unknown,,,,,2017-03-28,2017-02,2017-03-31
 Client SSD,near,2017-03-31,2017Q1,2017Q2–2017Q3,0.53,Red,rise,,,,unknown,,,,,2017-03-28,2017-02,2017-03-31
 Client SSD,far,2017-03-31,2017Q1,2017Q4–2018Q1,0.64,Red,rise,,,,unknown,,,,,2017-03-28,2017-02,2017-03-31
-DRAM,near,2017-06-30,2017Q2,2017Q3–2017Q4,0.0,Amber,mixed,rise,no rise,15.5,forecast,up,,True,False,2017-06-30,2017-05,2017-06-20
-DRAM,far,2017-06-30,2017Q2,2018Q1–2018Q2,0.0,Amber,mixed,rise,no rise,8.2,actual,up,,True,False,2017-06-30,2017-05,2017-06-20
-PC DRAM,near,2017-06-30,2017Q2,2017Q3–2017Q4,0.0,Amber,mixed,,no rise,19.0,actual,up,,,False,2017-06-30,2017-05,2017-06-20
-PC DRAM,far,2017-06-30,2017Q2,2018Q1–2018Q2,0.0,Amber,mixed,,no rise,,unknown,,,,,2017-06-30,2017-05,2017-06-20
-NAND,near,2017-06-30,2017Q2,2017Q3–2017Q4,0.53,Red,rise,rise,,,unknown,,,,,2017-06-30,2017-05,2017-06-20
-NAND,far,2017-06-30,2017Q2,2018Q1–2018Q2,0.4,Amber,mixed,rise,,,unknown,,,,,2017-06-30,2017-05,2017-06-20
-Client SSD,near,2017-06-30,2017Q2,2017Q3–2017Q4,0.53,Red,rise,,,,unknown,,,,,2017-06-30,2017-05,2017-06-20
-Client SSD,far,2017-06-30,2017Q2,2018Q1–2018Q2,0.4,Amber,mixed,,,,unknown,,,,,2017-06-30,2017-05,2017-06-20
+DRAM,near,2017-06-30,2017Q2,2017Q3–2017Q4,0.0,Amber,mixed,rise,no rise,15.5,forecast,up,,True,False,2017-06-30,2017-05,2017-06-30
+DRAM,far,2017-06-30,2017Q2,2018Q1–2018Q2,0.0,Amber,mixed,rise,no rise,8.2,actual,up,,True,False,2017-06-30,2017-05,2017-06-30
+PC DRAM,near,2017-06-30,2017Q2,2017Q3–2017Q4,0.0,Amber,mixed,,no rise,19.0,actual,up,,,False,2017-06-30,2017-05,2017-06-30
+PC DRAM,far,2017-06-30,2017Q2,2018Q1–2018Q2,0.0,Amber,mixed,,no rise,,unknown,,,,,2017-06-30,2017-05,2017-06-30
+NAND,near,2017-06-30,2017Q2,2017Q3–2017Q4,0.53,Red,rise,rise,,,unknown,,,,,2017-06-30,2017-05,2017-06-30
+NAND,far,2017-06-30,2017Q2,2018Q1–2018Q2,0.4,Amber,mixed,rise,,,unknown,,,,,2017-06-30,2017-05,2017-06-30
+Client SSD,near,2017-06-30,2017Q2,2017Q3–2017Q4,0.53,Red,rise,,,,unknown,,,,,2017-06-30,2017-05,2017-06-30
+Client SSD,far,2017-06-30,2017Q2,2018Q1–2018Q2,0.4,Amber,mixed,,,,unknown,,,,,2017-06-30,2017-05,2017-06-30
 DRAM,near,2017-09-30,2017Q3,2017Q4–2018Q1,0.53,Red,rise,rise,rise,15.5,forecast,up,True,True,True,2017-06-30,2017-08,2017-09-29
 DRAM,far,2017-09-30,2017Q3,2018Q2–2018Q3,0.31,Amber,mixed,rise,rise,4.5,actual,up,,True,True,2017-06-30,2017-08,2017-09-29
 PC DRAM,near,2017-09-30,2017Q3,2017Q4–2018Q1,0.53,Red,rise,rise,rise,,unknown,,,,,2017-06-30,2017-08,2017-09-29
@@ -79,22 +79,22 @@ NAND,near,2018-03-31,2018Q1,2018Q2–2018Q3,-0.53,Green,no rise,,,-27.8,actual,d
 NAND,far,2018-03-31,2018Q1,2018Q4–2019Q1,-0.53,Green,no rise,,,-34.4,actual,down,True,,,2018-03-23,2018-02,2018-03-23
 Client SSD,near,2018-03-31,2018Q1,2018Q2–2018Q3,-0.53,Green,no rise,,,,unknown,,,,,2018-03-23,2018-02,2018-03-23
 Client SSD,far,2018-03-31,2018Q1,2018Q4–2019Q1,-0.53,Green,no rise,,,,unknown,,,,,2018-03-23,2018-02,2018-03-23
-DRAM,near,2018-06-30,2018Q2,2018Q3–2018Q4,-1.0,Green,no rise,rise,no rise,-6.6,actual,down,True,False,True,2018-06-22,2018-05,2018-06-17
-DRAM,far,2018-06-30,2018Q2,2019Q1–2019Q2,-1.0,Green,no rise,rise,no rise,-40.0,forecast,down,True,False,True,2018-06-22,2018-05,2018-06-17
-PC DRAM,near,2018-06-30,2018Q2,2018Q3–2018Q4,-1.0,Green,no rise,,no rise,,unknown,,,,,2018-06-22,2018-05,2018-06-17
-PC DRAM,far,2018-06-30,2018Q2,2019Q1–2019Q2,-1.0,Green,no rise,,no rise,,unknown,,,,,2018-06-22,2018-05,2018-06-17
-NAND,near,2018-06-30,2018Q2,2018Q3–2018Q4,-1.0,Green,no rise,no rise,,-28.2,actual,down,True,True,,2018-06-22,2018-05,2018-06-17
-NAND,far,2018-06-30,2018Q2,2019Q1–2019Q2,-1.0,Green,no rise,no rise,,-30.0,forecast,down,True,True,,2018-06-22,2018-05,2018-06-17
-Client SSD,near,2018-06-30,2018Q2,2018Q3–2018Q4,-1.0,Green,no rise,,,,unknown,,,,,2018-06-22,2018-05,2018-06-17
-Client SSD,far,2018-06-30,2018Q2,2019Q1–2019Q2,-1.0,Green,no rise,,,,unknown,,,,,2018-06-22,2018-05,2018-06-17
-DRAM,near,2018-09-30,2018Q3,2018Q4–2019Q1,-1.0,Green,no rise,no rise,no rise,-26.4,forecast,down,True,True,True,2018-06-22,2018-08,2018-09-23
-DRAM,far,2018-09-30,2018Q3,2019Q2–2019Q3,-1.0,Green,no rise,no rise,no rise,-40.0,forecast,down,True,True,True,2018-06-22,2018-08,2018-09-23
-PC DRAM,near,2018-09-30,2018Q3,2018Q4–2019Q1,-1.0,Green,no rise,,no rise,,unknown,,,,,2018-06-22,2018-08,2018-09-23
-PC DRAM,far,2018-09-30,2018Q3,2019Q2–2019Q3,-1.0,Green,no rise,,no rise,,unknown,,,,,2018-06-22,2018-08,2018-09-23
-NAND,near,2018-09-30,2018Q3,2018Q4–2019Q1,-1.0,Green,no rise,no rise,,-34.4,actual,down,True,True,,2018-06-22,2018-08,2018-09-23
-NAND,far,2018-09-30,2018Q3,2019Q2–2019Q3,-1.0,Green,no rise,no rise,,,unknown,,,,,2018-06-22,2018-08,2018-09-23
-Client SSD,near,2018-09-30,2018Q3,2018Q4–2019Q1,-1.0,Green,no rise,,,,unknown,,,,,2018-06-22,2018-08,2018-09-23
-Client SSD,far,2018-09-30,2018Q3,2019Q2–2019Q3,-1.0,Green,no rise,,,,unknown,,,,,2018-06-22,2018-08,2018-09-23
+DRAM,near,2018-06-30,2018Q2,2018Q3–2018Q4,-1.0,Green,no rise,rise,no rise,-6.6,actual,down,True,False,True,2018-06-22,2018-05,2018-06-28
+DRAM,far,2018-06-30,2018Q2,2019Q1–2019Q2,-1.0,Green,no rise,rise,no rise,-40.0,forecast,down,True,False,True,2018-06-22,2018-05,2018-06-28
+PC DRAM,near,2018-06-30,2018Q2,2018Q3–2018Q4,-1.0,Green,no rise,,no rise,,unknown,,,,,2018-06-22,2018-05,2018-06-28
+PC DRAM,far,2018-06-30,2018Q2,2019Q1–2019Q2,-1.0,Green,no rise,,no rise,,unknown,,,,,2018-06-22,2018-05,2018-06-28
+NAND,near,2018-06-30,2018Q2,2018Q3–2018Q4,-1.0,Green,no rise,no rise,,-28.2,actual,down,True,True,,2018-06-22,2018-05,2018-06-28
+NAND,far,2018-06-30,2018Q2,2019Q1–2019Q2,-1.0,Green,no rise,no rise,,-30.0,forecast,down,True,True,,2018-06-22,2018-05,2018-06-28
+Client SSD,near,2018-06-30,2018Q2,2018Q3–2018Q4,-1.0,Green,no rise,,,,unknown,,,,,2018-06-22,2018-05,2018-06-28
+Client SSD,far,2018-06-30,2018Q2,2019Q1–2019Q2,-1.0,Green,no rise,,,,unknown,,,,,2018-06-22,2018-05,2018-06-28
+DRAM,near,2018-09-30,2018Q3,2018Q4–2019Q1,-1.0,Green,no rise,no rise,no rise,-26.4,forecast,down,True,True,True,2018-06-22,2018-08,2018-09-28
+DRAM,far,2018-09-30,2018Q3,2019Q2–2019Q3,-1.0,Green,no rise,no rise,no rise,-40.0,forecast,down,True,True,True,2018-06-22,2018-08,2018-09-28
+PC DRAM,near,2018-09-30,2018Q3,2018Q4–2019Q1,-1.0,Green,no rise,,no rise,,unknown,,,,,2018-06-22,2018-08,2018-09-28
+PC DRAM,far,2018-09-30,2018Q3,2019Q2–2019Q3,-1.0,Green,no rise,,no rise,,unknown,,,,,2018-06-22,2018-08,2018-09-28
+NAND,near,2018-09-30,2018Q3,2018Q4–2019Q1,-1.0,Green,no rise,no rise,,-34.4,actual,down,True,True,,2018-06-22,2018-08,2018-09-28
+NAND,far,2018-09-30,2018Q3,2019Q2–2019Q3,-1.0,Green,no rise,no rise,,,unknown,,,,,2018-06-22,2018-08,2018-09-28
+Client SSD,near,2018-09-30,2018Q3,2018Q4–2019Q1,-1.0,Green,no rise,,,,unknown,,,,,2018-06-22,2018-08,2018-09-28
+Client SSD,far,2018-09-30,2018Q3,2019Q2–2019Q3,-1.0,Green,no rise,,,,unknown,,,,,2018-06-22,2018-08,2018-09-28
 DRAM,near,2018-12-31,2018Q4,2019Q1–2019Q2,-1.0,Green,no rise,no rise,no rise,-40.0,forecast,down,True,True,True,2018-12-19,2018-11,2018-12-28
 DRAM,far,2018-12-31,2018Q4,2019Q3–2019Q4,-1.0,Green,no rise,no rise,no rise,-24.0,actual,down,True,True,True,2018-12-19,2018-11,2018-12-28
 PC DRAM,near,2018-12-31,2018Q4,2019Q1–2019Q2,-1.0,Green,no rise,,no rise,,unknown,,,,,2018-12-19,2018-11,2018-12-28
@@ -167,14 +167,14 @@ NAND,near,2020-12-31,2020Q4,2021Q1–2021Q2,-0.53,Green,no rise,no rise,no rise,
 NAND,far,2020-12-31,2020Q4,2021Q3–2021Q4,-0.16,Green,no rise,no rise,no rise,1.4,forecast,flat,True,True,True,2020-10-30,2020-11,2020-12-23
 Client SSD,near,2020-12-31,2020Q4,2021Q1–2021Q2,-0.53,Green,no rise,,no rise,,unknown,,,,,2020-10-30,2020-11,2020-12-23
 Client SSD,far,2020-12-31,2020Q4,2021Q3–2021Q4,-0.16,Green,no rise,,no rise,,unknown,,,,,2020-10-30,2020-11,2020-12-23
-DRAM,near,2021-03-31,2021Q1,2021Q2–2021Q3,1.0,Red,rise,rise,rise,21.9,forecast,up,True,True,True,2021-02-03,2021-02,2021-03-21
-DRAM,far,2021-03-31,2021Q1,2021Q4–2022Q1,1.0,Red,rise,rise,rise,-15.4,forecast,down,False,False,False,2021-02-03,2021-02,2021-03-21
-PC DRAM,near,2021-03-31,2021Q1,2021Q2–2021Q3,1.0,Red,rise,,rise,,unknown,,,,,2021-02-03,2021-02,2021-03-21
-PC DRAM,far,2021-03-31,2021Q1,2021Q4–2022Q1,1.0,Red,rise,,rise,,unknown,,,,,2021-02-03,2021-02,2021-03-21
-NAND,near,2021-03-31,2021Q1,2021Q2–2021Q3,-0.05,Amber,mixed,,rise,9.7,forecast,up,,,True,2021-02-03,2021-02,2021-03-21
-NAND,far,2021-03-31,2021Q1,2021Q4–2022Q1,0.2,Amber,mixed,,rise,-4.7,forecast,down,,,False,2021-02-03,2021-02,2021-03-21
-Client SSD,near,2021-03-31,2021Q1,2021Q2–2021Q3,-0.05,Amber,mixed,,rise,,unknown,,,,,2021-02-03,2021-02,2021-03-21
-Client SSD,far,2021-03-31,2021Q1,2021Q4–2022Q1,0.2,Amber,mixed,,rise,,unknown,,,,,2021-02-03,2021-02,2021-03-21
+DRAM,near,2021-03-31,2021Q1,2021Q2–2021Q3,1.0,Red,rise,rise,rise,21.9,forecast,up,True,True,True,2021-02-03,2021-02,2021-03-28
+DRAM,far,2021-03-31,2021Q1,2021Q4–2022Q1,1.0,Red,rise,rise,rise,-15.4,forecast,down,False,False,False,2021-02-03,2021-02,2021-03-28
+PC DRAM,near,2021-03-31,2021Q1,2021Q2–2021Q3,1.0,Red,rise,,rise,,unknown,,,,,2021-02-03,2021-02,2021-03-28
+PC DRAM,far,2021-03-31,2021Q1,2021Q4–2022Q1,1.0,Red,rise,,rise,,unknown,,,,,2021-02-03,2021-02,2021-03-28
+NAND,near,2021-03-31,2021Q1,2021Q2–2021Q3,-0.05,Amber,mixed,,rise,9.7,forecast,up,,,True,2021-02-03,2021-02,2021-03-28
+NAND,far,2021-03-31,2021Q1,2021Q4–2022Q1,0.2,Amber,mixed,,rise,-4.7,forecast,down,,,False,2021-02-03,2021-02,2021-03-28
+Client SSD,near,2021-03-31,2021Q1,2021Q2–2021Q3,-0.05,Amber,mixed,,rise,,unknown,,,,,2021-02-03,2021-02,2021-03-28
+Client SSD,far,2021-03-31,2021Q1,2021Q4–2022Q1,0.2,Amber,mixed,,rise,,unknown,,,,,2021-02-03,2021-02,2021-03-28
 DRAM,near,2021-06-30,2021Q2,2021Q3–2021Q4,1.0,Red,rise,rise,rise,-0.3,forecast,flat,False,False,False,2021-04-30,2021-05,2021-06-27
 DRAM,far,2021-06-30,2021Q2,2022Q1–2022Q2,1.0,Red,rise,rise,rise,-12.7,forecast,down,False,False,False,2021-04-30,2021-05,2021-06-27
 PC DRAM,near,2021-06-30,2021Q2,2021Q3–2021Q4,1.0,Red,rise,,rise,,unknown,,,,,2021-04-30,2021-05,2021-06-27
@@ -183,10 +183,10 @@ NAND,near,2021-06-30,2021Q2,2021Q3–2021Q4,1.0,Red,rise,rise,rise,1.4,forecast,
 NAND,far,2021-06-30,2021Q2,2022Q1–2022Q2,1.0,Red,rise,rise,rise,3.6,actual,up,True,True,True,2021-04-30,2021-05,2021-06-27
 Client SSD,near,2021-06-30,2021Q2,2021Q3–2021Q4,1.0,Red,rise,,rise,,unknown,,,,,2021-04-30,2021-05,2021-06-27
 Client SSD,far,2021-06-30,2021Q2,2022Q1–2022Q2,1.0,Red,rise,,rise,,unknown,,,,,2021-04-30,2021-05,2021-06-27
-DRAM,near,2021-09-30,2021Q3,2021Q4–2022Q1,0.47,Red,rise,rise,no rise,-15.4,forecast,down,False,False,True,2021-07-30,2021-08,2021-09-26
-DRAM,far,2021-09-30,2021Q3,2022Q2–2022Q3,0.69,Red,rise,rise,no rise,-14.7,forecast,down,False,False,True,2021-07-30,2021-08,2021-09-26
-PC DRAM,near,2021-09-30,2021Q3,2021Q4–2022Q1,0.47,Red,rise,,no rise,,unknown,,,,,2021-07-30,2021-08,2021-09-26
-PC DRAM,far,2021-09-30,2021Q3,2022Q2–2022Q3,0.69,Red,rise,,no rise,,unknown,,,,,2021-07-30,2021-08,2021-09-26
+DRAM,near,2021-09-30,2021Q3,2021Q4–2022Q1,-0.05,Amber,mixed,rise,no rise,-15.4,forecast,down,,False,True,2021-07-30,2021-08,2021-09-26
+DRAM,far,2021-09-30,2021Q3,2022Q2–2022Q3,0.38,Amber,mixed,rise,no rise,-14.7,forecast,down,,False,True,2021-07-30,2021-08,2021-09-26
+PC DRAM,near,2021-09-30,2021Q3,2021Q4–2022Q1,-0.05,Amber,mixed,,no rise,,unknown,,,,,2021-07-30,2021-08,2021-09-26
+PC DRAM,far,2021-09-30,2021Q3,2022Q2–2022Q3,0.38,Amber,mixed,,no rise,,unknown,,,,,2021-07-30,2021-08,2021-09-26
 NAND,near,2021-09-30,2021Q3,2021Q4–2022Q1,0.47,Red,rise,rise,no rise,-4.7,forecast,down,False,False,True,2021-07-30,2021-08,2021-09-26
 NAND,far,2021-09-30,2021Q3,2022Q2–2022Q3,0.6,Red,rise,rise,no rise,-13.4,actual,down,False,False,True,2021-07-30,2021-08,2021-09-26
 Client SSD,near,2021-09-30,2021Q3,2021Q4–2022Q1,0.47,Red,rise,,no rise,,unknown,,,,,2021-07-30,2021-08,2021-09-26
@@ -223,89 +223,89 @@ NAND,near,2022-09-30,2022Q3,2022Q4–2023Q1,-0.53,Green,no rise,no rise,no rise,
 NAND,far,2022-09-30,2022Q3,2023Q2–2023Q3,-0.16,Green,no rise,no rise,no rise,,unknown,,,,,2022-07-29,2022-08,2022-09-25
 Client SSD,near,2022-09-30,2022Q3,2022Q4–2023Q1,-0.53,Green,no rise,,no rise,,unknown,,,,,2022-07-29,2022-08,2022-09-25
 Client SSD,far,2022-09-30,2022Q3,2023Q2–2023Q3,-0.16,Green,no rise,,no rise,,unknown,,,,,2022-07-29,2022-08,2022-09-25
-DRAM,near,2022-12-31,2022Q4,2023Q1–2023Q2,,,,no rise,,-32.4,forecast,down,,True,,2022-12-22,2022-11,2022-12-04
-DRAM,far,2022-12-31,2022Q4,2023Q3–2023Q4,0.2,Amber,mixed,no rise,,12.6,forecast,up,,False,,2022-12-22,2022-11,2022-12-04
-PC DRAM,near,2022-12-31,2022Q4,2023Q1–2023Q2,,,,,,,unknown,,,,,2022-12-22,2022-11,2022-12-04
-PC DRAM,far,2022-12-31,2022Q4,2023Q3–2023Q4,0.2,Amber,mixed,,,,unknown,,,,,2022-12-22,2022-11,2022-12-04
-NAND,near,2022-12-31,2022Q4,2023Q1–2023Q2,,,,no rise,,-21.7,forecast,down,,True,,2022-12-22,2022-11,2022-12-04
-NAND,far,2022-12-31,2022Q4,2023Q3–2023Q4,-0.2,Green,no rise,no rise,,,unknown,,,,,2022-12-22,2022-11,2022-12-04
-Client SSD,near,2022-12-31,2022Q4,2023Q1–2023Q2,,,,,,,unknown,,,,,2022-12-22,2022-11,2022-12-04
-Client SSD,far,2022-12-31,2022Q4,2023Q3–2023Q4,-0.2,Green,no rise,,,,unknown,,,,,2022-12-22,2022-11,2022-12-04
-DRAM,near,2023-03-31,2023Q1,2023Q2–2023Q3,,,,no rise,,-17.6,forecast,down,,True,,2023-03-29,2023-02,2022-12-04
-DRAM,far,2023-03-31,2023Q1,2023Q4–2024Q1,0.2,Amber,mixed,no rise,,33.4,actual,up,,False,,2023-03-29,2023-02,2022-12-04
-PC DRAM,near,2023-03-31,2023Q1,2023Q2–2023Q3,,,,,,,unknown,,,,,2023-03-29,2023-02,2022-12-04
-PC DRAM,far,2023-03-31,2023Q1,2023Q4–2024Q1,0.2,Amber,mixed,,,,unknown,,,,,2023-03-29,2023-02,2022-12-04
-NAND,near,2023-03-31,2023Q1,2023Q2–2023Q3,,,,no rise,,,unknown,,,,,2023-03-29,2023-02,2022-12-04
-NAND,far,2023-03-31,2023Q1,2023Q4–2024Q1,-0.2,Green,no rise,no rise,,33.2,forecast,up,False,False,,2023-03-29,2023-02,2022-12-04
-Client SSD,near,2023-03-31,2023Q1,2023Q2–2023Q3,,,,,,,unknown,,,,,2023-03-29,2023-02,2022-12-04
-Client SSD,far,2023-03-31,2023Q1,2023Q4–2024Q1,-0.2,Green,no rise,,,,unknown,,,,,2023-03-29,2023-02,2022-12-04
-DRAM,near,2023-06-30,2023Q2,2023Q3–2023Q4,,,,no rise,,12.6,forecast,up,,False,,2023-06-29,2023-05,2022-12-04
-DRAM,far,2023-06-30,2023Q2,2024Q1–2024Q2,-0.4,Green,no rise,no rise,,33.4,actual,up,False,False,,2023-06-29,2023-05,2022-12-04
-PC DRAM,near,2023-06-30,2023Q2,2023Q3–2023Q4,,,,,,,unknown,,,,,2023-06-29,2023-05,2022-12-04
-PC DRAM,far,2023-06-30,2023Q2,2024Q1–2024Q2,-0.4,Green,no rise,,,,unknown,,,,,2023-06-29,2023-05,2022-12-04
-NAND,near,2023-06-30,2023Q2,2023Q3–2023Q4,,,,no rise,,,unknown,,,,,2023-06-29,2023-05,2022-12-04
-NAND,far,2023-06-30,2023Q2,2024Q1–2024Q2,-0.6,Green,no rise,no rise,,41.6,forecast,up,False,False,,2023-06-29,2023-05,2022-12-04
-Client SSD,near,2023-06-30,2023Q2,2023Q3–2023Q4,,,,,,,unknown,,,,,2023-06-29,2023-05,2022-12-04
-Client SSD,far,2023-06-30,2023Q2,2024Q1–2024Q2,-0.6,Green,no rise,,,,unknown,,,,,2023-06-29,2023-05,2022-12-04
-DRAM,near,2023-09-30,2023Q3,2023Q4–2024Q1,,,,no rise,,33.4,actual,up,,False,,2023-08-04,2023-08,2022-12-04
-DRAM,far,2023-09-30,2023Q3,2024Q2–2024Q3,-1.0,Green,no rise,no rise,,27.6,actual,up,False,False,,2023-08-04,2023-08,2022-12-04
-PC DRAM,near,2023-09-30,2023Q3,2023Q4–2024Q1,,,,,,,unknown,,,,,2023-08-04,2023-08,2022-12-04
-PC DRAM,far,2023-09-30,2023Q3,2024Q2–2024Q3,-1.0,Green,no rise,,,,unknown,,,,,2023-08-04,2023-08,2022-12-04
-NAND,near,2023-09-30,2023Q3,2023Q4–2024Q1,,,,,,33.2,forecast,up,,,,2023-08-04,2023-08,2022-12-04
-NAND,far,2023-09-30,2023Q3,2024Q2–2024Q3,-1.0,Green,no rise,,,25.6,forecast,up,False,,,2023-08-04,2023-08,2022-12-04
-Client SSD,near,2023-09-30,2023Q3,2023Q4–2024Q1,,,,,,,unknown,,,,,2023-08-04,2023-08,2022-12-04
-Client SSD,far,2023-09-30,2023Q3,2024Q2–2024Q3,-1.0,Green,no rise,,,,unknown,,,,,2023-08-04,2023-08,2022-12-04
-DRAM,near,2023-12-31,2023Q4,2024Q1–2024Q2,,,,rise,,33.4,actual,up,,True,,2023-12-21,2023-11,2022-12-04
-DRAM,far,2023-12-31,2023Q4,2024Q3–2024Q4,0.0,Amber,mixed,rise,,13.3,forecast,up,,True,,2023-12-21,2023-11,2022-12-04
-PC DRAM,near,2023-12-31,2023Q4,2024Q1–2024Q2,,,,,,,unknown,,,,,2023-12-21,2023-11,2022-12-04
-PC DRAM,far,2023-12-31,2023Q4,2024Q3–2024Q4,0.0,Amber,mixed,,,,unknown,,,,,2023-12-21,2023-11,2022-12-04
-NAND,near,2023-12-31,2023Q4,2024Q1–2024Q2,,,,rise,,41.6,forecast,up,,True,,2023-12-21,2023-11,2022-12-04
-NAND,far,2023-12-31,2023Q4,2024Q3–2024Q4,0.0,Amber,mixed,rise,,1.0,forecast,flat,,False,,2023-12-21,2023-11,2022-12-04
-Client SSD,near,2023-12-31,2023Q4,2024Q1–2024Q2,,,,,,,unknown,,,,,2023-12-21,2023-11,2022-12-04
-Client SSD,far,2023-12-31,2023Q4,2024Q3–2024Q4,0.0,Amber,mixed,,,,unknown,,,,,2023-12-21,2023-11,2022-12-04
-DRAM,near,2024-03-31,2024Q1,2024Q2–2024Q3,,,,rise,,27.6,actual,up,,True,,2024-03-21,2024-02,2022-12-04
-DRAM,far,2024-03-31,2024Q1,2024Q4–2025Q1,0.6,Red,rise,rise,,-8.3,forecast,down,False,False,,2024-03-21,2024-02,2022-12-04
-PC DRAM,near,2024-03-31,2024Q1,2024Q2–2024Q3,,,,,,,unknown,,,,,2024-03-21,2024-02,2022-12-04
-PC DRAM,far,2024-03-31,2024Q1,2024Q4–2025Q1,0.6,Red,rise,,,,unknown,,,,,2024-03-21,2024-02,2022-12-04
-NAND,near,2024-03-31,2024Q1,2024Q2–2024Q3,,,,rise,,25.6,forecast,up,,True,,2024-03-21,2024-02,2022-12-04
-NAND,far,2024-03-31,2024Q1,2024Q4–2025Q1,0.4,Amber,mixed,rise,,-19.7,forecast,down,,False,,2024-03-21,2024-02,2022-12-04
-Client SSD,near,2024-03-31,2024Q1,2024Q2–2024Q3,,,,,,,unknown,,,,,2024-03-21,2024-02,2022-12-04
-Client SSD,far,2024-03-31,2024Q1,2024Q4–2025Q1,0.4,Amber,mixed,,,,unknown,,,,,2024-03-21,2024-02,2022-12-04
-DRAM,near,2024-06-30,2024Q2,2024Q3–2024Q4,,,,rise,,13.3,forecast,up,,True,,2024-06-27,2024-05,2022-12-04
-DRAM,far,2024-06-30,2024Q2,2025Q1–2025Q2,1.0,Red,rise,rise,,-5.6,forecast,down,False,False,,2024-06-27,2024-05,2022-12-04
-PC DRAM,near,2024-06-30,2024Q2,2024Q3–2024Q4,,,,,,,unknown,,,,,2024-06-27,2024-05,2022-12-04
-PC DRAM,far,2024-06-30,2024Q2,2025Q1–2025Q2,1.0,Red,rise,,,-3.9,actual,down,False,,,2024-06-27,2024-05,2022-12-04
-NAND,near,2024-06-30,2024Q2,2024Q3–2024Q4,,,,rise,,1.0,forecast,flat,,False,,2024-06-27,2024-05,2022-12-04
-NAND,far,2024-06-30,2024Q2,2025Q1–2025Q2,1.0,Red,rise,rise,,,unknown,,,,,2024-06-27,2024-05,2022-12-04
-Client SSD,near,2024-06-30,2024Q2,2024Q3–2024Q4,,,,,,,unknown,,,,,2024-06-27,2024-05,2022-12-04
-Client SSD,far,2024-06-30,2024Q2,2025Q1–2025Q2,1.0,Red,rise,,,,unknown,,,,,2024-06-27,2024-05,2022-12-04
-DRAM,near,2024-09-30,2024Q3,2024Q4–2025Q1,,,,rise,,-8.3,forecast,down,,False,,2024-08-02,2024-08,2022-12-04
-DRAM,far,2024-09-30,2024Q3,2025Q2–2025Q3,1.0,Red,rise,rise,,18.7,forecast,up,True,True,,2024-08-02,2024-08,2022-12-04
-PC DRAM,near,2024-09-30,2024Q3,2024Q4–2025Q1,,,,,,,unknown,,,,,2024-08-02,2024-08,2022-12-04
-PC DRAM,far,2024-09-30,2024Q3,2025Q2–2025Q3,1.0,Red,rise,,,15.1,actual,up,True,,,2024-08-02,2024-08,2022-12-04
-NAND,near,2024-09-30,2024Q3,2024Q4–2025Q1,,,,rise,,-19.7,forecast,down,,False,,2024-08-02,2024-08,2022-12-04
-NAND,far,2024-09-30,2024Q3,2025Q2–2025Q3,1.0,Red,rise,rise,,,unknown,,,,,2024-08-02,2024-08,2022-12-04
-Client SSD,near,2024-09-30,2024Q3,2024Q4–2025Q1,,,,,,,unknown,,,,,2024-08-02,2024-08,2022-12-04
-Client SSD,far,2024-09-30,2024Q3,2025Q2–2025Q3,1.0,Red,rise,,,,unknown,,,,,2024-08-02,2024-08,2022-12-04
-DRAM,near,2024-12-31,2024Q4,2025Q1–2025Q2,,,,no rise,,-5.6,forecast,down,,True,,2024-12-19,2024-11,2022-12-04
-DRAM,far,2024-12-31,2024Q4,2025Q3–2025Q4,1.0,Red,rise,no rise,,65.9,forecast,up,True,False,,2024-12-19,2024-11,2022-12-04
-PC DRAM,near,2024-12-31,2024Q4,2025Q1–2025Q2,,,,,,-3.9,actual,down,,,,2024-12-19,2024-11,2022-12-04
-PC DRAM,far,2024-12-31,2024Q4,2025Q3–2025Q4,1.0,Red,rise,,,48.9,actual,up,True,,,2024-12-19,2024-11,2022-12-04
-NAND,near,2024-12-31,2024Q4,2025Q1–2025Q2,,,,no rise,,,unknown,,,,,2024-12-19,2024-11,2022-12-04
-NAND,far,2024-12-31,2024Q4,2025Q3–2025Q4,1.0,Red,rise,no rise,,15.6,forecast,up,True,False,,2024-12-19,2024-11,2022-12-04
-Client SSD,near,2024-12-31,2024Q4,2025Q1–2025Q2,,,,,,,unknown,,,,,2024-12-19,2024-11,2022-12-04
-Client SSD,far,2024-12-31,2024Q4,2025Q3–2025Q4,1.0,Red,rise,,,,unknown,,,,,2024-12-19,2024-11,2022-12-04
-DRAM,near,2025-03-31,2025Q1,2025Q2–2025Q3,0.0,Amber,mixed,no rise,no rise,18.7,forecast,up,,False,False,2025-03-21,2025-02,2025-03-27
-DRAM,far,2025-03-31,2025Q1,2025Q4–2026Q1,0.42,Red,rise,no rise,no rise,188.4,actual,up,True,False,False,2025-03-21,2025-02,2025-03-27
-PC DRAM,near,2025-03-31,2025Q1,2025Q2–2025Q3,0.0,Amber,mixed,no rise,no rise,15.1,actual,up,,False,False,2025-03-21,2025-02,2025-03-27
-PC DRAM,far,2025-03-31,2025Q1,2025Q4–2026Q1,0.42,Red,rise,no rise,no rise,180.3,actual,up,True,False,False,2025-03-21,2025-02,2025-03-27
-NAND,near,2025-03-31,2025Q1,2025Q2–2025Q3,,,,no rise,rise,,unknown,,,,,2025-03-21,2025-02,2025-03-27
-NAND,far,2025-03-31,2025Q1,2025Q4–2026Q1,0.4,Amber,mixed,no rise,rise,69.3,forecast,up,,False,True,2025-03-21,2025-02,2025-03-27
-Client SSD,near,2025-03-31,2025Q1,2025Q2–2025Q3,,,,,rise,,unknown,,,,,2025-03-21,2025-02,2025-03-27
-Client SSD,far,2025-03-31,2025Q1,2025Q4–2026Q1,0.4,Amber,mixed,,rise,,unknown,,,,,2025-03-21,2025-02,2025-03-27
+DRAM,near,2022-12-31,2022Q4,2023Q1–2023Q2,-1.0,Green,no rise,no rise,no rise,-32.4,forecast,down,True,True,True,2022-12-22,2022-11,2022-12-25
+DRAM,far,2022-12-31,2022Q4,2023Q3–2023Q4,-0.17,Green,no rise,no rise,no rise,12.6,forecast,up,False,False,False,2022-12-22,2022-11,2022-12-25
+PC DRAM,near,2022-12-31,2022Q4,2023Q1–2023Q2,-1.0,Green,no rise,,no rise,,unknown,,,,,2022-12-22,2022-11,2022-12-25
+PC DRAM,far,2022-12-31,2022Q4,2023Q3–2023Q4,-0.17,Green,no rise,,no rise,,unknown,,,,,2022-12-22,2022-11,2022-12-25
+NAND,near,2022-12-31,2022Q4,2023Q1–2023Q2,-1.0,Green,no rise,no rise,no rise,-21.7,forecast,down,True,True,True,2022-12-22,2022-11,2022-12-25
+NAND,far,2022-12-31,2022Q4,2023Q3–2023Q4,-0.52,Green,no rise,no rise,no rise,,unknown,,,,,2022-12-22,2022-11,2022-12-25
+Client SSD,near,2022-12-31,2022Q4,2023Q1–2023Q2,-1.0,Green,no rise,,no rise,,unknown,,,,,2022-12-22,2022-11,2022-12-25
+Client SSD,far,2022-12-31,2022Q4,2023Q3–2023Q4,-0.52,Green,no rise,,no rise,,unknown,,,,,2022-12-22,2022-11,2022-12-25
+DRAM,near,2023-03-31,2023Q1,2023Q2–2023Q3,-1.0,Green,no rise,no rise,no rise,-17.6,forecast,down,True,True,True,2023-03-29,2023-02,2023-03-26
+DRAM,far,2023-03-31,2023Q1,2023Q4–2024Q1,-0.17,Green,no rise,no rise,no rise,33.4,actual,up,False,False,False,2023-03-29,2023-02,2023-03-26
+PC DRAM,near,2023-03-31,2023Q1,2023Q2–2023Q3,-1.0,Green,no rise,,no rise,,unknown,,,,,2023-03-29,2023-02,2023-03-26
+PC DRAM,far,2023-03-31,2023Q1,2023Q4–2024Q1,-0.17,Green,no rise,,no rise,,unknown,,,,,2023-03-29,2023-02,2023-03-26
+NAND,near,2023-03-31,2023Q1,2023Q2–2023Q3,-1.0,Green,no rise,no rise,no rise,,unknown,,,,,2023-03-29,2023-02,2023-03-26
+NAND,far,2023-03-31,2023Q1,2023Q4–2024Q1,-0.52,Green,no rise,no rise,no rise,33.2,forecast,up,False,False,False,2023-03-29,2023-02,2023-03-26
+Client SSD,near,2023-03-31,2023Q1,2023Q2–2023Q3,-1.0,Green,no rise,,no rise,,unknown,,,,,2023-03-29,2023-02,2023-03-26
+Client SSD,far,2023-03-31,2023Q1,2023Q4–2024Q1,-0.52,Green,no rise,,no rise,,unknown,,,,,2023-03-29,2023-02,2023-03-26
+DRAM,near,2023-06-30,2023Q2,2023Q3–2023Q4,-1.0,Green,no rise,no rise,no rise,12.6,forecast,up,False,False,False,2023-06-29,2023-05,2023-06-28
+DRAM,far,2023-06-30,2023Q2,2024Q1–2024Q2,-0.58,Green,no rise,no rise,no rise,33.4,actual,up,False,False,False,2023-06-29,2023-05,2023-06-28
+PC DRAM,near,2023-06-30,2023Q2,2023Q3–2023Q4,-1.0,Green,no rise,,no rise,,unknown,,,,,2023-06-29,2023-05,2023-06-28
+PC DRAM,far,2023-06-30,2023Q2,2024Q1–2024Q2,-0.58,Green,no rise,,no rise,,unknown,,,,,2023-06-29,2023-05,2023-06-28
+NAND,near,2023-06-30,2023Q2,2023Q3–2023Q4,-1.0,Green,no rise,no rise,no rise,,unknown,,,,,2023-06-29,2023-05,2023-06-28
+NAND,far,2023-06-30,2023Q2,2024Q1–2024Q2,-0.76,Green,no rise,no rise,no rise,41.6,forecast,up,False,False,False,2023-06-29,2023-05,2023-06-28
+Client SSD,near,2023-06-30,2023Q2,2023Q3–2023Q4,-1.0,Green,no rise,,no rise,,unknown,,,,,2023-06-29,2023-05,2023-06-28
+Client SSD,far,2023-06-30,2023Q2,2024Q1–2024Q2,-0.76,Green,no rise,,no rise,,unknown,,,,,2023-06-29,2023-05,2023-06-28
+DRAM,near,2023-09-30,2023Q3,2023Q4–2024Q1,-1.0,Green,no rise,no rise,no rise,33.4,actual,up,False,False,False,2023-08-04,2023-08,2023-09-21
+DRAM,far,2023-09-30,2023Q3,2024Q2–2024Q3,-1.0,Green,no rise,no rise,no rise,27.6,actual,up,False,False,False,2023-08-04,2023-08,2023-09-21
+PC DRAM,near,2023-09-30,2023Q3,2023Q4–2024Q1,-1.0,Green,no rise,,no rise,,unknown,,,,,2023-08-04,2023-08,2023-09-21
+PC DRAM,far,2023-09-30,2023Q3,2024Q2–2024Q3,-1.0,Green,no rise,,no rise,,unknown,,,,,2023-08-04,2023-08,2023-09-21
+NAND,near,2023-09-30,2023Q3,2023Q4–2024Q1,-0.47,Green,no rise,,rise,33.2,forecast,up,False,,True,2023-08-04,2023-08,2023-09-21
+NAND,far,2023-09-30,2023Q3,2024Q2–2024Q3,-0.6,Green,no rise,,rise,25.6,forecast,up,False,,True,2023-08-04,2023-08,2023-09-21
+Client SSD,near,2023-09-30,2023Q3,2023Q4–2024Q1,-0.47,Green,no rise,,rise,,unknown,,,,,2023-08-04,2023-08,2023-09-21
+Client SSD,far,2023-09-30,2023Q3,2024Q2–2024Q3,-0.6,Green,no rise,,rise,,unknown,,,,,2023-08-04,2023-08,2023-09-21
+DRAM,near,2023-12-31,2023Q4,2024Q1–2024Q2,0.0,Amber,mixed,rise,rise,33.4,actual,up,,True,True,2023-12-21,2023-11,2023-12-20
+DRAM,far,2023-12-31,2023Q4,2024Q3–2024Q4,0.0,Amber,mixed,rise,rise,13.3,forecast,up,,True,True,2023-12-21,2023-11,2023-12-20
+PC DRAM,near,2023-12-31,2023Q4,2024Q1–2024Q2,0.0,Amber,mixed,,rise,,unknown,,,,,2023-12-21,2023-11,2023-12-20
+PC DRAM,far,2023-12-31,2023Q4,2024Q3–2024Q4,0.0,Amber,mixed,,rise,,unknown,,,,,2023-12-21,2023-11,2023-12-20
+NAND,near,2023-12-31,2023Q4,2024Q1–2024Q2,0.53,Red,rise,rise,rise,41.6,forecast,up,True,True,True,2023-12-21,2023-11,2023-12-20
+NAND,far,2023-12-31,2023Q4,2024Q3–2024Q4,0.4,Amber,mixed,rise,rise,1.0,forecast,flat,,False,False,2023-12-21,2023-11,2023-12-20
+Client SSD,near,2023-12-31,2023Q4,2024Q1–2024Q2,0.53,Red,rise,,rise,,unknown,,,,,2023-12-21,2023-11,2023-12-20
+Client SSD,far,2023-12-31,2023Q4,2024Q3–2024Q4,0.4,Amber,mixed,,rise,,unknown,,,,,2023-12-21,2023-11,2023-12-20
+DRAM,near,2024-03-31,2024Q1,2024Q2–2024Q3,0.53,Red,rise,rise,rise,27.6,actual,up,True,True,True,2024-03-21,2024-02,2024-03-25
+DRAM,far,2024-03-31,2024Q1,2024Q4–2025Q1,0.72,Red,rise,rise,rise,-8.3,forecast,down,False,False,False,2024-03-21,2024-02,2024-03-25
+PC DRAM,near,2024-03-31,2024Q1,2024Q2–2024Q3,0.53,Red,rise,,rise,,unknown,,,,,2024-03-21,2024-02,2024-03-25
+PC DRAM,far,2024-03-31,2024Q1,2024Q4–2025Q1,0.72,Red,rise,,rise,,unknown,,,,,2024-03-21,2024-02,2024-03-25
+NAND,near,2024-03-31,2024Q1,2024Q2–2024Q3,0.53,Red,rise,rise,rise,25.6,forecast,up,True,True,True,2024-03-21,2024-02,2024-03-25
+NAND,far,2024-03-31,2024Q1,2024Q4–2025Q1,0.64,Red,rise,rise,rise,-19.7,forecast,down,False,False,False,2024-03-21,2024-02,2024-03-25
+Client SSD,near,2024-03-31,2024Q1,2024Q2–2024Q3,0.53,Red,rise,,rise,,unknown,,,,,2024-03-21,2024-02,2024-03-25
+Client SSD,far,2024-03-31,2024Q1,2024Q4–2025Q1,0.64,Red,rise,,rise,,unknown,,,,,2024-03-21,2024-02,2024-03-25
+DRAM,near,2024-06-30,2024Q2,2024Q3–2024Q4,0.47,Red,rise,rise,no rise,13.3,forecast,up,True,True,False,2024-06-27,2024-05,2024-06-27
+DRAM,far,2024-06-30,2024Q2,2025Q1–2025Q2,0.69,Red,rise,rise,no rise,-5.6,forecast,down,False,False,True,2024-06-27,2024-05,2024-06-27
+PC DRAM,near,2024-06-30,2024Q2,2024Q3–2024Q4,0.47,Red,rise,,no rise,,unknown,,,,,2024-06-27,2024-05,2024-06-27
+PC DRAM,far,2024-06-30,2024Q2,2025Q1–2025Q2,0.69,Red,rise,,no rise,-3.9,actual,down,False,,True,2024-06-27,2024-05,2024-06-27
+NAND,near,2024-06-30,2024Q2,2024Q3–2024Q4,0.47,Red,rise,rise,no rise,1.0,forecast,flat,False,False,True,2024-06-27,2024-05,2024-06-27
+NAND,far,2024-06-30,2024Q2,2025Q1–2025Q2,0.6,Red,rise,rise,no rise,,unknown,,,,,2024-06-27,2024-05,2024-06-27
+Client SSD,near,2024-06-30,2024Q2,2024Q3–2024Q4,0.47,Red,rise,,no rise,,unknown,,,,,2024-06-27,2024-05,2024-06-27
+Client SSD,far,2024-06-30,2024Q2,2025Q1–2025Q2,0.6,Red,rise,,no rise,,unknown,,,,,2024-06-27,2024-05,2024-06-27
+DRAM,near,2024-09-30,2024Q3,2024Q4–2025Q1,0.47,Red,rise,rise,no rise,-8.3,forecast,down,False,False,True,2024-08-02,2024-08,2024-09-25
+DRAM,far,2024-09-30,2024Q3,2025Q2–2025Q3,0.69,Red,rise,rise,no rise,18.7,forecast,up,True,True,False,2024-08-02,2024-08,2024-09-25
+PC DRAM,near,2024-09-30,2024Q3,2024Q4–2025Q1,0.47,Red,rise,,no rise,,unknown,,,,,2024-08-02,2024-08,2024-09-25
+PC DRAM,far,2024-09-30,2024Q3,2025Q2–2025Q3,0.69,Red,rise,,no rise,13.3,actual,up,True,,False,2024-08-02,2024-08,2024-09-25
+NAND,near,2024-09-30,2024Q3,2024Q4–2025Q1,-0.05,Amber,mixed,rise,no rise,-19.7,forecast,down,,False,True,2024-08-02,2024-08,2024-09-25
+NAND,far,2024-09-30,2024Q3,2025Q2–2025Q3,0.2,Amber,mixed,rise,no rise,,unknown,,,,,2024-08-02,2024-08,2024-09-25
+Client SSD,near,2024-09-30,2024Q3,2024Q4–2025Q1,-0.05,Amber,mixed,,no rise,,unknown,,,,,2024-08-02,2024-08,2024-09-25
+Client SSD,far,2024-09-30,2024Q3,2025Q2–2025Q3,0.2,Amber,mixed,,no rise,,unknown,,,,,2024-08-02,2024-08,2024-09-25
+DRAM,near,2024-12-31,2024Q4,2025Q1–2025Q2,-0.05,Amber,mixed,no rise,no rise,-5.6,forecast,down,,True,True,2024-12-19,2024-11,2024-12-22
+DRAM,far,2024-12-31,2024Q4,2025Q3–2025Q4,0.38,Amber,mixed,no rise,no rise,65.9,forecast,up,,False,False,2024-12-19,2024-11,2024-12-22
+PC DRAM,near,2024-12-31,2024Q4,2025Q1–2025Q2,-0.05,Amber,mixed,,no rise,-3.9,actual,down,,,True,2024-12-19,2024-11,2024-12-22
+PC DRAM,far,2024-12-31,2024Q4,2025Q3–2025Q4,0.38,Amber,mixed,,no rise,49.0,actual,up,,,False,2024-12-19,2024-11,2024-12-22
+NAND,near,2024-12-31,2024Q4,2025Q1–2025Q2,-0.05,Amber,mixed,no rise,no rise,,unknown,,,,,2024-12-19,2024-11,2024-12-22
+NAND,far,2024-12-31,2024Q4,2025Q3–2025Q4,0.2,Amber,mixed,no rise,no rise,15.6,forecast,up,,False,False,2024-12-19,2024-11,2024-12-22
+Client SSD,near,2024-12-31,2024Q4,2025Q1–2025Q2,-0.05,Amber,mixed,,no rise,,unknown,,,,,2024-12-19,2024-11,2024-12-22
+Client SSD,far,2024-12-31,2024Q4,2025Q3–2025Q4,0.2,Amber,mixed,,no rise,,unknown,,,,,2024-12-19,2024-11,2024-12-22
+DRAM,near,2025-03-31,2025Q1,2025Q2–2025Q3,-0.53,Green,no rise,no rise,rise,18.7,forecast,up,False,False,True,2025-03-21,2025-02,2025-03-27
+DRAM,far,2025-03-31,2025Q1,2025Q4–2026Q1,0.11,Amber,mixed,no rise,rise,188.4,actual,up,,False,True,2025-03-21,2025-02,2025-03-27
+PC DRAM,near,2025-03-31,2025Q1,2025Q2–2025Q3,-0.53,Green,no rise,no rise,rise,13.3,actual,up,False,False,True,2025-03-21,2025-02,2025-03-27
+PC DRAM,far,2025-03-31,2025Q1,2025Q4–2026Q1,0.11,Amber,mixed,no rise,rise,184.8,actual,up,,False,True,2025-03-21,2025-02,2025-03-27
+NAND,near,2025-03-31,2025Q1,2025Q2–2025Q3,0.0,Amber,mixed,no rise,rise,,unknown,,,,,2025-03-21,2025-02,2025-03-27
+NAND,far,2025-03-31,2025Q1,2025Q4–2026Q1,0.24,Amber,mixed,no rise,rise,69.3,forecast,up,,False,True,2025-03-21,2025-02,2025-03-27
+Client SSD,near,2025-03-31,2025Q1,2025Q2–2025Q3,0.0,Amber,mixed,,rise,,unknown,,,,,2025-03-21,2025-02,2025-03-27
+Client SSD,far,2025-03-31,2025Q1,2025Q4–2026Q1,0.24,Amber,mixed,,rise,,unknown,,,,,2025-03-21,2025-02,2025-03-27
 DRAM,near,2025-06-30,2025Q2,2025Q3–2025Q4,1.0,Red,rise,rise,rise,65.9,forecast,up,True,True,True,2025-06-26,2025-05,2025-06-25
 DRAM,far,2025-06-30,2025Q2,2026Q1–2026Q2,1.0,Red,rise,rise,rise,213.8,actual,up,True,True,True,2025-06-26,2025-05,2025-06-25
-PC DRAM,near,2025-06-30,2025Q2,2025Q3–2025Q4,1.0,Red,rise,rise,rise,48.9,actual,up,True,True,True,2025-06-26,2025-05,2025-06-25
+PC DRAM,near,2025-06-30,2025Q2,2025Q3–2025Q4,1.0,Red,rise,rise,rise,49.0,actual,up,True,True,True,2025-06-26,2025-05,2025-06-25
 PC DRAM,far,2025-06-30,2025Q2,2026Q1–2026Q2,1.0,Red,rise,rise,rise,206.8,actual,up,True,True,True,2025-06-26,2025-05,2025-06-25
 NAND,near,2025-06-30,2025Q2,2025Q3–2025Q4,1.0,Red,rise,,rise,15.6,forecast,up,True,,True,2025-06-26,2025-05,2025-06-25
 NAND,far,2025-06-30,2025Q2,2026Q1–2026Q2,1.0,Red,rise,,rise,148.1,forecast,up,True,,True,2025-06-26,2025-05,2025-06-25
@@ -313,8 +313,8 @@ Client SSD,near,2025-06-30,2025Q2,2025Q3–2025Q4,1.0,Red,rise,,rise,,unknown,,,
 Client SSD,far,2025-06-30,2025Q2,2026Q1–2026Q2,1.0,Red,rise,,rise,,unknown,,,,,2025-06-26,2025-05,2025-06-25
 DRAM,near,2025-09-30,2025Q3,2025Q4–2026Q1,1.0,Red,rise,rise,rise,188.4,actual,up,True,True,True,2025-08-01,2025-08,2025-09-20
 DRAM,far,2025-09-30,2025Q3,2026Q2–2026Q3,1.0,Red,rise,rise,rise,85.4,forecast,up,True,True,True,2025-08-01,2025-08,2025-09-20
-PC DRAM,near,2025-09-30,2025Q3,2025Q4–2026Q1,1.0,Red,rise,rise,rise,180.3,actual,up,True,True,True,2025-08-01,2025-08,2025-09-20
-PC DRAM,far,2025-09-30,2025Q3,2026Q2–2026Q3,1.0,Red,rise,rise,rise,77.4,actual,up,True,True,True,2025-08-01,2025-08,2025-09-20
+PC DRAM,near,2025-09-30,2025Q3,2025Q4–2026Q1,1.0,Red,rise,rise,rise,184.8,actual,up,True,True,True,2025-08-01,2025-08,2025-09-20
+PC DRAM,far,2025-09-30,2025Q3,2026Q2–2026Q3,1.0,Red,rise,rise,rise,76.0,actual,up,True,True,True,2025-08-01,2025-08,2025-09-20
 NAND,near,2025-09-30,2025Q3,2025Q4–2026Q1,0.47,Red,rise,rise,rise,69.3,forecast,up,True,True,True,2025-08-01,2025-08,2025-09-20
 NAND,far,2025-09-30,2025Q3,2026Q2–2026Q3,0.6,Red,rise,rise,rise,82.7,actual,up,True,True,True,2025-08-01,2025-08,2025-09-20
 Client SSD,near,2025-09-30,2025Q3,2025Q4–2026Q1,0.47,Red,rise,,rise,,unknown,,,,,2025-08-01,2025-08,2025-09-20
@@ -329,7 +329,7 @@ Client SSD,near,2025-12-31,2025Q4,2026Q1–2026Q2,1.0,Red,rise,,rise,,unknown,,,
 Client SSD,far,2025-12-31,2025Q4,2026Q3–2026Q4,1.0,Red,rise,,rise,,unknown,,,,,2025-12-18,2025-11,2025-12-28
 DRAM,near,2026-03-31,2026Q1,2026Q2–2026Q3,1.0,Red,rise,rise,rise,85.4,forecast,up,True,True,True,2026-03-19,2026-02,2026-03-24
 DRAM,far,2026-03-31,2026Q1,2026Q4–2027Q1,1.0,Red,rise,rise,rise,,unknown,,,,,2026-03-19,2026-02,2026-03-24
-PC DRAM,near,2026-03-31,2026Q1,2026Q2–2026Q3,1.0,Red,rise,rise,rise,77.4,actual,up,True,True,True,2026-03-19,2026-02,2026-03-24
+PC DRAM,near,2026-03-31,2026Q1,2026Q2–2026Q3,1.0,Red,rise,rise,rise,76.0,actual,up,True,True,True,2026-03-19,2026-02,2026-03-24
 PC DRAM,far,2026-03-31,2026Q1,2026Q4–2027Q1,1.0,Red,rise,rise,rise,,unknown,,,,,2026-03-19,2026-02,2026-03-24
 NAND,near,2026-03-31,2026Q1,2026Q2–2026Q3,1.0,Red,rise,rise,rise,82.7,actual,up,True,True,True,2026-03-19,2026-02,2026-03-24
 NAND,far,2026-03-31,2026Q1,2026Q4–2027Q1,1.0,Red,rise,rise,rise,,unknown,,,,,2026-03-19,2026-02,2026-03-24
