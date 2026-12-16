@@ -183,9 +183,12 @@ def run():
         print(f"{page}: {len(snaps)} captures picked, {len(todo)} new")
         jobs += [(page, s) for s in todo]
         time.sleep(2)
+    # contract and SSD tables (monthly pages) first, then the weekly spot captures newest first, so a run that hits
+    # its time budget has filled the most useful gaps
+    jobs.sort(key=lambda j: (j[0] == "www.dramexchange.com/", -int(j[1]["timestamp"][:8])))
     stats = collections.Counter()
     new = []
-    with ThreadPoolExecutor(max_workers=3) as ex:
+    with ThreadPoolExecutor(max_workers=4) as ex:
         futs = {}
         for page, s in jobs:
             futs[ex.submit(_one, page, s)] = (page, s)
