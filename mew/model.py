@@ -347,7 +347,7 @@ DOC_WEIGHTS = {"tightness": {"DRAM": 0.20, "NAND": 0.20}, "inventory": {"DRAM": 
                "demand": {"DRAM": 0.27, "NAND": 0.12}}
 # Chosen by the replay (rule fixed before looking: the highest pooled hit rate on realized windows among the four
 # combinations, with at least 80% of the most calls; ties to the simpler rule). On 16 Dec 2026: the note's weights
-# without the confirmation hold, 61% (22 of 36) against 53-59% for the others. The hold kept calls at amber near
+# without the confirmation hold, 58% (22 of 38) against 55-57% for the others (persistence: 18 of 38). The hold kept calls at amber near
 # turns (2018), when company revenue lags the turn. Confirmation is still shown beside each near-term call.
 WEIGHTING = "document"
 USE_GATE = False
