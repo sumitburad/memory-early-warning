@@ -119,9 +119,104 @@ def probe():
     print(json.dumps(report["pages"], indent=1))
 
 
+# ---------------------------------------------------------------- full backfill
+# page -> how many captures to read: "week" = the last capture in each ISO week, "month" = the last in each month.
+# DRAMeXchange's home page carried the spot tables (chips, modules, NAND wafers) from 2015; TrendForce's price pages
+# carry the contract table (SO-DIMM modules, chips) and client SSD street prices.
+TARGETS = [
+    ("www.dramexchange.com/", "week"),
+    ("www.trendforce.com/price", "month"),
+    ("www.trendforce.com/price/dram", "month"),
+    ("www.trendforce.com/price/flash", "month"),
+    ("www.trendforce.com/price/dram/dram_contract", "month"),
+    ("www.trendforce.com/price/dram/dram_spot", "month"),
+    ("www.trendforce.com/price/flash/wafer_spot", "month"),
+    ("www.trendforce.com/price/flash/flash_spot", "month"),
+]
+FIELDS = ["date", "snapshot", "page", "table", "item", "value", "headers", "snapshot_url"]
+OUT = ("history", "archive_prices.csv")
+BUDGET_MIN = float(os.getenv("BACKFILL_MINUTES", "95"))
+
+
+def _pick(snaps, every):
+    key = (lambda s: dt.datetime.strptime(s["timestamp"][:8], "%Y%m%d").isocalendar()[:2]) if every == "week" \
+        else (lambda s: s["timestamp"][:6])
+    last = {}
+    for s in snaps:
+        last[key(s)] = s
+    return [last[k] for k in sorted(last)]
+
+
+def _one(page, s):
+    url = s["original"]
+    html = raw_page(s["timestamp"], url)
+    view = VIEW.format(ts=s["timestamp"], url=url)
+    snap_day = dt.datetime.strptime(s["timestamp"][:8], "%Y%m%d").date()
+    out = []
+    for r in parse_board(html, view, snap_day.isoformat()):
+        d = (r["as_of"] or "")[:10] or snap_day.isoformat()
+        try:  # a stamp later than the capture, or more than 400 days older, is not trusted
+            dd = dt.date.fromisoformat(d)
+            if dd > snap_day or (snap_day - dd).days > 400:
+                d = snap_day.isoformat()
+        except ValueError:
+            d = snap_day.isoformat()
+        out.append({"date": d, "snapshot": s["timestamp"], "page": page, "table": r["table"], "item": r["item"],
+                    "value": r["avg"], "headers": r["headers"], "snapshot_url": view})
+    return out
+
+
+def run():
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    start = time.time()
+    p = path(*OUT)
+    rows = read_csv(p)
+    done = {(r["page"], r["snapshot"]) for r in rows}
+    jobs = []
+    for page, every in TARGETS:
+        try:
+            snaps = _pick(snapshots(page), every)
+        except Exception as e:  # noqa: BLE001
+            print(f"{page}: CDX failed {e}")
+            continue
+        todo = [s for s in snaps if (page, s["timestamp"]) not in done]
+        print(f"{page}: {len(snaps)} captures picked, {len(todo)} new")
+        jobs += [(page, s) for s in todo]
+        time.sleep(2)
+    stats = collections.Counter()
+    new = []
+    with ThreadPoolExecutor(max_workers=3) as ex:
+        futs = {}
+        for page, s in jobs:
+            futs[ex.submit(_one, page, s)] = (page, s)
+        for f in as_completed(futs):
+            page, s = futs[f]
+            try:
+                got = f.result()
+                new += got
+                stats[page + (" ok" if got else " empty")] += 1
+                if not got:  # remember empty captures too, so a rerun does not fetch them again
+                    new.append({"date": "", "snapshot": s["timestamp"], "page": page, "table": "", "item": "",
+                                "value": "", "headers": "", "snapshot_url": VIEW.format(ts=s["timestamp"], url=s["original"])})
+            except Exception as e:  # noqa: BLE001
+                stats[page + " failed"] += 1
+            if (time.time() - start) / 60 > BUDGET_MIN:
+                print("time budget reached; the next run continues from here")
+                for g in futs:
+                    g.cancel()
+                break
+    allrows = rows + new
+    allrows.sort(key=lambda r: (r["page"], r["snapshot"], str(r["table"]), r["item"]))
+    write_csv(p, allrows, FIELDS)
+    print(json.dumps(dict(stats), indent=1))
+    print(f"{len(new)} new rows, {len(allrows)} in total, {(time.time() - start) / 60:.1f} minutes")
+
+
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "probe"
     if mode == "probe":
         probe()
+    elif mode == "run":
+        run()
     else:
         raise SystemExit("unknown mode " + mode)

@@ -100,6 +100,9 @@ COMPANIES = {
     "AMAT": (6951, ["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet"]),
     "LRCX": (707549, ["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet"]),
     "KLAC": (319201, ["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet"]),
+    # PC makers: inventory days (inventory / cost of sales), a turn detector for PC demand
+    "HPQ": (47217, ["InventoryNet", "CostOfRevenue", "CostOfGoodsAndServicesSold"]),
+    "DELL": (1571996, ["InventoryNet", "CostOfRevenue", "CostOfGoodsAndServicesSold"]),
 }
 EDGAR_FIELDS = ["concept", "start", "end", "val", "filed", "form", "accn"]
 
@@ -137,7 +140,10 @@ def fetch_edgar(log):
 
 
 # ---------------------------------------------------------------- Taiwan memory makers' monthly revenue (FinMind open data)
-TAIWAN = {"2408": "Nanya Technology (DRAM)", "8299": "Phison Electronics (NAND controllers and SSD)"}
+TAIWAN = {"2408": "Nanya Technology (DRAM)", "8299": "Phison Electronics (NAND controllers and SSD)",
+          # notebook contract makers (ODMs): their monthly revenue tracks notebook builds, a PC demand turn detector
+          "2382": "Quanta Computer (notebook ODM)", "2324": "Compal Electronics (notebook ODM)",
+          "3231": "Wistron (notebook ODM)", "2356": "Inventec (notebook ODM)"}
 
 
 def fetch_taiwan(log):
@@ -202,16 +208,19 @@ def fetch_equities(log):
             log["equity_" + sym] = {"ok": False, "error": err or f"{len(rows)} weeks"}
 
 
-OFFICIAL = {"2408": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L",          # TWSE listed companies
-            "8299": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O"}        # TPEx (OTC) companies
+TWSE_REV = "https://openapi.twse.com.tw/v1/opendata/t187ap05_L"          # TWSE listed companies
+TPEX_REV = "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O"       # TPEx (OTC) companies
+OFFICIAL = {"2408": TWSE_REV, "8299": TPEX_REV, "2382": TWSE_REV, "2324": TWSE_REV, "3231": TWSE_REV, "2356": TWSE_REV}
 
 
 def fetch_official_revenue(log):
     """The exchanges' own monthly revenue release for the latest month, used to cross-check the stored series."""
-    out = {}
+    out, cache = {}, {}
     for sid, url in OFFICIAL.items():
         try:
-            rows = get(url, headers={"User-Agent": BROWSER_UA, "Accept": "application/json"}).json()
+            if url not in cache:
+                cache[url] = get(url, headers={"User-Agent": BROWSER_UA, "Accept": "application/json"}).json()
+            rows = cache[url]
             row = next(r for r in rows if str(r.get("公司代號", "")).strip() == sid)
             ym = re.sub(r"\D", "", str(row.get("資料年月", "")))
             y, m = int(ym[:-2]) + 1911, int(ym[-2:])
