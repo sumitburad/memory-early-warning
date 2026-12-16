@@ -185,7 +185,21 @@ def rules_text(latest, data):
     if unvalidated:
         cav.append("Not validated in the replay: " + "; ".join(unvalidated) + ".")
     cav.append("Could not be fetched this week: " + "; ".join(gaps) + "." if gaps else "All sources refreshed this week.")
-    return {"headline": rn["headline"], "summary": " ".join(rn["lines"].values()),
+    names = latest["method"]["group_names"]
+
+    def drivers(p):
+        r = latest["products"][p]
+        order = r["near"]["groups_used"] + [g for g in r["far"]["groups_used"] if g not in r["near"]["groups_used"]]
+        words = []
+        for g in order:
+            v = r["groups"][g]["vote"]
+            words.append(names[g].lower() + (" has no data" if v is None else " points up" if v > 0 else " points down" if v < 0 else " is neutral"))
+        return ", ".join(words)
+    d, n = drivers("DRAM"), drivers("NAND")
+    summary = (f"For both DRAM and NAND, {d}." if d == n else f"DRAM: {d}. NAND: {n}.")
+    if any(r["conflicts"] for r in latest["readings"].values()):
+        summary += " Groups pointing in opposite directions make the readings mixed, so this note is written by fixed rules."
+    return {"headline": rn["headline"], "summary": summary,
             "dram": rn["lines"].get("DRAM", ""), "nand": rn["lines"].get("NAND", ""),
             "likely_scenario": " ".join(likely(p, hz) for p in latest["products"] for hz in ("near", "far")),
             "watch": [f"{i['name']}: {i['display']} ({i['as_of']})" for i in watch],
