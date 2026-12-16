@@ -1,0 +1,7 @@
+product,segment,quarter,low_pct,high_pct,published,source_name,source_url,note
+DRAM,Conventional DRAM,2026Q4,10,15,2026-09-30,TrendForce,https://www.trendforce.com/presscenter/news/20260930-13258.html,
+DRAM,PC DRAM,2026Q4,13,18,2026-11-11,TrendForce,https://www.trendforce.com/presscenter/news/20261111-13303.html,
+DRAM,Conventional DRAM,2027Q1,3,8,2026-11-28,KitGuru (reporting TrendForce),https://www.kitguru.net/?p=752853,
+NAND,NAND Flash (all products),2026Q4,8,13,2026-11-19,TrendForce,https://www.trendforce.com/presscenter/news/20261119-13314.html,
+NAND,NAND Flash (all products),2027Q1,-5,0,2026-11-19,TrendForce,https://www.trendforce.com/presscenter/news/20261119-13314.html,forecast to fall 0-5%
+NAND,NAND Flash (all products),2027Q2,,,2026-11-19,TrendForce,https://www.trendforce.com/presscenter/news/20261119-13314.html,all product categories enter a downward cycle; no figure given

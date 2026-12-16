@@ -90,3 +90,20 @@ dt { color: var(--muted); } dd { margin: 0; }
 .btn:hover, .btn:focus-visible { filter: brightness(1.1); }
 @media (prefers-color-scheme: dark) { .btn { color: #111; } }
 .refresh .hint { font-size: 12px; }
+
+/* plain-English explanations, switchable */
+.plain { background: color-mix(in srgb, var(--accent) 9%, var(--panel)); border-left: 3px solid var(--accent); border-radius: 6px; padding: 10px 14px; margin: 12px 0; font-size: 14px; line-height: 1.5; }
+.plain p { margin: 4px 0; }
+body.plain-off .plain { display: none; }
+.btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); cursor: pointer; font: inherit; }
+.card .badge { display: inline-block; margin-left: 8px; font-size: 11px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; padding: 1px 7px; border-radius: 999px; background: rgba(255,255,255,0.92); color: #1b1f24; vertical-align: 2px; }
+.card.nocall .badge { background: var(--line); }
+.formula { font-size: 13px; margin: 6px 0; padding: 6px 10px; border: 1px dashed var(--line); border-radius: 6px; }
+#readings td .chip, #gate td .chip { margin-bottom: 4px; }
+#sc .chip { margin: 2px 0; }
+details.ledger { margin-top: 16px; }
+details.ledger summary { font-size: 14px; font-weight: 600; }
+#lg td { font-size: 12px; white-space: nowrap; }
+tr.grouprow td { font-weight: 700; background: color-mix(in srgb, var(--line) 35%, transparent); }
+#acc td, #qq td { white-space: nowrap; }
+#qq td:nth-child(6) { white-space: normal; min-width: 180px; }

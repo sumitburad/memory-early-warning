@@ -61,12 +61,12 @@ META = {
                       up="adds chip capacity in 12–18 months and tends to ease prices then",
                       down="means less new capacity in 12–18 months"),
     "nanya_rev": dict(framework="Vendor revenue / ASP", component="DRAM", type="Coincident", lead="same quarter",
-                      reliability="High", risk="Price vs bit mix", measure="Nanya Technology monthly revenue, last three months vs a year earlier",
-                      up="confirms rising DRAM prices now",
-                      down="suggests DRAM price gains are fading"),
+                      reliability="High", risk="Price vs bit mix", measure="Nanya Technology monthly revenue, as reported; scored on the 3-month average level",
+                      up="confirms DRAM prices are still rising",
+                      down="suggests DRAM prices have started to slip"),
     "phison_rev": dict(framework="Vendor revenue / ASP", component="NAND", type="Coincident", lead="same quarter",
-                       reliability="High", risk="Price vs bit mix", measure="Phison monthly revenue, last three months vs a year earlier",
-                       up="confirms firm NAND demand now",
+                       reliability="High", risk="Price vs bit mix", measure="Phison monthly revenue, as reported; scored on the 3-month average level",
+                       up="confirms NAND demand is still firm",
                        down="suggests NAND demand is cooling"),
     "mu_gm": dict(framework="Vendor revenue / ASP", component="DRAM + NAND", type="Coincident", lead="same quarter",
                   reliability="High", risk="Price vs bit mix", measure="Micron gross margin per quarter, from its filings",
@@ -164,6 +164,8 @@ def fmt_value(v, unit):
         return f"${v:,.2f}"
     if unit == "$bn":
         return f"${v:,.2f}bn"
+    if unit == "NT$bn":
+        return f"NT${v:,.2f}bn"
     if unit == "KRW":
         return f"₩{v:,.0f}"
     if unit in ("% YoY", "% QoQ"):

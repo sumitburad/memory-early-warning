@@ -1,7 +1,10 @@
-"""Weekly written summary. The only AI step: Gemini sees the aggregated numbers (a few kilobytes), never the raw data.
+"""Weekly written note. Fixed rules first; Gemini only when the evidence does not conflict.
 
-Every number in the reply must already be in those aggregated numbers. If it is not, the reply is rejected and a
-plain template summary is published instead, so a bad week can never put an invented figure on the page.
+Whenever signal groups disagree, or the model reads the opposite way to the latest published forecast for next
+quarter, the note is written by fixed rules (mew.readings.rule_note) and no AI is called. Otherwise Gemini sees the
+aggregated numbers (a few kilobytes), never the raw data, and every number in its reply must already be in them; a
+reply that adds a number or names a colour is rejected and the rule-based note is published instead. Buying advice
+is never written by the AI: the decision gate on the page comes from fixed rules.
 """
 import datetime as dt
 import json
@@ -13,74 +16,82 @@ import time
 import requests
 
 from .common import SITE_DATA, path, read_json, write_json
+from .catalog import fmt_value
+from .readings import rule_note
 
 FIELDS = ["headline", "summary", "dram", "nand", "likely_scenario", "watch", "caveats"]  # written by the AI
-MEANING = {"Red": "strong upward cost pressure", "Amber": "rising but moderating, or mixed", "Green": "flat to down"}
+MEANING = {"Red": "upward cost pressure", "Amber": "mixed signals", "Green": "easing: flat to down"}
 COLOUR = re.compile(r"\b(red|amber|green)\b", re.I)
-ACTION = {"Red": "buy ahead and lock in allocation", "Amber": "stagger purchases and hedge",
-          "Green": "delay non-urgent buys, use spot, and avoid long-term price floors"}
+HZ = {"near": "the next one to two quarters", "far": "quarters three and four"}
 
 
 def compact(latest):
     """The aggregated numbers the AI may use, and nothing else."""
+    bt = latest["backtest"]
+    groups = latest["method"]["group_names"]
     prods = {}
-    names = {i["id"]: i["name"] for i in latest["indicators"]}
     for p, r in latest["products"].items():
-        prods[p] = {
-            hz: {k: r[hz].get(k) for k in ("horizon", "composite", "state", "raw_state", "pending", "confidence", "agreement")}
-            | {"meaning": MEANING.get(r[hz].get("state"), "no call: fewer than two signal groups have current data"),
-               "likely_range_from_past_quarters_in_this_state": r[hz].get("likely"),
-               "backtest_hit_rate_pct": latest["backtest"][p][hz]["hit_rate"],
-               "backtest_naive_hit_rate_pct": latest["backtest"][p][hz]["persistence_hit_rate"],
-               "backtest_calls": latest["backtest"][p][hz]["calls"],
-               "backtest_hit_rate_on_published_actuals_only_pct": latest["backtest"][p][hz].get("hit_rate_on_actuals"),
-               "backtest_calls_on_published_actuals_only": latest["backtest"][p][hz].get("calls_on_actuals")}
-            for hz in ("near", "far")}
-        prods[p]["groups"] = {latest["method"]["group_names"][g]: {"vote": v["vote"], "strongest_indicator": names.get(v["driver"])}
-                              for g, v in r["groups"].items()}
-        prods[p]["suggested_action_near_term"] = ACTION.get(r["near"]["state"])
-        prods[p]["recent_contract_price_change_pct_by_quarter"] = [r[:2] for r in latest["contract_history"][p][-4:]]
+        prods[p] = {}
+        for hz in ("near", "far"):
+            x, a = r[hz], bt[p][hz]["actual"]
+            prods[p][hz] = {
+                "horizon": HZ[hz], "state": x["state"], "meaning": MEANING.get(x["state"], "no call"), "pending": x["pending"],
+                "composite": x["composite"], "signal_agreement": x["confidence"], "agreement_pct": x["agreement"],
+                "validated_in_replay": x["validated"], "validation_note": x["validation"],
+                "after_past_quarters_in_this_state_realized_only": x["likely"],
+                "replay_calls_realized": a["calls"], "replay_hit_rate_pct": a["hit_rate"],
+                "persistence_hit_rate_same_dates_pct": a["persistence_hit_rate"],
+                "missed_increases": a["missed_increases"], "false_alarms": a["false_alarms"],
+            }
+        prods[p]["groups"] = {groups[g]: {"vote": v["vote"], **v["tally"]} for g, v in r["groups"].items()}
+        rd = latest["readings"][p]
+        prods[p]["readings"] = {"price_level": rd["level"]["lines"], "momentum": rd["momentum"]["lines"],
+                                "supply": rd["supply"]["lines"], "published_forecast": rd["published"]}
+        prods[p]["decision_gate"] = [{"rule": g["rule"], "status": g["status"]} for g in rd["gate"]]
+        prods[p]["conflicts"] = rd["conflicts"]
     inds = []
     for i in latest["indicators"]:
-        h = [v for _, v in i["history"]]
-        prev = h[-5] if len(h) >= 5 else None
-        scored = i["group"] in latest["method"]["group_names"]
+        hist = [v for _, v in i["history"]]
+        scored = i["group"] in groups
         inds.append({"name": i["name"], "products": i["products"], "counts_toward_score": scored,
-                     "group": latest["method"]["group_names"].get(i["group"], "context only"), "latest": i["latest"], "unit": i["unit"],
-                     "as_of": i["as_of"], "z_vs_trailing_8": i["z"], "vote": i["vote"], "stale": i.get("stale"),
-                     "change_vs_4_readings_ago_pct": round((h[-1] / prev - 1) * 100, 1) if prev not in (None, 0) and h else None})
-    failed = [k for k, v in latest.get("fetch", {}).items() if isinstance(v, dict) and not v.get("ok")]
+                     "group": groups.get(i["group"], "context only"), "latest": i["latest"], "unit": i["unit"],
+                     "as_of": i.get("as_of_label") or i["as_of"], "display": fmt_value(i["latest"], i["unit"]) if i["latest"] is not None else None,
+                     "z_vs_trailing_8": i["z"], "vote": i["vote"],
+                     "change_vs_4_readings_ago": round(hist[-1] - hist[-5], 2) if len(hist) >= 5 else None})
     names = {"dram_spot": "TrendForce DRAM price board", "dram_contract": "TrendForce DRAM contract board",
              "wafer_spot": "TrendForce NAND price board", "taiwan_2408": "Nanya monthly revenue",
-             "taiwan_8299": "Phison monthly revenue", "equity_MU": "Micron share price",
-             "equity_000660.KS": "SK hynix share price", "equity_^SOX": "chip share index",
-             "equity_BZ=F": "Brent crude price"}
-    sec = [k[6:] for k in failed if k.startswith("edgar_")]
-    failed = [names.get(k, k) for k in failed if not k.startswith("edgar_")] + (["SEC filings for " + ", ".join(sec)] if sec else [])
-    return {"run_date": latest["run_date"], "products": prods, "indicators": inds, "state_changes_since_last_week": latest["changes"],
+             "taiwan_8299": "Phison monthly revenue", "official_2408": "Nanya revenue cross-check (TWSE)",
+             "official_8299": "Phison revenue cross-check (TPEx)", "equity_MU": "Micron share price",
+             "equity_000660.KS": "SK hynix share price", "equity_^SOX": "chip share index", "equity_BZ=F": "Brent crude price"}
+    raw = [k for k, v in latest.get("fetch", {}).items() if isinstance(v, dict) and not v.get("ok")]
+    sec = [k[6:] for k in raw if k.startswith("edgar_")]
+    failed = [names.get(k, k) for k in raw if not k.startswith("edgar_")] + (["SEC filings for " + ", ".join(sec)] if sec else [])
+    return {"run_date": latest["run_date"], "products": prods, "indicators": inds,
+            "state_changes_since_last_week": latest.get("changes", []),
             "data_this_pipeline_could_not_fetch_this_week": failed,
-            "method": "Votes from each indicator vs its trailing 8 readings (|z| >= 0.5); strongest member per group; "
-                      "near = average of market tightness and corroboration; quarters 3-4 = average of market tightness, demand and capacity; "
-                      "Red above 0.4, Green below -0.1; no call with fewer than two groups holding current data; "
-                      "a colour change shows after two weekly runs agree."}
+            "method": "Each signal against its own last 8 readings; groups vote by majority; composite of group votes; "
+                      "Red above 0.4, Green below -0.1, Amber between (mixed); replayed at every quarter end since 2016 "
+                      "with data published by then, scored on realized quarters against the persistence rule."}
 
 
 PROMPT = """You write the weekly note for a public memory-price early-warning dashboard read by PC and notebook procurement and finance teams.
 
-DATA (the only facts you may use) is below. It was computed by deterministic code from public data.
-The page already states each product's colour state, its meaning and the buying action in fixed sentences above and beside your text. Your job is the analysis around them.
+DATA (the only facts you may use) is below. It was computed by fixed rules from public data.
+The page already shows each product's colour state, its meaning, whether that horizon was validated in the replay, and a rule-based decision gate. Your job is the analysis around them.
 Rules:
 - Use only DATA. Do not add events, causes, company news, forecasts or numbers that are not in DATA.
-- Every number you write must appear in DATA (you may round it to one decimal place). Write every percentage with a % sign. Write horizons in words ("the next one to two quarters", "quarters three and four").
-- Never write the words Red, Amber or Green. When you say where costs are heading, name the product and the horizon and use that horizon's meaning from DATA, word for word. A horizon whose state is null has no call: say so and do not guess a direction.
+- Every number you write must appear in DATA (you may round it to one decimal place). Write every percentage with a % sign.
+- Never write the words Red, Amber or Green. Describe direction with each horizon's meaning, word for word, and name the horizon.
+- If validated_in_replay is false for a horizon, say the call for that horizon is not validated and treat it as a planning scenario.
+- Never advise buying, delaying, stockpiling or using spot. Do not restate the decision gate.
+- Keep price level, momentum and supply separate: cooling momentum is not cheap or available supply.
 - Do not say anything shifted or changed from earlier weeks unless state_changes_since_last_week in DATA shows it.
-- summary: two or three sentences on what drives this week's reading, by signal group (market tightness, demand pull, capacity cycle, corroboration), naming the strongest indicator of each.
-- dram and nand: two or three sentences each on that product's signals, which way each horizon points (by its meaning) and how much agreement there is.
-- likely_scenario: for each product and horizon, state the likely range from past quarters in the same state (median, middle half, number of quarters) and say plainly it is what happened after similar readings in the past, not a promise. If the number of quarters is under 5, say the evidence is thin. Mention the backtest hit rate against the naive one where it helps.
+- summary: two or three sentences on what drives this week's reading, by signal group.
+- dram and nand: two or three sentences each on price level, momentum and supply, and the published forecast.
+- likely_scenario: for each product, what happened after past quarters in the same state (median, middle half, number of quarters), said plainly to be history, not a promise; say the evidence is thin if fewer than 5 quarters.
 - watch: the 3 indicators (counts_toward_score true) whose change would most likely flip a state, each written as "<indicator name>: <latest value> <unit> (<as_of>), <why it matters in a few words>".
-- caveats: one or two sentences on pending state changes, thin backtests or horizons where the backtest does no better than the naive one. Mention fetching only if data_this_pipeline_could_not_fetch_this_week lists something; then write that it "could not be fetched", never that a company failed to report.
-- Plain English, no hype, no investment advice, no mention of any company's internal views.
-- headline: what this week's signals show, in at most 14 words, like a news headline; not a title for the dashboard.
+- caveats: one or two sentences on validation, pending state changes or data gaps. Data this pipeline could not fetch is a gap in this dashboard's inputs, never news about a company.
+- headline: what this week's signals show, in at most 14 words, like a news headline.
 Return one JSON object with string fields headline, summary, dram, nand, likely_scenario, caveats, and the list-of-strings field watch.
 
 DATA:
@@ -138,17 +149,13 @@ def gemini(prompt, model):
     raise RuntimeError("Gemini stayed busy")
 
 
-def states_line(data):
+def states_line(latest):
     """The colour states in fixed words, so the note can never misstate them."""
     def one(x, label):
-        return f"{x['state']} for {label} ({MEANING[x['state']]})" if x["state"] else f"no call for {label}"
-    return " ".join(f"{p}: {one(r['near'], 'the next one to two quarters')}; {one(r['far'], 'quarters three and four')}."
-                    for p, r in data["products"].items())
-
-
-def procurement(data):
-    return [f"{p}, next one to two quarters: {r['suggested_action_near_term']}." if r["suggested_action_near_term"]
-            else f"{p}: no near-term call this week." for p, r in data["products"].items()]
+        if not x["state"]:
+            return f"no call for {label}"
+        return f"{x['state']} for {label} ({MEANING[x['state']]}{'' if x['validated'] else '; not validated'})"
+    return " ".join(f"{p}: {one(r['near'], HZ['near'])}; {one(r['far'], HZ['far'])}." for p, r in latest["products"].items())
 
 
 def colour_words(reply):
@@ -156,32 +163,33 @@ def colour_words(reply):
     return sorted({m.lower() for m in COLOUR.findall(text)})
 
 
-def template(data):
-    """Plain sentences built from the numbers; used when no AI reply passes the checks."""
-    def line(p):
-        r = data["products"][p]
-        n, f = r["near"], r["far"]
-        if not n["state"] and not f["state"]:
-            return f"{p}: no call this week; too few signal groups have current data."
-        return (f"{p}: {n['state'] or 'no call'} for the next one to two quarters (composite {n['composite']}, {n['confidence'].lower()} confidence) "
-                f"and {f['state'] or 'no call'} for quarters three and four (composite {f['composite']}).")
+def rules_text(latest, data):
+    """The full note in fixed words."""
+    rn = rule_note(latest["readings"])
     def likely(p, hz):
-        l = data["products"][p][hz]["likely_range_from_past_quarters_in_this_state"] or {}
+        x = latest["products"][p][hz]
+        if not x["state"]:
+            return f"{p}, {HZ[hz]}: no call this week."
+        l = x["likely"] or {}
+        tag = "" if x["validated"] else " Not validated: treat as a planning scenario."
         if not l.get("n"):
-            return f"{p} {hz}: no past quarters in this state to compare with."
-        return (f"{p} {'next one to two quarters' if hz == 'near' else 'quarters three and four'}: after past quarters in the same state, "
-                f"contract prices moved a median of {l['median']}% (middle half {l['p25']}% to {l['p75']}%, {l['n']} quarters).")
-    states = {p: data["products"][p]["near"]["state"] or "no call" for p in data["products"]}
-    return {
-        "headline": f"DRAM {states.get('DRAM')}, NAND {states.get('NAND')} for the next one to two quarters",
-        "summary": " ".join(line(p) for p in data["products"]),
-        "dram": line("DRAM"), "nand": line("NAND"),
-        "likely_scenario": " ".join(likely(p, hz) for p in data["products"] for hz in ("near", "far")),
-        "watch": [f"{i['name']}: {i['latest']} {i['unit']}" for i in sorted(
-            [i for i in data["indicators"] if i["z_vs_trailing_8"] is not None and i["counts_toward_score"]], key=lambda i: -abs(i["z_vs_trailing_8"]))[:3]],
-        "caveats": ("Could not be fetched this week: " + "; ".join(data["data_this_pipeline_could_not_fetch_this_week"]) + "."
-                    if data["data_this_pipeline_could_not_fetch_this_week"] else "All sources refreshed this week."),
-    }
+            return f"{p}, {HZ[hz]}: no realized past quarters in this state to compare with.{tag}"
+        thin = " The evidence is thin." if l["n"] < 5 else ""
+        return (f"{p}, {HZ[hz]}: after {l['n']} realized past quarters in this state, contract prices moved a median of "
+                f"{l['median']:+.1f}% (middle half {l['p25']:+.1f}% to {l['p75']:+.1f}%).{thin}{tag}")
+    watch = sorted([i for i in data["indicators"] if i["z_vs_trailing_8"] is not None and i["counts_toward_score"]],
+                   key=lambda i: -abs(i["z_vs_trailing_8"]))[:3]
+    gaps = data["data_this_pipeline_could_not_fetch_this_week"]
+    unvalidated = [f"{p} {HZ[hz]}" for p, r in latest["products"].items() for hz in ("near", "far") if r[hz]["state"] and not r[hz]["validated"]]
+    cav = []
+    if unvalidated:
+        cav.append("Not validated in the replay: " + "; ".join(unvalidated) + ".")
+    cav.append("Could not be fetched this week: " + "; ".join(gaps) + "." if gaps else "All sources refreshed this week.")
+    return {"headline": rn["headline"], "summary": " ".join(rn["lines"].values()),
+            "dram": rn["lines"].get("DRAM", ""), "nand": rn["lines"].get("NAND", ""),
+            "likely_scenario": " ".join(likely(p, hz) for p in latest["products"] for hz in ("near", "far")),
+            "watch": [f"{i['name']}: {i['display']} ({i['as_of']})" for i in watch],
+            "caveats": " ".join(cav)}
 
 
 def main():
@@ -191,8 +199,11 @@ def main():
     allowed = numbers_in(data)
     out = {"generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "run_date": data["run_date"],
            "input_bytes": len(json.dumps(data))}
+    conflicts = {p: r["conflicts"] for p, r in latest["readings"].items() if r["conflicts"]}
     reply, note = None, None
-    if os.getenv("GEMINI_API_KEY"):
+    if conflicts:
+        note = "The evidence conflicts this week, so the note is written by fixed rules and no AI was used."
+    elif os.getenv("GEMINI_API_KEY"):
         prompt = PROMPT + json.dumps(data, ensure_ascii=False)
         models = [os.getenv("GEMINI_MODEL") or "gemini-3.6-flash", "gemini-3.5-flash-lite",
                   os.getenv("GEMINI_BACKUP_MODEL") or "gemini-3.1-flash-lite"]
@@ -217,13 +228,13 @@ def main():
             if reply:
                 break
         if not reply:
-            note = "No AI reply passed the checks (numbers from the data only, no colour words), so this week's note is the plain template."
+            note = "No AI reply passed the checks (numbers from the data only, no colour words), so this week's note is written by fixed rules."
     else:
-        note = "No GEMINI_API_KEY secret is set, so this week's note is the plain template."
-    out["source"] = "gemini" if reply else "template"
+        note = "No GEMINI_API_KEY secret is set, so this week's note is written by fixed rules."
+    out["source"] = "gemini" if reply else "rules"
     out["note"] = note
-    out["text"] = {"states": states_line(data), **{k: (reply or template(data)).get(k) for k in FIELDS},
-                   "procurement": procurement(data)}
+    out["conflicts"] = conflicts
+    out["text"] = {"states": states_line(latest), **{k: (reply or rules_text(latest, data)).get(k) for k in FIELDS}}
     write_json(f"{SITE_DATA}/summary.json", out)
     print(json.dumps({k: v for k, v in out.items() if k != "text"}, indent=1))
     print(out["text"]["headline"])

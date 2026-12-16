@@ -5,16 +5,17 @@ Method (from the early-warning design note, simplified to signals with free data
    z >= +0.5 is an up vote, z <= -0.5 a down vote, anything between is neutral. The vote is then multiplied by
    the indicator's direction (+1 if a rise points to higher memory prices, -1 if it points to lower prices).
    A reading older than about two of its own periods (21 days weekly, 75 monthly, 200 quarterly) does not vote.
-2. Correlated indicators sit in one group and the group takes the vote of its strongest member (largest |z|),
-   so one underlying move is not counted three times.
+2. Correlated indicators sit in one group and the group votes by majority: up if more members vote up than down,
+   down if more vote down, neutral otherwise. One outlier cannot override the rest, and one underlying move is not
+   counted three times across groups. Share prices, chip-equipment revenue and energy are shown for context only.
 3. Near term (next 1-2 quarters) = average of the market-tightness and corroboration groups.
    Further out (quarters 3-4) = average of the market-tightness, demand and capacity groups.
-4. Composite above +0.4 is Red (strong upward cost pressure), -0.1 to +0.4 Amber, below -0.1 Green.
+4. Composite above +0.4 is Red (upward cost pressure), -0.1 to +0.4 Amber (mixed signals), below -0.1 Green
+   (easing: flat to down).
    With fewer than two groups holding current data there is no call. A move between colours shows on the
    page only after two weekly runs in a row agree.
-5. The same calculation is replayed at every past quarter end with only the data published by then, and compared
-   with what contract prices did next. The likely range shown for today is what followed past quarters in the
-   same state.
+5. The same calculation is replayed at every past quarter end with only the data published by then (mew/replay.py),
+   and compared with what contract prices did next, against two simple baselines on the same dates.
 """
 import datetime as dt
 import json
@@ -25,6 +26,8 @@ import sys
 import functools
 
 from . import catalog as cat
+from . import readings as rd
+from . import replay as rp
 from .common import (DATA, SITE_DATA, add_quarters, num, path, quarter_end, quarter_of, read_json,
                      today, write_csv, write_json)
 from .common import read_csv as _read_csv
@@ -42,7 +45,6 @@ def read_csv(p):
 K = 8            # trailing observations for the z-score
 THR = 0.5        # |z| needed for a vote
 RED, GREEN = 0.4, -0.1
-MIN_MOVE = 3.0   # realized moves smaller than this (in %) count as flat in the backtest
 
 D = dt.date
 
@@ -219,19 +221,81 @@ def micron(as_of):
 
 
 # ---------------------------------------------------------------- Taiwan monthly revenue and equities
-def taiwan_3m_yoy(sid):
-    rows = read_csv(path("taiwan", sid + ".csv"))
-    m = {(int(r["year"]), int(r["month"])): float(r["revenue"]) for r in rows}
+def month_end(y, mo):
+    return D(y + (mo == 12), mo % 12 + 1, 1) - dt.timedelta(days=1)
+
+
+def taiwan_monthly(sid):
+    return {(int(r["year"]), int(r["month"])): float(r["revenue"]) for r in read_csv(path("taiwan", sid + ".csv"))}
+
+
+def taiwan_check(sid):
+    """Compare the latest month with the exchange's own monthly revenue release (TWSE or TPEx open data).
+    A mismatch over 0.5% quarantines that month: it is shown, flagged and left out of the score."""
+    off = (read_json(path("taiwan", "official.json"), {}) or {}).get(sid)
+    m = taiwan_monthly(sid)
+    if not off or not off.get("revenue"):
+        return {"status": "not checked", "detail": "The exchange's release could not be read this week."}
+    mine = m.get((off["year"], off["month"]))
+    label = dt.date(off["year"], off["month"], 1).strftime("%b %Y")
+    if mine is None:
+        return {"status": "not checked", "detail": f"{label} is not in the stored series yet."}
+    gap = abs(mine / off["revenue"] - 1) * 100
+    if gap > 0.5:
+        return {"status": "quarantined", "month": [off["year"], off["month"]],
+                "detail": f"{label}: stored revenue differs from the exchange's release by {gap:.1f}%; left out of the score.",
+                "source_url": off.get("source_url")}
+    return {"status": "verified", "detail": f"{label} matches the exchange's monthly revenue release.", "source_url": off.get("source_url")}
+
+
+def taiwan_rev3(sid):
+    """3-month average monthly revenue in NT$ billion, dated at month end and public ten days later. A quarantined
+    month (see taiwan_check) and anything after it are left out."""
+    m = taiwan_monthly(sid)
+    chk = taiwan_check(sid)
+    stop = tuple(chk["month"]) if chk["status"] == "quarantined" else None
     out = []
     for (y, mo) in sorted(m):
+        if stop and (y, mo) >= stop:
+            break
         def back(k):
             t = y * 12 + mo - 1 - k
             return m.get((t // 12, t % 12 + 1))
         cur = [back(i) for i in range(3)]
-        old = [back(12 + i) for i in range(3)]
-        if all(cur) and all(old):
-            end = D(y + (mo == 12), mo % 12 + 1, 1) - dt.timedelta(days=1)
-            out.append((end, end + dt.timedelta(days=10), round((sum(cur) / sum(old) - 1) * 100, 2)))
+        if all(cur):
+            end = month_end(y, mo)
+            out.append((end, end + dt.timedelta(days=10), round(sum(cur) / 3 / 1e9, 3)))
+    return out
+
+
+def taiwan_reported(sid, d):
+    """The month's revenue as the company reports it: NT$ billion, change on a year earlier and on the month before."""
+    m = taiwan_monthly(sid)
+    y, mo = d.year, d.month
+    cur, ly = m.get((y, mo)), m.get((y - 1, mo))
+    pm = m.get((y - (mo == 1), 12 if mo == 1 else mo - 1))
+    if cur is None:
+        return None
+    yoy = f", {(cur / ly - 1) * 100:+.1f}% YoY" if ly else ""
+    mom = f", {(cur / pm - 1) * 100:+.1f}% MoM" if pm else ""
+    return f"NT${cur / 1e9:,.2f}bn in {d.strftime('%b %Y')}{yoy}{mom}"
+
+
+def mu_fiscal():
+    """Calendar bucket -> Micron's own fiscal quarter label, period end and first filing date."""
+    out = {}
+    for r in edgar_rows("MU"):
+        if r["concept"] not in ("GrossProfit", "InventoryNet"):
+            continue
+        end, filed = pdate(r["end"]), pdate(r["filed"])
+        fq = {11: 1, 12: 1, 2: 2, 3: 2, 5: 3, 6: 3, 8: 4, 9: 4}.get(end.month) if end else None
+        if not fq or not filed:
+            continue
+        fy = end.year + (1 if end.month >= 11 else 0)
+        bucket = quarter_of(end - dt.timedelta(days=45))
+        cur = out.get(bucket)
+        if cur is None or filed < cur["filed"]:
+            out[bucket] = {"label": f"FQ{fq} FY{fy % 100:02d}", "end": end, "filed": filed}
     return out
 
 
@@ -258,9 +322,9 @@ SRC = {
 
 GROUPS = {
     "tightness": "Market tightness",
-    "demand": "Demand pull",
-    "capacity": "Capacity cycle",
-    "corroboration": "Corroboration",
+    "demand": "Demand",
+    "capacity": "Capacity",
+    "corroboration": "Confirmation",
 }
 NEAR = ["tightness", "corroboration"]
 FAR = ["tightness", "demand", "capacity"]
@@ -298,13 +362,13 @@ def build_indicators(as_of):
         ("mu_dio", "Micron inventory days", ["DRAM", "NAND"], "tightness", -1, "days", dio, "sec_mu", "quarterly"),
         ("hyper_capex", "Hyperscaler capex growth", ["DRAM", "NAND"], "demand", 1, "% YoY", hyper, "sec_hyper", "quarterly"),
         ("mu_capex", "Micron capex growth", ["DRAM", "NAND"], "capacity", -1, "% YoY", mu_capex, "sec_mu", "quarterly"),
-        ("equip_rev", "Chip-equipment makers' revenue growth", ["DRAM", "NAND"], "capacity", -1, "% YoY", equip, "sec_equip", "quarterly"),
-        ("nanya_rev", "Nanya revenue growth", ["DRAM"], "corroboration", 1, "% YoY", taiwan_3m_yoy("2408"), "finmind_2408", "monthly"),
-        ("phison_rev", "Phison revenue growth", ["NAND"], "corroboration", 1, "% YoY", taiwan_3m_yoy("8299"), "finmind_8299", "monthly"),
+        ("equip_rev", "Chip-equipment makers' revenue growth", ["DRAM", "NAND"], "context", -1, "% YoY", equip, "sec_equip", "quarterly"),
+        ("nanya_rev", "Nanya monthly revenue", ["DRAM"], "corroboration", 1, "NT$bn", taiwan_rev3("2408"), "finmind_2408", "monthly"),
+        ("phison_rev", "Phison monthly revenue", ["NAND"], "corroboration", 1, "NT$bn", taiwan_rev3("8299"), "finmind_8299", "monthly"),
         ("mu_gm", "Micron gross margin", ["DRAM", "NAND"], "corroboration", 1, "%", gm, "sec_mu", "quarterly"),
-        ("eq_mu", "Micron share price", ["DRAM", "NAND"], "corroboration", 1, "$", equity("MU"), "yahoo_mu", "weekly"),
-        ("eq_skh", "SK hynix share price", ["DRAM"], "corroboration", 1, "KRW", equity("000660.KS"), "yahoo_skh", "weekly"),
-        # context only: shown on the page, not in any group, so never scored
+        # context only: shown on the page, not in any scored group, until they show added predictive value
+        ("eq_mu", "Micron share price", ["DRAM", "NAND"], "context", 1, "$", equity("MU"), "yahoo_mu", "weekly"),
+        ("eq_skh", "SK hynix share price", ["DRAM"], "context", 1, "KRW", equity("000660.KS"), "yahoo_skh", "weekly"),
         ("energy", "Brent crude price (energy cost proxy)", ["DRAM", "NAND"], "context", 1, "$ per barrel", equity("BZ=F"), "yahoo_brent", "weekly"),
     ]
     out = {}
@@ -315,6 +379,7 @@ def build_indicators(as_of):
                "latest": None, "as_of": None, "mean8": None, "z": None, "vote": None, "series": s}
         if s:
             rec["latest"], rec["as_of"] = s[-1][2], s[-1][0].isoformat()
+            rec["available"] = s[-1][1].isoformat() if s[-1][1] else rec["as_of"]
         if len(s) >= K + 1:
             hist = [v for _, _, v in s[-(K + 1):-1]]
             mu, sd = st.mean(hist), st.pstdev(hist)
@@ -342,11 +407,15 @@ def score(ind, product):
     groups = {}
     for g in GROUPS:
         members = [r for r in ind.values() if product in r["products"] and r["group"] == g and r["vote"] is not None]
+        tally = {"up": sum(1 for r in members if r["vote"] > 0), "down": sum(1 for r in members if r["vote"] < 0),
+                 "neutral": sum(1 for r in members if r["vote"] == 0)}
         if not members:
-            groups[g] = {"vote": None, "driver": None, "members": []}
+            groups[g] = {"vote": None, "driver": None, "members": [], "tally": tally}
             continue
-        top = max(members, key=lambda r: (abs(r["z"]) if not r.get("stale") else -1))
-        groups[g] = {"vote": top["vote"], "driver": top["id"], "members": [r["id"] for r in members]}
+        vote = (tally["up"] > tally["down"]) - (tally["down"] > tally["up"])
+        side = [r for r in members if r["vote"] == vote and vote != 0]
+        driver = max(side, key=lambda r: abs(r["z"]))["id"] if side else None
+        groups[g] = {"vote": vote, "driver": driver, "members": [r["id"] for r in members], "tally": tally}
     res = {"groups": groups}
     for name, gl, label in (("near", NEAR, "next 1-2 quarters"), ("far", FAR, "quarters 3-4")):
         votes = [groups[g]["vote"] for g in gl if groups[g]["vote"] is not None]
@@ -358,6 +427,7 @@ def score(ind, product):
             agree = None
         else:
             agree = sum(1 for v in member_votes if (v > 0) == (comp > 0)) / len(member_votes)
+            # signal agreement, not forecast confidence: how many of the signals point the same way
             conf = "High" if agree >= 0.75 and len(member_votes) >= 4 else "Medium" if agree >= 0.5 else "Low"
         res[name] = {"horizon": label, "composite": comp, "state": state_of(comp), "confidence": conf,
                      "agreement": None if agree is None else round(agree * 100), "groups_used": gl}
@@ -378,77 +448,9 @@ def contract_history():
     return out
 
 
-def uses_forecast(hist, q, a, b):
-    return any((hist.get(add_quarters(q, k)) or {}).get("basis") == "forecast" for k in range(a, b + 1))
-
-
-def realized(hist, q, a, b):
-    """Cumulative contract price change over quarters q+a .. q+b, in %."""
-    f = 1.0
-    for k in range(a, b + 1):
-        x = hist.get(add_quarters(q, k))
-        if x is None:
-            return None
-        f *= 1 + x["qoq"] / 100
-    return round((f - 1) * 100, 1)
-
-
-def pct(vals, p):
-    s = sorted(vals)
-    k = (len(s) - 1) * p
-    lo, hi = math.floor(k), math.ceil(k)
-    return round(s[lo] + (s[hi] - s[lo]) * (k - lo), 1)
-
-
-def backtest(hist):
-    first = D(2015, 12, 31)
-    last_q = max(max(h) for h in hist.values() if h)
-    rows = []
-    q = quarter_of(first)
-    while q <= last_q:
-        T = quarter_end(q)
-        if T > today():
-            break
-        ind = build_indicators(T)
-        for product in ("DRAM", "NAND"):
-            s = score(ind, product)
-            h = hist[product]
-            rows.append({"quarter": q, "product": product,
-                         "near": s["near"]["composite"], "near_state": s["near"]["state"],
-                         "far": s["far"]["composite"], "far_state": s["far"]["state"],
-                         "last_qoq": h.get(q, {}).get("qoq"),
-                         "realized_near": realized(h, q, 1, 2), "realized_far": realized(h, q, 3, 4),
-                         "near_uses_forecast": uses_forecast(h, q, 1, 2), "far_uses_forecast": uses_forecast(h, q, 3, 4)})
-        q = add_quarters(q, 1)
-    summary = {}
-    for product in ("DRAM", "NAND"):
-        pr = [r for r in rows if r["product"] == product]
-        summary[product] = {}
-        for hz in ("near", "far"):
-            scored = [r for r in pr if r["realized_" + hz] is not None and r[hz] is not None]
-            moved = [r for r in scored if abs(r["realized_" + hz]) >= MIN_MOVE]
-            calls = [r for r in moved if r[hz] != 0]
-            hit = sum(1 for r in calls if (r[hz] > 0) == (r["realized_" + hz] > 0))
-            pers = [r for r in calls if r["last_qoq"] is not None]
-            phit = sum(1 for r in pers if abs(r["last_qoq"]) >= 2 and (r["last_qoq"] > 0) == (r["realized_" + hz] > 0))
-            act = [r for r in calls if not r[hz + "_uses_forecast"]]
-            ahit = sum(1 for r in act if (r[hz] > 0) == (r["realized_" + hz] > 0))
-            by_state = {}
-            for stt in ("Red", "Amber", "Green"):
-                v = [r["realized_" + hz] for r in scored if r[hz + "_state"] == stt]
-                by_state[stt] = ({"n": len(v), "median": pct(v, 0.5), "p25": pct(v, 0.25), "p75": pct(v, 0.75),
-                                  "min": min(v), "max": max(v)} if v else {"n": 0})
-            summary[product][hz] = {"quarters_scored": len(scored), "quarters_with_moves": len(moved),
-                                    "calls": len(calls), "hits": hit,
-                                    "hit_rate": round(hit / len(calls) * 100) if calls else None,
-                                    "persistence_hit_rate": round(phit / len(pers) * 100) if pers else None,
-                                    "calls_on_actuals": len(act), "hit_rate_on_actuals": round(ahit / len(act) * 100) if act else None,
-                                    "by_state": by_state}
-    return rows, summary
-
-
-# ---------------------------------------------------------------- run
-STATE_FIELDS = ["run_date", "product", "horizon", "composite", "raw_state", "state"]
+STATE_FIELDS = ["run_date", "product", "horizon", "composite", "raw_state", "state", "method"]
+# Bump when the scoring rules change: states from an older method are not carried over by the confirmation rule.
+METHOD_VERSION = "2026-12-16 majority-vote"
 
 
 def confirm_states(result, run_date):
@@ -457,7 +459,7 @@ def confirm_states(result, run_date):
     rows = [r for r in _read_csv(p) if r["run_date"] != run_date]
     for product, res in result.items():
         for hz in ("near", "far"):
-            mine = [r for r in rows if r["product"] == product and r["horizon"] == hz]
+            mine = [r for r in rows if r["product"] == product and r["horizon"] == hz and r.get("method") == METHOD_VERSION]
             raw = res[hz]["state"]  # None = no call (too few groups with current data)
             shown, pending = raw, None
             if mine:
@@ -469,7 +471,7 @@ def confirm_states(result, run_date):
             res[hz]["state"] = shown
             res[hz]["pending"] = pending
             rows.append({"run_date": run_date, "product": product, "horizon": hz, "composite": res[hz]["composite"],
-                         "raw_state": raw, "state": shown})
+                         "raw_state": raw, "state": shown, "method": METHOD_VERSION})
     write_csv(p, rows, STATE_FIELDS)
     return rows
 
@@ -523,6 +525,25 @@ def manual_rows(pid):
     return sorted(out, key=lambda x: x["date"])
 
 
+@functools.lru_cache(maxsize=None)
+def _fiscal():
+    return mu_fiscal()
+
+
+def fiscal_label(iso):
+    """Micron's own quarter for a calendar-bucketed reading, e.g. 'FQ4 FY26 (to 3 Sep 2026; filed 30 Sep 2026)'."""
+    if not iso:
+        return "—"
+    f = _fiscal().get(quarter_of(pdate(iso)))
+    if not f:
+        return cat.fmt_date(iso, "quarterly")
+    return f"{f['label']}, quarter to {f['end'].day} {f['end']:%b %Y}, SEC filing {f['filed'].day} {f['filed']:%b %Y}"
+
+
+REPORTED = {"nanya_rev": "2408", "phison_rev": "8299"}
+MICRON_IDS = ("mu_gm", "mu_dio", "mu_capex")
+
+
 def signal_sections(ind, result, hist):
     """Every framework signal in the framework's lead-time sections, with latest and previous readings, its push on
     costs, and a plain-English reading built by fixed rules (no AI)."""
@@ -545,6 +566,24 @@ def signal_sections(ind, result, hist):
                         "vs last 8 readings (z)": rec["z"], "Readings so far": rec["n"]},
             "sources": [[rec["source"], rec["source_url"]]],
         }
+        row = rows[iid]
+        if iid in REPORTED:
+            sid = REPORTED[iid]
+            for key, pt in (("latest", (rec["as_of"], rec["latest"])), ("previous", prev)):
+                if row[key] and pt and pt[0]:
+                    row[key]["display"] = taiwan_reported(sid, pdate(pt[0])) or row[key]["display"]
+            chk = taiwan_check(sid)
+            row["details"]["Scored on"] = "3-month average revenue against its last 8 months (a level, not year-on-year growth)"
+            row["details"]["Cross-check"] = chk["detail"]
+            if chk["status"] == "quarantined":
+                row["impact"] = {"code": "wait", "label": "Quarantined: check the data"}
+            if chk.get("source_url", "").startswith("https://"):
+                row["sources"].append(["Exchange's monthly revenue release", chk["source_url"]])
+        if iid in MICRON_IDS:
+            for key in ("latest", "previous"):
+                if row[key]:
+                    row[key]["date"] = fiscal_label(row[key]["as_of"])
+            row["details"]["Quarters"] = "Micron's fiscal quarters (ending around early Mar, Jun, Sep and Dec), dated by period end and filing date; the replay uses the filing date."
     for p in cat.PLACEHOLDERS:
         mr = manual_rows(p["id"])
         details = {"Type": p["type"], "Lead": p["lead"], "Rule": p["rule"], "Frequency": p["frequency"],
@@ -579,12 +618,15 @@ def signal_sections(ind, result, hist):
             return quarter_end(q)
         r = hist[prod][last]
         rows["outcome_" + prod] = {
-            "id": "outcome_" + prod, "name": f"{prod} contract price print", "framework": "Contract price print", "component": prod,
+            "id": "outcome_" + prod,
+            "name": f"{prod} contract price: " + ("published forecast" if r["basis"] == "forecast" else "published figure"),
+            "framework": "Contract price print", "component": prod,
             "kind": "outcome", "latest": _reading(r["qoq"], show(last), qdate(last), "quarterly"),
             "previous": _reading(hist[prod][before]["qoq"], show(before), qdate(before), "quarterly"),
             "impact": {"code": "outcome", "label": "Outcome"},
-            "meaning": (f"TrendForce's published change for {cat.fmt_date(qdate(last), 'quarterly')} ({r['basis']}). "
-                        "This is what the signals try to anticipate, not an input."),
+            "meaning": (f"TrendForce's published {'forecast' if r['basis'] == 'forecast' else 'figure'} for "
+                        f"{cat.fmt_date(qdate(last), 'quarterly')}" + (" (not yet realized)" if r['basis'] == 'forecast' else "")
+                        + ". This is what the signals try to anticipate, not an input."),
             "strongest_for": [],
             "details": {"Type": "Coincident", "Lead": "0", "Rule": "Confirms what happened.", "Frequency": "quarterly",
                         "Reliability": "High", "False-signal risk": "Not a forecast input",
@@ -678,11 +720,17 @@ def main():
     prev = read_json(path("history", "last_result.json"), {})
     states = confirm_states(result, run.isoformat())
     hist = contract_history()
-    bt_rows, bt = backtest(hist)
+    pubs = rd.published_forecasts()
+    readings = rd.build(ind, result, pubs, run, fiscal_label)
+    ledger = rp.run(hist, build_indicators, score, spot_series, run)
+    summ = rp.summarize(ledger)
     for p in result:
         for hz in ("near", "far"):
-            stt = result[p][hz]["state"]
-            result[p][hz]["likely"] = bt[p][hz]["by_state"].get(stt, {"n": 0}) if stt else {"n": 0}
+            r = result[p][hz]
+            r["likely"] = rp.likely(ledger, p, hz, r["state"]) if r["state"] else {"n": 0}
+            r["validated"], r["validation"] = summ[p][hz]["validated"], summ[p][hz]["why"]
+    outlook = {p: rp.outlook(hist, ledger, p, result[p]["near"]["state"], result[p]["far"]["state"], run) for p in result}
+    turns = {p: rp.turns(hist, ledger, p) for p in result}
     changes = []
     for p in result:
         for hz in ("near", "far"):
@@ -692,20 +740,25 @@ def main():
     fetch_log = read_json(path("fetch_log.json"), {})
     indicators = []
     for r in ind.values():
-        s = r.pop("series")
-        r["history"] = [[d.isoformat(), v] for d, _, v in s[-160:]]
+        if r["id"] in MICRON_IDS and r["as_of"]:
+            r["as_of_label"] = fiscal_label(r["as_of"])
+        s_ = r.pop("series")
+        r["history"] = [[d.isoformat(), v] for d, _, v in s_[-160:]]
         indicators.append(r)
     latest = {
         "generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "run_date": run.isoformat(),
         "method": {"trailing_observations": K, "vote_threshold_z": THR, "red_above": RED, "green_below": GREEN,
-                   "near_groups": NEAR, "far_groups": FAR, "min_move_pct": MIN_MOVE, "group_names": GROUPS},
+                   "near_groups": NEAR, "far_groups": FAR, "flat_band_pct": rp.UP, "group_names": GROUPS},
         "products": result,
         "changes": changes,
+        "readings": readings,
+        "published_forecasts": pubs,
+        "revenue_checks": {sid: taiwan_check(sid) for sid in ("2408", "8299")},
         "indicators": indicators,
         "signal_sections": signal_sections({r["id"]: r for r in indicators}, result, hist),
-        "backtest": bt,
-        "backtest_rows": bt_rows,
+        "backtest": summ,
+        "replay": {"turns": turns, "outlook": outlook, "ledger": ledger},
         "price_compare": price_compare(),
         "contract_history": {p: [[q, v["qoq"], v["basis"], v["source_url"]] for q, v in sorted(h.items())] for p, h in hist.items()},
         "state_history": states,
@@ -713,15 +766,17 @@ def main():
     }
     write_json(path("history", "last_result.json"), result)
     write_json(f"{SITE_DATA}/latest.json", latest)
-    write_csv(path("history", "backtest.csv"), bt_rows, list(bt_rows[0]) if bt_rows else ["quarter"])
+    flat = [{**{k: v for k, v in r.items() if k != "inputs"}, **{"inputs_" + k: v for k, v in r["inputs"].items()}} for r in ledger]
+    write_csv(path("history", "ledger.csv"), flat, list(flat[0]) if flat else ["product"])
     for p in result:
         for hz in ("near", "far"):
             r = result[p][hz]
-            print(f"{p} {hz:4} composite {r['composite']} state {r['state']} (raw {r['raw_state']}) confidence {r['confidence']}"
+            print(f"{p} {hz:4} composite {r['composite']} state {r['state']} agreement {r['confidence']} validated {r['validated']}"
                   f" | likely n={r['likely'].get('n')} median={r['likely'].get('median')}")
-        print("   groups:", {g: (v["vote"], v["driver"]) for g, v in result[p]["groups"].items()})
-    for p in bt:
-        print(p, {hz: (v["hit_rate"], v["persistence_hit_rate"], v["calls"]) for hz, v in bt[p].items()})
+        print("   groups:", {g: (v["vote"], v["tally"]) for g, v in result[p]["groups"].items()})
+        print("   conflicts:", readings[p]["conflicts"])
+    for p in summ:
+        print(p, {hz: (v["actual"]["hit_rate"], v["actual"]["persistence_hit_rate"], v["actual"]["calls"], v["validated"]) for hz, v in summ[p].items()})
     return 0
 
 

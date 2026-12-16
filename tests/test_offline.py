@@ -65,7 +65,8 @@ def test_degraded(tmp):
         summary = json.load(open(os.path.join(site, "summary.json")))
         # only one signal group has data, so there must be no call rather than a colour
         assert all(v[h]["state"] is None for v in latest["products"].values() for h in ("near", "far")), latest["products"]
-        assert summary["source"] == "template" and "no call" in summary["text"]["headline"], summary["text"]
+        assert summary["source"] == "rules" and "no call" in summary["text"]["states"], summary["text"]
+        assert "no call this week" in summary["text"]["likely_scenario"], summary["text"]
         rows = [r for sec in latest["signal_sections"] for r in sec["rows"]]
         assert len(rows) == 28 and all(r["sources"] and all(u.startswith("https://") for _, u in r["sources"]) for r in rows if r["kind"] != "outcome"), rows
         assert {r["kind"] for r in rows} >= {"scored", "placeholder", "manual", "outcome", "context"}, {r["kind"] for r in rows}
@@ -85,6 +86,20 @@ def test_ai_guard():
     assert s.colour_words({"a": "DRAM is Green", "b": ["fine", "amber light"]}) == ["amber", "green"]
     assert s.colour_words({"a": "greenfield fabs, reduced output"}) == []
     print("AI number and colour guards ok")
+
+
+def test_replay_rules():
+    """Unfinished quarters are never outcomes; forecast-only quarters are flagged; the flat band is +/-3%."""
+    import datetime as dt
+    from mew import replay as rp
+    hist = {"2026Q1": {"qoq": 10, "basis": "actual"}, "2026Q2": {"qoq": 5, "basis": "forecast"},
+            "2026Q4": {"qoq": 12, "basis": "forecast"}}
+    today = dt.date(2026, 12, 16)
+    assert rp.window(hist, "2025Q4", 1, 1, today) == (10.0, "actual")
+    assert rp.window(hist, "2025Q4", 1, 2, today) == (15.5, "forecast")
+    assert rp.window(hist, "2026Q3", 1, 1, today) == (None, "unknown")
+    assert (rp.outcome_class(2.9), rp.outcome_class(3), rp.outcome_class(-3)) == ("flat", "up", "down")
+    print("replay rules ok")
 
 
 def test_ai_loop(tmp):
@@ -107,7 +122,8 @@ def test_ai_loop(tmp):
     out = json.load(open(os.path.join(site, "summary.json")))
     assert out["source"] == "gemini" and out["text"]["headline"] == "Spot prices fall", out
     assert out["attempts"][0]["colour_words"] == ["green"] and out["text"]["states"].startswith("DRAM: "), out
-    assert out["text"]["procurement"], out
+    latest = json.load(open(os.path.join(site, "latest.json")))
+    assert all(len(latest["readings"][p]["gate"]) == 3 for p in ("DRAM", "NAND")), latest["readings"]
     print("AI loop ok:", out["text"]["states"][:80])
 
 
@@ -115,6 +131,7 @@ if __name__ == "__main__":
     sys.path.insert(0, ROOT)
     test_parser()
     test_ai_guard()
+    test_replay_rules()
     with tempfile.TemporaryDirectory() as tmp:
         test_degraded(tmp)
         test_ai_loop(tmp)

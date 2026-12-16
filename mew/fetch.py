@@ -202,9 +202,34 @@ def fetch_equities(log):
             log["equity_" + sym] = {"ok": False, "error": err or f"{len(rows)} weeks"}
 
 
+OFFICIAL = {"2408": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L",          # TWSE listed companies
+            "8299": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O"}        # TPEx (OTC) companies
+
+
+def fetch_official_revenue(log):
+    """The exchanges' own monthly revenue release for the latest month, used to cross-check the stored series."""
+    out = {}
+    for sid, url in OFFICIAL.items():
+        try:
+            rows = get(url, headers={"User-Agent": BROWSER_UA, "Accept": "application/json"}).json()
+            row = next(r for r in rows if str(r.get("公司代號", "")).strip() == sid)
+            ym = re.sub(r"\D", "", str(row.get("資料年月", "")))
+            y, m = int(ym[:-2]) + 1911, int(ym[-2:])
+            rev = num(row.get("營業收入-當月營收"))
+            if rev is None:
+                raise ValueError("no monthly revenue field")
+            out[sid] = {"year": y, "month": m, "revenue": rev * 1000, "yoy": num(row.get("營業收入-去年同月增減(%)")),
+                        "source_url": url}
+            log["official_" + sid] = {"ok": True, "month": f"{y}-{m:02d}"}
+        except Exception as e:  # noqa: BLE001
+            log["official_" + sid] = {"ok": False, "error": str(e)[:200]}
+    if out:
+        write_json(path("taiwan", "official.json"), out)
+
+
 def main():
     log = {"started": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
-    for step in (fetch_boards, fetch_edgar, fetch_taiwan, fetch_equities):
+    for step in (fetch_boards, fetch_edgar, fetch_taiwan, fetch_official_revenue, fetch_equities):
         try:
             step(log)
         except Exception:  # noqa: BLE001

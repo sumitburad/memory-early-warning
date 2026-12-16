@@ -15,13 +15,30 @@
     <p class="meta" id="meta">Loading…</p>
     <p class="refresh"><a class="btn" id="refresh" href="https://github.com/sumitburad/memory-early-warning/actions/workflows/weekly.yml" target="_blank" rel="noopener">Refresh now</a>
       <span class="hint">Opens the update on GitHub. Only the repository owner can run it: tap <b>Run workflow</b>, then <b>Run workflow</b> again, and this page updates in about 5 minutes.</span></p>
+    <p class="refresh"><button class="btn ghost" id="plain-toggle" type="button" aria-pressed="true">Plain-English explanations: on</button>
+      <span class="hint">Shows or hides the short explanations in blue boxes.</span></p>
   </div>
 </header>
 
 <main class="wrap">
   <section id="status" aria-label="Current signals">
     <div class="cards" id="cards"></div>
-    <p class="legend"><span class="dot red"></span>Red: strong upward cost pressure, buy ahead and lock allocation · <span class="dot amber"></span>Amber: rising but moderating or mixed, stagger buys · <span class="dot green"></span>Green: flat to down, delay and use spot</p>
+    <p class="legend"><span class="dot red"></span>Red: upward cost pressure · <span class="dot amber"></span>Amber: mixed signals · <span class="dot green"></span>Green: easing, flat to down · <b>Not validated</b>: in the replay this horizon did no better than assuming last quarter repeats, so read it as a planning scenario.</p>
+    <div class="plain" id="cards-plain"></div>
+  </section>
+
+  <section id="readings" class="panel">
+    <h2>Three readings per product</h2>
+    <p class="hint">Kept apart on purpose: a cooling price trend is not the same as cheap or available supply.</p>
+    <div class="tablewrap"><table id="rd"><thead><tr><th>Product</th><th>Price level against contract</th><th>Momentum (spot, 4 and 13 weeks)</th><th>Supply and availability</th></tr></thead><tbody></tbody></table></div>
+    <div class="plain"><b>In plain English.</b> <i>Price level</i> asks whether spot or module prices sit above or below what buyers pay on contract; spot well above contract means contract prices still have room to rise. <i>Momentum</i> asks which way spot prices have moved over the last month and the last quarter; "cooling" means both fell. <i>Supply</i> asks whether suppliers hold more or less stock than usual. Each arrow says which way that reading pushes your costs.</div>
+  </section>
+
+  <section id="gate" class="panel">
+    <h2>Decision gate for buyers</h2>
+    <p class="hint">Fixed rules, not a recommendation. Your coverage, quotes and build plans are internal, so the first check is yours to make; the public evidence for each rule is shown beside it.</p>
+    <div class="tablewrap"><table id="gt"><thead><tr><th>Product</th><th>Rule</th><th>Question</th><th>Status</th><th>Public evidence</th></tr></thead><tbody></tbody></table></div>
+    <div class="plain"><b>In plain English.</b> Three questions, in order. First, are your committed builds covered until new supply could arrive? If not, secure them whatever the market signals say. Second, are matched contract quotes getting cheaper? If so, ask suppliers to re-quote the volumes you have not committed. Third, is spot actually cheaper and deliverable for parts you have qualified? Only then is spot worth using.</div>
   </section>
 
   <section id="note" class="panel">
@@ -36,11 +53,27 @@
     </div>
     <h4>Likely scenario</h4>
     <p id="note-likely"></p>
-    <div class="two">
-      <div><h4>What would change the view</h4><ul id="note-watch"></ul></div>
-      <div><h4>For buyers</h4><ul id="note-proc"></ul></div>
-    </div>
+    <h4>What would change the view</h4><ul id="note-watch"></ul>
     <p class="caveat" id="note-caveats"></p>
+  </section>
+
+  <section id="scorecard" class="panel">
+    <h2>How each call is built</h2>
+    <p class="hint">Signals vote up, down or neutral; each group votes by majority; each horizon averages its groups' votes. Share prices, chip-equipment revenue and energy are shown for context and do not vote.</p>
+    <div id="sc"></div>
+    <div class="plain" id="sc-plain"></div>
+  </section>
+
+  <section id="outlook" class="panel">
+    <h2>Contract price outlook: what happened after similar readings</h2>
+    <p class="hint">A historical simulation, not a forecast someone chose: each thin line is the path contract prices actually took after one past quarter whose readings matched today's. The bold line is their median, the shaded band the middle half. Published forecasts are shown where they exist.</p>
+    <div class="two">
+      <div><h4>DRAM</h4><div class="chart"><canvas id="c-out-DRAM" aria-label="DRAM outlook paths"></canvas></div><p class="hint" id="out-note-DRAM"></p></div>
+      <div><h4>NAND</h4><div class="chart"><canvas id="c-out-NAND" aria-label="NAND outlook paths"></canvas></div><p class="hint" id="out-note-NAND"></p></div>
+    </div>
+    <h3>Quarter by quarter</h3>
+    <div class="tablewrap"><table id="qq"><thead><tr><th>Quarter</th><th class="n">Past cases</th><th class="n">That quarter (median)</th><th>From now, cumulative: median (middle half)</th><th class="n">Cases rising 3%+</th><th>Published forecast</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+    <div class="plain"><b>In plain English.</b> We looked back at every quarter since 2016 when the signals read the way they read today, and traced what contract prices then did, quarter by quarter. If most of those past paths went down, that is a warning worth planning for; if they scatter widely, history gives no clear answer. "Status" says whether the model's call for that horizon has beaten the simple rule "next quarter will look like the last one" in the replay. Beyond four quarters the model makes no call, so those rows are history only.</div>
   </section>
 
   <section id="signals" class="panel">
@@ -81,22 +114,31 @@
     <div class="chart"><canvas id="c-contract" aria-label="Quarterly contract price change"></canvas></div>
   </section>
 
-  <section class="panel">
-    <h2>How well did this work before?</h2>
-    <p class="hint">The same rules replayed at every quarter end since 2016, using only data published by then, against what contract prices did next. "Naive" assumes the last quarter's direction repeats. Moves under 3% count as flat and are left out.</p>
-    <div class="tablewrap"><table id="bt"><thead><tr><th>Product</th><th>Horizon</th><th class="n">Calls</th><th class="n">Hit rate</th><th class="n">Naive</th><th class="n">Actuals only</th><th>After Red</th><th>After Amber</th><th>After Green</th></tr></thead><tbody></tbody></table></div>
-    <p class="hint">"After" columns: median contract price change over that horizon following past quarters in each state, with the middle half and the number of quarters. Spot and contract-board signals only start in October 2025, so the replay rests on the other signals.</p>
+  <section id="accuracy" class="panel">
+    <h2>Forecast accuracy: the rules replayed since 2016</h2>
+    <p class="hint">At every quarter end since 2016 the rules were run again using only data published by then (filings from their SEC filing date, revenue ten days after the month), and the call was checked against what contract prices did over the following quarters. The question each call answers: will contract prices rise 3% or more? Red says yes, Green says no, Amber (mixed) makes no call. Headline figures use realized quarters only; the thresholds were fixed beforehand and never fitted.</p>
+    <div class="plain" id="acc-plain"></div>
+    <div class="tablewrap"><table id="acc"><thead><tr><th>Product</th><th>Horizon</th><th>Status</th><th class="n">Model right</th><th class="n">Persistence right, same dates</th><th class="n">Spot-only rule</th><th class="n">Missed rises</th><th class="n">False alarms</th><th class="n">Tests (calls)</th></tr></thead><tbody></tbody></table></div>
+    <p class="hint" id="acc-note"></p>
+    <h3>What followed each state (realized windows)</h3>
+    <div class="tablewrap"><table id="mx"><thead><tr><th>Product</th><th>Horizon</th><th>State</th><th class="n">Rose 3%+</th><th class="n">Flat</th><th class="n">Fell 3%+</th><th>After this state (median, middle half)</th></tr></thead><tbody></tbody></table></div>
+    <h3>Turning points and warnings</h3>
+    <div class="tablewrap"><table id="tp"><thead><tr><th>Product</th><th>Turn</th><th>Quarter</th><th class="n">Change</th><th>State the quarter before</th><th>Warning</th></tr></thead><tbody></tbody></table></div>
+    <details class="ledger"><summary>Replay ledger: every call, its inputs and what happened</summary>
+      <p class="hint">One row per quarter end, product and horizon. "Inputs" shows the latest data the rules could see that day. Download: <a id="ledger-csv" href="https://github.com/sumitburad/memory-early-warning/blob/main/data/history/ledger.csv" target="_blank" rel="noopener">ledger.csv</a>.</p>
+      <div class="tablewrap"><table id="lg"><thead><tr><th>Forecast date</th><th>Product</th><th>Horizon</th><th>Target quarters</th><th>Inputs published by</th><th>State</th><th>Model</th><th>Persistence</th><th>Spot only</th><th class="n">Realized</th><th>Basis</th><th>Outcome</th></tr></thead><tbody></tbody></table></div>
+    </details>
   </section>
 
   <section class="panel">
     <h2>Method</h2>
     <ol class="steps">
-      <li>Every Monday a GitHub Actions job fetches public data with plain Python: TrendForce spot and contract price boards, Micron and hyperscaler filings from the SEC, Taiwanese memory makers' monthly revenue, and share prices. No AI is used to collect, store, score or forecast.</li>
-      <li>Each indicator gets a vote: up, down or neutral, from its latest reading against its own last eight readings.</li>
-      <li>Correlated indicators share a group and the group takes its strongest vote: market tightness (spot prices, DDR4 spot premium over the month's contract price, supplier inventory days), demand pull (hyperscaler capex), capacity cycle (memory and chip-equipment spending, which adds supply later) and corroboration (memory makers' revenue, gross margin, share prices).</li>
-      <li>Next one to two quarters = average of market tightness and corroboration. Quarters three and four = average of market tightness, demand pull and capacity. Above +0.4 is Red, below −0.1 Green, between is Amber. Old readings do not vote, and with fewer than two groups holding current data there is no call. A change of colour shows only after two weekly runs agree.</li>
-      <li>The likely range is not a forecast someone chose: it is what contract prices did after past quarters in the same state.</li>
-      <li>Only then does an AI model (Google Gemini) see the aggregated numbers, a few kilobytes, and write the note. Any number in its reply that is not in those figures gets the reply rejected, and a plain template note is used instead.</li>
+      <li>Every Monday a GitHub Actions job fetches public data with plain Python: TrendForce spot and contract price boards, Micron and hyperscaler filings from the SEC, Taiwanese memory makers' monthly revenue (checked against the exchange's own release), share prices and Brent crude. No AI is used to collect, store, score or forecast.</li>
+      <li>Each signal gets a vote, up, down or neutral, from its latest reading against its own last eight readings. Revenue is scored on its 3-month average level, not on year-on-year growth, so slowing growth is not mistaken for falling sales.</li>
+      <li>Signals share a group by lead time and each group votes by majority, so one outlier cannot override the rest: market tightness (spot prices, DDR4 spot premium over the month's contract price, supplier inventory), demand (hyperscaler capex), capacity (Micron capex) and confirmation (memory makers' revenue and gross margin). Share prices, chip-equipment revenue and energy are context only until they show added predictive value.</li>
+      <li>Next one to two quarters = average of market tightness and confirmation. Quarters three and four = average of market tightness, demand and capacity. Above +0.4 is Red, below −0.1 Green, between Amber (mixed). With fewer than two groups holding current data there is no call. A change of colour shows only after two weekly runs agree.</li>
+      <li>Every past quarter end since 2016 is replayed with only the data published by then. A horizon is marked validated only when, on realized quarters, it beat the persistence rule on the same dates with at least eight calls.</li>
+      <li>The buyer's decision gate is fixed rules. The note is fixed rules whenever the evidence conflicts; otherwise Google Gemini writes it from the aggregated numbers, and any reply with a number not in those figures, a colour name or buying advice is rejected.</li>
     </ol>
     <p class="hint">Direction and pressure, not point prices. Public data only; not investment advice and not the view of any company. Code and every stored data point: <a id="repo" href="https://github.com/sumitburad/memory-early-warning">github.com/sumitburad/memory-early-warning</a>.</p>
   </section>
