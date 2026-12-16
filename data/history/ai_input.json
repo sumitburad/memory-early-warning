@@ -4,88 +4,92 @@
   "DRAM": {
    "near": {
     "horizon": "the next one to two quarters",
-    "state": "Amber",
-    "meaning": "mixed signals",
+    "state": "Red",
+    "meaning": "upward cost pressure",
     "pending": null,
-    "composite": 0.0,
-    "signal_agreement": "Low",
-    "agreement_pct": null,
-    "validated_in_replay": false,
-    "validation_note": "Did no better than assuming the last quarter repeats, on the same realized quarters.",
+    "composite": 0.53,
+    "signal_agreement": "High",
+    "agreement_pct": 100,
+    "validated_in_replay": true,
+    "validation_note": "Beat the persistence rule on the same realized quarters.",
     "after_past_quarters_in_this_state_realized_only": {
-     "n": 5,
-     "median": -6.6,
-     "p25": -30.4,
-     "p75": 12.7,
-     "rose": 2
+     "n": 3,
+     "median": 188.4,
+     "p25": 98.3,
+     "p75": 201.1,
+     "rose": 3
     },
-    "replay_calls_realized": 10,
-    "replay_hit_rate_pct": 70,
-    "persistence_hit_rate_same_dates_pct": 89,
-    "missed_increases": 3,
-    "false_alarms": 0
+    "replay_calls_realized": 11,
+    "replay_hit_rate_pct": 82,
+    "persistence_hit_rate_same_dates_pct": 80,
+    "missed_increases": 2,
+    "false_alarms": 0,
+    "held_at_amber_by_confirmation": null
    },
    "far": {
     "horizon": "quarters three and four",
-    "state": "Green",
-    "meaning": "easing: flat to down",
+    "state": "Red",
+    "meaning": "upward cost pressure",
     "pending": null,
-    "composite": -0.33,
-    "signal_agreement": "Medium",
-    "agreement_pct": 67,
+    "composite": 0.72,
+    "signal_agreement": "High",
+    "agreement_pct": 100,
     "validated_in_replay": false,
-    "validation_note": "Only 7 calls on realized quarters.",
+    "validation_note": "Did no better than assuming the last quarter repeats, on the same realized quarters.",
     "after_past_quarters_in_this_state_realized_only": {
-     "n": 7,
-     "median": 12.7,
-     "p25": -2.5,
-     "p75": 30.5,
-     "rose": 4
+     "n": 4,
+     "median": 90.9,
+     "p25": -14.1,
+     "p75": 194.8,
+     "rose": 2
     },
-    "replay_calls_realized": 7,
-    "replay_hit_rate_pct": 43,
-    "persistence_hit_rate_same_dates_pct": 43,
+    "replay_calls_realized": 10,
+    "replay_hit_rate_pct": 40,
+    "persistence_hit_rate_same_dates_pct": 44,
     "missed_increases": 4,
-    "false_alarms": 0
+    "false_alarms": 2,
+    "held_at_amber_by_confirmation": null
    },
    "groups": {
     "Market tightness": {
-     "vote": -1,
-     "up": 0,
-     "down": 1,
-     "neutral": 1
-    },
-    "Demand": {
      "vote": 1,
-     "up": 1,
+     "up": 5,
      "down": 0,
      "neutral": 0
     },
-    "Capacity": {
-     "vote": -1,
+    "Supplier inventory": {
+     "vote": 0,
      "up": 0,
-     "down": 1,
+     "down": 0,
+     "neutral": 1
+    },
+    "AI demand": {
+     "vote": 1,
+     "up": 3,
+     "down": 0,
      "neutral": 0
     },
     "Confirmation": {
      "vote": 1,
-     "up": 2,
-     "down": 0,
+     "up": 3,
+     "down": 1,
      "neutral": 0
     }
    },
    "readings": {
     "price_level": [
      "PC module contract (DDR5 8GB SO-DIMM): $165.00 at the 2026-10-30 print, +24.1% on the previous print.",
-     "DDR4 8Gb spot sat +71% against the 2026-10 contract price (legacy chip, same month; there is no free DDR5 chip contract price)."
+     "DDR5 chips against the module they go into: 1.75x at the 2026-12-16 module print (inverted: the chips cost more than the module).",
+     "DDR4 chips against the module they go into: 3.40x at the 2026-12-16 module print (inverted: the chips cost more than the module).",
+     "DDR4 8Gb spot sat +70% against the 2026-10 contract price (legacy chip, same month; there is no free DDR5 chip contract price)."
     ],
     "momentum": [
-     "DDR4 8Gb spot: -9.3% over 4 weeks and -11.9% over 13 weeks (cooling).",
-     "DDR5 16Gb spot: $52.50 on 2026-12-16; too little history for a 4- and 13-week change."
+     "DDR4 8Gb spot: -9.9% over 4 weeks and -11.2% over 13 weeks (cooling).",
+     "DDR5 16Gb spot: -11.7% over 4 weeks and -2.1% over 13 weeks (cooling)."
     ],
     "supply": [
      "Micron inventory: 131 days (FQ4 FY26, quarter to 3 Sep 2026, SEC filing 9 Oct 2026), within the range of its last 8 quarters.",
-     "Allocation of wafers to HBM and servers versus PCs: no free data (TrendForce, paid)."
+     "HBM's share of DRAM wafers is expected to rise about 10 points over the next year (public estimate, 2026-09-29), leaving fewer wafers for PC and other standard DRAM."
     ],
     "published_forecast": "Published forecast for 2027Q1: Conventional DRAM contract prices +3% to +8% (KitGuru (reporting TrendForce), 2026-11-28)."
    },
@@ -103,81 +107,80 @@
      "status": "No"
     }
    ],
-   "conflicts": [
-    "near: signal groups point in opposite directions",
-    "far: signal groups point in opposite directions"
-   ]
+   "conflicts": []
   },
   "NAND": {
    "near": {
     "horizon": "the next one to two quarters",
-    "state": "Amber",
-    "meaning": "mixed signals",
+    "state": "Green",
+    "meaning": "easing: flat to down",
     "pending": null,
-    "composite": 0.0,
-    "signal_agreement": "Low",
-    "agreement_pct": null,
+    "composite": -0.53,
+    "signal_agreement": "Medium",
+    "agreement_pct": 100,
     "validated_in_replay": false,
     "validation_note": "Only 6 calls on realized quarters.",
     "after_past_quarters_in_this_state_realized_only": {
      "n": 5,
      "median": -27.8,
      "p25": -28.2,
-     "p75": -13.4,
-     "rose": 1
+     "p75": 3.5,
+     "rose": 2
     },
     "replay_calls_realized": 6,
-    "replay_hit_rate_pct": 50,
-    "persistence_hit_rate_same_dates_pct": 0,
+    "replay_hit_rate_pct": 67,
+    "persistence_hit_rate_same_dates_pct": 100,
     "missed_increases": 2,
-    "false_alarms": 1
+    "false_alarms": 0,
+    "held_at_amber_by_confirmation": null
    },
    "far": {
     "horizon": "quarters three and four",
     "state": "Green",
     "meaning": "easing: flat to down",
     "pending": null,
-    "composite": -0.33,
-    "signal_agreement": "Medium",
-    "agreement_pct": 67,
-    "validated_in_replay": false,
-    "validation_note": "Only 3 calls on realized quarters.",
+    "composite": -0.16,
+    "signal_agreement": "Low",
+    "agreement_pct": 33,
+    "validated_in_replay": true,
+    "validation_note": "Beat the persistence rule on the same realized quarters.",
     "after_past_quarters_in_this_state_realized_only": {
-     "n": 3,
-     "median": 3.5,
-     "p25": -1.4,
-     "p75": 5.8,
-     "rose": 2
+     "n": 6,
+     "median": -1.4,
+     "p25": -22.7,
+     "p75": 7.0,
+     "rose": 3
     },
-    "replay_calls_realized": 3,
-    "replay_hit_rate_pct": 33,
-    "persistence_hit_rate_same_dates_pct": 0,
-    "missed_increases": 2,
-    "false_alarms": 0
+    "replay_calls_realized": 9,
+    "replay_hit_rate_pct": 56,
+    "persistence_hit_rate_same_dates_pct": 40,
+    "missed_increases": 3,
+    "false_alarms": 1,
+    "held_at_amber_by_confirmation": null
    },
    "groups": {
     "Market tightness": {
      "vote": -1,
      "up": 0,
      "down": 1,
-     "neutral": 1
-    },
-    "Demand": {
-     "vote": 1,
-     "up": 1,
-     "down": 0,
      "neutral": 0
     },
-    "Capacity": {
-     "vote": -1,
+    "Supplier inventory": {
+     "vote": 0,
      "up": 0,
-     "down": 1,
+     "down": 0,
+     "neutral": 1
+    },
+    "AI demand": {
+     "vote": 1,
+     "up": 2,
+     "down": 0,
      "neutral": 0
     },
     "Confirmation": {
      "vote": 1,
-     "up": 2,
-     "down": 0,
+     "up": 3,
+     "down": 1,
      "neutral": 0
     }
    },
@@ -187,11 +190,11 @@
      "No public client SSD contract series: market pressure only; no contract forecast."
     ],
     "momentum": [
-     "512Gb TLC wafer spot: -29.3% over 4 weeks and -51.4% over 13 weeks (cooling)."
+     "512Gb TLC wafer spot: -37.7% over 4 weeks and -51.4% over 13 weeks (cooling)."
     ],
     "supply": [
      "Micron inventory: 131 days (FQ4 FY26, quarter to 3 Sep 2026, SEC filing 9 Oct 2026), within the range of its last 8 quarters.",
-     "Allocation of wafers to HBM and servers versus PCs: no free data (TrendForce, paid)."
+     "Allocation of wafers to servers versus PCs: no free data (TrendForce, paid)."
     ],
     "published_forecast": "Published forecast for 2027Q1: NAND Flash (all products) contract prices -5% to 0% (TrendForce, 2026-11-19)."
    },
@@ -210,71 +213,130 @@
     }
    ],
    "conflicts": [
-    "near: signal groups point in opposite directions",
     "far: signal groups point in opposite directions"
    ]
   }
  },
  "indicators": [
   {
-   "name": "DDR5 16Gb spot price",
+   "name": "DDR4 8Gb spot momentum (last 13 weeks vs the 13 before)",
    "products": [
     "DRAM"
    ],
    "counts_toward_score": true,
    "group": "Market tightness",
-   "latest": 52.5,
-   "unit": "$ per chip",
+   "latest": 7.76,
+   "unit": "%",
    "as_of": "2026-12-16",
-   "display": "$52.50 per chip",
+   "display": "7.8%",
    "z_vs_trailing_8": null,
-   "vote": null,
-   "change_vs_4_readings_ago": null
+   "vote": 1,
+   "rule": "band",
+   "band": [
+    -5,
+    5
+   ],
+   "change_vs_4_readings_ago": -11.28
   },
   {
-   "name": "DDR4 8Gb spot price",
+   "name": "DDR5 16Gb spot momentum (last 13 weeks vs the 13 before)",
    "products": [
     "DRAM"
    ],
    "counts_toward_score": true,
    "group": "Market tightness",
-   "latest": 40.143,
-   "unit": "$ per chip",
+   "latest": 14.91,
+   "unit": "%",
    "as_of": "2026-12-16",
-   "display": "$40.14 per chip",
-   "z_vs_trailing_8": -2.01,
-   "vote": -1,
-   "change_vs_4_readings_ago": -4.11
+   "display": "14.9%",
+   "z_vs_trailing_8": null,
+   "vote": 1,
+   "rule": "band",
+   "band": [
+    -5,
+    5
+   ],
+   "change_vs_4_readings_ago": -5.93
   },
   {
-   "name": "DDR4 8Gb spot premium over the month's contract price",
+   "name": "DDR5 chips vs module: 8 x 16Gb chip spot over the 16GB module spot",
    "products": [
     "DRAM"
    ],
    "counts_toward_score": true,
    "group": "Market tightness",
-   "latest": 71.05,
+   "latest": 1.747,
+   "unit": "x",
+   "as_of": "2026-12-16",
+   "display": "1.75x",
+   "z_vs_trailing_8": null,
+   "vote": 1,
+   "rule": "band",
+   "band": [
+    0.9,
+    1.1
+   ],
+   "change_vs_4_readings_ago": -0.23
+  },
+  {
+   "name": "DDR4 chips vs module: 8 chips' spot over the module spot",
+   "products": [
+    "DRAM"
+   ],
+   "counts_toward_score": true,
+   "group": "Market tightness",
+   "latest": 3.4,
+   "unit": "x",
+   "as_of": "2026-12-16",
+   "display": "3.40x",
+   "z_vs_trailing_8": null,
+   "vote": 1,
+   "rule": "band",
+   "band": [
+    0.9,
+    1.1
+   ],
+   "change_vs_4_readings_ago": -0.43
+  },
+  {
+   "name": "DDR4 8Gb spot premium over the latest contract price",
+   "products": [
+    "DRAM"
+   ],
+   "counts_toward_score": true,
+   "group": "Market tightness",
+   "latest": 70.4,
    "unit": "%",
    "as_of": "2026-10-30",
-   "display": "71.0%",
+   "display": "70.4%",
    "z_vs_trailing_8": null,
-   "vote": null,
-   "change_vs_4_readings_ago": null
+   "vote": 1,
+   "rule": "band",
+   "band": [
+    -10,
+    10
+   ],
+   "change_vs_4_readings_ago": 1.4
   },
   {
-   "name": "512Gb TLC NAND wafer spot price",
+   "name": "NAND wafer spot momentum (last 13 weeks vs the 13 before)",
    "products": [
     "NAND"
    ],
    "counts_toward_score": true,
    "group": "Market tightness",
-   "latest": 10.069,
-   "unit": "$ per 512Gb",
-   "as_of": "2026-12-07",
-   "display": "$10.07 per 512Gb",
-   "z_vs_trailing_8": -2.62,
+   "latest": -18.43,
+   "unit": "%",
+   "as_of": "2026-12-16",
+   "display": "-18.4%",
+   "z_vs_trailing_8": null,
    "vote": -1,
-   "change_vs_4_readings_ago": -6.08
+   "rule": "band",
+   "band": [
+    -5,
+    5
+   ],
+   "change_vs_4_readings_ago": -7.95
   },
   {
    "name": "Micron inventory days",
@@ -283,62 +345,75 @@
     "NAND"
    ],
    "counts_toward_score": true,
-   "group": "Market tightness",
+   "group": "Supplier inventory",
    "latest": 131.4,
    "unit": "days",
    "as_of": "FQ4 FY26, quarter to 3 Sep 2026, SEC filing 9 Oct 2026",
    "display": "131 days",
    "z_vs_trailing_8": -0.36,
    "vote": 0,
+   "rule": "z",
+   "band": null,
    "change_vs_4_readings_ago": 10.0
   },
   {
-   "name": "Hyperscaler capex growth",
+   "name": "Hyperscaler capex per quarter",
    "products": [
     "DRAM",
     "NAND"
    ],
    "counts_toward_score": true,
-   "group": "Demand",
-   "latest": 93.47,
-   "unit": "% YoY",
+   "group": "AI demand",
+   "latest": 230.42,
+   "unit": "$bn",
    "as_of": "2026-09-30",
-   "display": "+93.5% YoY",
-   "z_vs_trailing_8": 1.99,
+   "display": "$230.42bn",
+   "z_vs_trailing_8": 3.14,
    "vote": 1,
-   "change_vs_4_readings_ago": 20.75
+   "rule": "z",
+   "band": null,
+   "change_vs_4_readings_ago": 124.65
   },
   {
-   "name": "Micron capex growth",
+   "name": "Hyperscaler capex guidance: raises minus cuts, last 6 months",
    "products": [
     "DRAM",
     "NAND"
    ],
    "counts_toward_score": true,
-   "group": "Capacity",
-   "latest": 93.68,
-   "unit": "% YoY",
-   "as_of": "FQ4 FY26, quarter to 3 Sep 2026, SEC filing 9 Oct 2026",
-   "display": "+93.7% YoY",
-   "z_vs_trailing_8": 0.72,
-   "vote": -1,
-   "change_vs_4_readings_ago": 4.59
+   "group": "AI demand",
+   "latest": 6.0,
+   "unit": "net raises",
+   "as_of": "2026-07-31",
+   "display": "+6 net",
+   "z_vs_trailing_8": null,
+   "vote": 1,
+   "rule": "band",
+   "band": [
+    -2,
+    2
+   ],
+   "change_vs_4_readings_ago": null
   },
   {
-   "name": "Chip-equipment makers' revenue growth",
+   "name": "HBM share of DRAM wafers: expected rise over the next year",
    "products": [
-    "DRAM",
-    "NAND"
+    "DRAM"
    ],
-   "counts_toward_score": false,
-   "group": "context only",
-   "latest": 24.13,
-   "unit": "% YoY",
-   "as_of": "2026-09-30",
-   "display": "+24.1% YoY",
-   "z_vs_trailing_8": 2.98,
-   "vote": -1,
-   "change_vs_4_readings_ago": 10.06
+   "counts_toward_score": true,
+   "group": "AI demand",
+   "latest": 10.0,
+   "unit": "pts",
+   "as_of": "2026-09-29",
+   "display": "+10 pts",
+   "z_vs_trailing_8": null,
+   "vote": 1,
+   "rule": "band",
+   "band": [
+    0,
+    3
+   ],
+   "change_vs_4_readings_ago": null
   },
   {
    "name": "Nanya monthly revenue",
@@ -351,8 +426,10 @@
    "unit": "NT$bn",
    "as_of": "2026-11-30",
    "display": "NT$46.30bn",
-   "z_vs_trailing_8": 1.44,
+   "z_vs_trailing_8": 2.31,
    "vote": 1,
+   "rule": "z",
+   "band": null,
    "change_vs_4_readings_ago": 12.66
   },
   {
@@ -366,8 +443,10 @@
    "unit": "NT$bn",
    "as_of": "2026-11-30",
    "display": "NT$30.80bn",
-   "z_vs_trailing_8": 1.44,
+   "z_vs_trailing_8": 2.19,
    "vote": 1,
+   "rule": "z",
+   "band": null,
    "change_vs_4_readings_ago": 5.85
   },
   {
@@ -384,7 +463,150 @@
    "display": "86.8%",
    "z_vs_trailing_8": 2.01,
    "vote": 1,
+   "rule": "z",
+   "band": null,
    "change_vs_4_readings_ago": 42.09
+  },
+  {
+   "name": "Compal monthly revenue (notebook builds)",
+   "products": [
+    "DRAM",
+    "NAND"
+   ],
+   "counts_toward_score": true,
+   "group": "Confirmation",
+   "latest": 86.012,
+   "unit": "NT$bn",
+   "as_of": "2026-11-30",
+   "display": "NT$86.01bn",
+   "z_vs_trailing_8": 1.97,
+   "vote": 1,
+   "rule": "z",
+   "band": null,
+   "change_vs_4_readings_ago": 3.57
+  },
+  {
+   "name": "PC makers' inventory days (HP Inc. and Dell)",
+   "products": [
+    "DRAM",
+    "NAND"
+   ],
+   "counts_toward_score": true,
+   "group": "Confirmation",
+   "latest": 57.9,
+   "unit": "days",
+   "as_of": "2026-09-30",
+   "display": "58 days",
+   "z_vs_trailing_8": 3.78,
+   "vote": -1,
+   "rule": "z",
+   "band": null,
+   "change_vs_4_readings_ago": 10.0
+  },
+  {
+   "name": "DDR5 16Gb spot price",
+   "products": [
+    "DRAM"
+   ],
+   "counts_toward_score": false,
+   "group": "context only",
+   "latest": 53.2,
+   "unit": "$ per chip",
+   "as_of": "2026-12-16",
+   "display": "$53.20 per chip",
+   "z_vs_trailing_8": 1.05,
+   "vote": 1,
+   "rule": "z",
+   "band": null,
+   "change_vs_4_readings_ago": -7.47
+  },
+  {
+   "name": "DDR4 8Gb spot price",
+   "products": [
+    "DRAM"
+   ],
+   "counts_toward_score": false,
+   "group": "context only",
+   "latest": 40.143,
+   "unit": "$ per chip",
+   "as_of": "2026-12-16",
+   "display": "$40.14 per chip",
+   "z_vs_trailing_8": 0.89,
+   "vote": 1,
+   "rule": "z",
+   "band": null,
+   "change_vs_4_readings_ago": -3.61
+  },
+  {
+   "name": "512Gb TLC NAND wafer spot price",
+   "products": [
+    "NAND"
+   ],
+   "counts_toward_score": false,
+   "group": "context only",
+   "latest": 10.069,
+   "unit": "$ per 512Gb",
+   "as_of": "2026-12-16",
+   "display": "$10.07 per 512Gb",
+   "z_vs_trailing_8": -0.39,
+   "vote": 0,
+   "rule": "z",
+   "band": null,
+   "change_vs_4_readings_ago": -4.2
+  },
+  {
+   "name": "Micron capex growth",
+   "products": [
+    "DRAM",
+    "NAND"
+   ],
+   "counts_toward_score": false,
+   "group": "context only",
+   "latest": 93.68,
+   "unit": "% YoY",
+   "as_of": "FQ4 FY26, quarter to 3 Sep 2026, SEC filing 9 Oct 2026",
+   "display": "+93.7% YoY",
+   "z_vs_trailing_8": 0.72,
+   "vote": -1,
+   "rule": "z",
+   "band": null,
+   "change_vs_4_readings_ago": 4.59
+  },
+  {
+   "name": "Chip-equipment makers' revenue growth",
+   "products": [
+    "DRAM",
+    "NAND"
+   ],
+   "counts_toward_score": false,
+   "group": "context only",
+   "latest": 24.13,
+   "unit": "% YoY",
+   "as_of": "2026-09-30",
+   "display": "+24.1% YoY",
+   "z_vs_trailing_8": 2.98,
+   "vote": -1,
+   "rule": "z",
+   "band": null,
+   "change_vs_4_readings_ago": 10.06
+  },
+  {
+   "name": "Quanta, Wistron and Inventec monthly revenue (notebooks and AI servers)",
+   "products": [
+    "DRAM",
+    "NAND"
+   ],
+   "counts_toward_score": false,
+   "group": "context only",
+   "latest": 885.606,
+   "unit": "NT$bn",
+   "as_of": "2026-11-30",
+   "display": "NT$885.61bn",
+   "z_vs_trailing_8": 1.94,
+   "vote": 1,
+   "rule": "z",
+   "band": null,
+   "change_vs_4_readings_ago": 132.8
   },
   {
    "name": "Micron share price",
@@ -398,8 +620,10 @@
    "unit": "$",
    "as_of": "2026-12-14",
    "display": "$743.26",
-   "z_vs_trailing_8": -0.01,
-   "vote": 0,
+   "z_vs_trailing_8": 0.95,
+   "vote": 1,
+   "rule": "z",
+   "band": null,
    "change_vs_4_readings_ago": 148.75
   },
   {
@@ -409,13 +633,15 @@
    ],
    "counts_toward_score": false,
    "group": "context only",
-   "latest": 1180000.0,
+   "latest": 1176000.0,
    "unit": "KRW",
    "as_of": "2026-12-14",
-   "display": "₩1,180,000",
-   "z_vs_trailing_8": -0.17,
-   "vote": 0,
-   "change_vs_4_readings_ago": 88139.62
+   "display": "₩1,176,000",
+   "z_vs_trailing_8": 0.51,
+   "vote": 1,
+   "rule": "z",
+   "band": null,
+   "change_vs_4_readings_ago": 84139.62
   },
   {
    "name": "Brent crude price (energy cost proxy)",
@@ -425,16 +651,37 @@
    ],
    "counts_toward_score": false,
    "group": "context only",
-   "latest": 82.2,
+   "latest": 84.14,
    "unit": "$ per barrel",
    "as_of": "2026-12-14",
-   "display": "$82.20 per barrel",
-   "z_vs_trailing_8": -1.53,
-   "vote": -1,
-   "change_vs_4_readings_ago": -10.37
+   "display": "$84.14 per barrel",
+   "z_vs_trailing_8": 0.29,
+   "vote": 0,
+   "rule": "z",
+   "band": null,
+   "change_vs_4_readings_ago": -8.43
   }
+ ],
+ "pc_cost_per_notebook_public_prices": [
+  {
+   "configuration": "Mainstream notebook (16GB DDR5 + 512GB SSD)",
+   "memory_and_storage_usd": 536.88,
+   "change_vs_12_months_pct": 517.8,
+   "next_quarter_planning_middle_usd": 551.0,
+   "next_quarter_planning_high_usd": 596.0
+  },
+  {
+   "configuration": "Premium notebook (32GB DDR5 + 1TB SSD)",
+   "memory_and_storage_usd": 995.13,
+   "change_vs_12_months_pct": 512.0,
+   "next_quarter_planning_middle_usd": 1034.0,
+   "next_quarter_planning_high_usd": 1120.0
+  }
+ ],
+ "alerts_this_week": [
+  "NAND wafer spot fell two months running"
  ],
  "state_changes_since_last_week": [],
  "data_this_pipeline_could_not_fetch_this_week": [],
- "method": "Each signal against its own last 8 readings; groups vote by majority; composite of group votes; Red above 0.4, Green below -0.1, Amber between (mixed); replayed at every quarter end since 2016 with data published by then, scored on realized quarters against the persistence rule."
+ "method": "Price signals vote on fixed bands, slower signals against their own last 8 quarters; groups vote by majority; next 1-2 quarters from market tightness and supplier inventory, held at Amber when company revenue and margins point the other way; quarters 3-4 add AI demand; Red above 0.4, Green below -0.1, Amber between (mixed); replayed at every quarter end since 2016 with data published by then, scored on realized quarters against the persistence rule."
 }

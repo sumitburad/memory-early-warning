@@ -7,7 +7,7 @@ run_date,product,horizon,composite,raw_state,state,method
 2026-12-15,DRAM,far,-0.33,Green,Green,
 2026-12-15,NAND,near,0.0,Amber,Amber,
 2026-12-15,NAND,far,-0.33,Green,Green,
-2026-12-16,DRAM,near,0.0,Amber,Amber,2026-12-16 majority-vote
-2026-12-16,DRAM,far,-0.33,Green,Green,2026-12-16 majority-vote
-2026-12-16,NAND,near,0.0,Amber,Amber,2026-12-16 majority-vote
-2026-12-16,NAND,far,-0.33,Green,Green,2026-12-16 majority-vote
+2026-12-16,DRAM,near,0.53,Red,Red,2026-12-16 document tiers
+2026-12-16,DRAM,far,0.72,Red,Red,2026-12-16 document tiers
+2026-12-16,NAND,near,-0.53,Green,Green,2026-12-16 document tiers
+2026-12-16,NAND,far,-0.16,Green,Green,2026-12-16 document tiers

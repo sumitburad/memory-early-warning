@@ -1,13 +1,13 @@
 {
- "started": "2026-12-16T06:32:40+00:00",
+ "started": "2026-12-16T17:04:32+00:00",
  "dram_spot": {
   "ok": true,
   "rows": 19,
-  "new": 0,
+  "new": 7,
   "as_of": [
    "2026-10-30 15:00",
    "2026-12-07 14:40",
-   "2026-12-16 11:00"
+   "2026-12-16 18:10"
   ],
   "items": [
    "DDR5 16Gb (2Gx8) 4800/5600",
@@ -34,11 +34,11 @@
  "dram_contract": {
   "ok": true,
   "rows": 19,
-  "new": 0,
+  "new": 7,
   "as_of": [
    "2026-10-30 15:00",
    "2026-12-07 14:40",
-   "2026-12-16 11:00"
+   "2026-12-16 18:10"
   ],
   "items": [
    "DDR5 16Gb (2Gx8) 4800/5600",
@@ -160,6 +160,20 @@
   "latest_filed": "2026-10-29",
   "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000319201.json"
  },
+ "edgar_HPQ": {
+  "ok": true,
+  "facts": 303,
+  "latest_period_end": "2026-10-31",
+  "latest_filed": "2026-12-04",
+  "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000047217.json"
+ },
+ "edgar_DELL": {
+  "ok": true,
+  "facts": 237,
+  "latest_period_end": "2026-10-30",
+  "latest_filed": "2026-12-08",
+  "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001571996.json"
+ },
  "taiwan_2408": {
   "ok": true,
   "months": 180,
@@ -170,11 +184,47 @@
   "months": 180,
   "latest": "2026-11"
  },
+ "taiwan_2382": {
+  "ok": true,
+  "months": 180,
+  "latest": "2026-11"
+ },
+ "taiwan_2324": {
+  "ok": true,
+  "months": 180,
+  "latest": "2026-11"
+ },
+ "taiwan_3231": {
+  "ok": true,
+  "months": 180,
+  "latest": "2026-11"
+ },
+ "taiwan_2356": {
+  "ok": true,
+  "months": 180,
+  "latest": "2026-11"
+ },
  "official_2408": {
   "ok": true,
   "month": "2026-11"
  },
  "official_8299": {
+  "ok": true,
+  "month": "2026-11"
+ },
+ "official_2382": {
+  "ok": true,
+  "month": "2026-11"
+ },
+ "official_2324": {
+  "ok": true,
+  "month": "2026-11"
+ },
+ "official_3231": {
+  "ok": true,
+  "month": "2026-11"
+ },
+ "official_2356": {
   "ok": true,
   "month": "2026-11"
  },
@@ -198,5 +248,5 @@
   "weeks": 784,
   "latest": "2026-12-14"
  },
- "finished": "2026-12-16T06:32:57+00:00"
+ "finished": "2026-12-16T17:04:48+00:00"
 }

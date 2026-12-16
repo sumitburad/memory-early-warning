@@ -2,15 +2,30 @@
  "DRAM": {
   "groups": {
    "tightness": {
-    "vote": -1,
-    "driver": "spot_ddr4",
+    "vote": 1,
+    "driver": "mom_ddr4",
     "members": [
-     "spot_ddr4",
+     "mom_ddr4",
+     "mom_ddr5",
+     "inv_ddr5",
+     "inv_ddr4",
+     "spread_ddr4"
+    ],
+    "tally": {
+     "up": 5,
+     "down": 0,
+     "neutral": 0
+    }
+   },
+   "inventory": {
+    "vote": 0,
+    "driver": null,
+    "members": [
      "mu_dio"
     ],
     "tally": {
      "up": 0,
-     "down": 1,
+     "down": 0,
      "neutral": 1
     }
    },
@@ -18,98 +33,105 @@
     "vote": 1,
     "driver": "hyper_capex",
     "members": [
-     "hyper_capex"
+     "hyper_capex",
+     "capex_guide",
+     "hbm_shift"
     ],
     "tally": {
-     "up": 1,
+     "up": 3,
      "down": 0,
-     "neutral": 0
-    }
-   },
-   "capacity": {
-    "vote": -1,
-    "driver": "mu_capex",
-    "members": [
-     "mu_capex"
-    ],
-    "tally": {
-     "up": 0,
-     "down": 1,
      "neutral": 0
     }
    },
    "corroboration": {
     "vote": 1,
-    "driver": "mu_gm",
+    "driver": "nanya_rev",
     "members": [
      "nanya_rev",
-     "mu_gm"
+     "mu_gm",
+     "odm_nb",
+     "pc_dio"
     ],
     "tally": {
-     "up": 2,
-     "down": 0,
+     "up": 3,
+     "down": 1,
      "neutral": 0
     }
    }
   },
+  "weighting": "document",
   "near": {
    "horizon": "next 1-2 quarters",
-   "composite": 0.0,
-   "state": "Amber",
-   "confidence": "Low",
-   "agreement": null,
+   "composite": 0.53,
+   "state": "Red",
+   "confidence": "High",
+   "agreement": 100,
    "groups_used": [
     "tightness",
-    "corroboration"
+    "inventory"
    ],
-   "raw_state": "Amber",
+   "held": null,
+   "confirmation": 1,
+   "raw_state": "Red",
    "pending": null,
    "likely": {
-    "n": 5,
-    "median": -6.6,
-    "p25": -30.4,
-    "p75": 12.7,
+    "n": 3,
+    "median": 188.4,
+    "p25": 98.3,
+    "p75": 201.1,
+    "rose": 3
+   },
+   "validated": true,
+   "validation": "Beat the persistence rule on the same realized quarters."
+  },
+  "far": {
+   "horizon": "quarters 3-4",
+   "composite": 0.72,
+   "state": "Red",
+   "confidence": "High",
+   "agreement": 100,
+   "groups_used": [
+    "tightness",
+    "inventory",
+    "demand"
+   ],
+   "held": null,
+   "raw_state": "Red",
+   "pending": null,
+   "likely": {
+    "n": 4,
+    "median": 90.9,
+    "p25": -14.1,
+    "p75": 194.8,
     "rose": 2
    },
    "validated": false,
    "validation": "Did no better than assuming the last quarter repeats, on the same realized quarters."
-  },
-  "far": {
-   "horizon": "quarters 3-4",
-   "composite": -0.33,
-   "state": "Green",
-   "confidence": "Medium",
-   "agreement": 67,
-   "groups_used": [
-    "tightness",
-    "demand",
-    "capacity"
-   ],
-   "raw_state": "Green",
-   "pending": null,
-   "likely": {
-    "n": 7,
-    "median": 12.7,
-    "p25": -2.5,
-    "p75": 30.5,
-    "rose": 4
-   },
-   "validated": false,
-   "validation": "Only 7 calls on realized quarters."
   }
  },
  "NAND": {
   "groups": {
    "tightness": {
     "vote": -1,
-    "driver": "spot_wafer",
+    "driver": "mom_wafer",
     "members": [
-     "spot_wafer",
-     "mu_dio"
+     "mom_wafer"
     ],
     "tally": {
      "up": 0,
      "down": 1,
+     "neutral": 0
+    }
+   },
+   "inventory": {
+    "vote": 0,
+    "driver": null,
+    "members": [
+     "mu_dio"
+    ],
+    "tally": {
+     "up": 0,
+     "down": 0,
      "neutral": 1
     }
    },
@@ -117,84 +139,80 @@
     "vote": 1,
     "driver": "hyper_capex",
     "members": [
-     "hyper_capex"
-    ],
-    "tally": {
-     "up": 1,
-     "down": 0,
-     "neutral": 0
-    }
-   },
-   "capacity": {
-    "vote": -1,
-    "driver": "mu_capex",
-    "members": [
-     "mu_capex"
-    ],
-    "tally": {
-     "up": 0,
-     "down": 1,
-     "neutral": 0
-    }
-   },
-   "corroboration": {
-    "vote": 1,
-    "driver": "mu_gm",
-    "members": [
-     "phison_rev",
-     "mu_gm"
+     "hyper_capex",
+     "capex_guide"
     ],
     "tally": {
      "up": 2,
      "down": 0,
      "neutral": 0
     }
+   },
+   "corroboration": {
+    "vote": 1,
+    "driver": "phison_rev",
+    "members": [
+     "phison_rev",
+     "mu_gm",
+     "odm_nb",
+     "pc_dio"
+    ],
+    "tally": {
+     "up": 3,
+     "down": 1,
+     "neutral": 0
+    }
    }
   },
+  "weighting": "document",
   "near": {
    "horizon": "next 1-2 quarters",
-   "composite": 0.0,
-   "state": "Amber",
-   "confidence": "Low",
-   "agreement": null,
+   "composite": -0.53,
+   "state": "Green",
+   "confidence": "Medium",
+   "agreement": 100,
    "groups_used": [
     "tightness",
-    "corroboration"
+    "inventory"
    ],
-   "raw_state": "Amber",
+   "held": null,
+   "confirmation": 1,
+   "raw_state": "Green",
    "pending": null,
    "likely": {
     "n": 5,
     "median": -27.8,
     "p25": -28.2,
-    "p75": -13.4,
-    "rose": 1
+    "p75": 3.5,
+    "rose": 2
    },
    "validated": false,
    "validation": "Only 6 calls on realized quarters."
   },
   "far": {
    "horizon": "quarters 3-4",
-   "composite": -0.33,
+   "composite": -0.16,
    "state": "Green",
-   "confidence": "Medium",
-   "agreement": 67,
+   "confidence": "Low",
+   "agreement": 33,
    "groups_used": [
     "tightness",
-    "demand",
-    "capacity"
+    "inventory",
+    "demand"
    ],
+   "held": null,
    "raw_state": "Green",
    "pending": null,
    "likely": {
-    "n": 3,
-    "median": 3.5,
-    "p25": -1.4,
-    "p75": 5.8,
-    "rose": 2
+    "n": 6,
+    "median": -1.4,
+    "p25": -22.7,
+    "p75": 7.0,
+    "rose": 3
    },
-   "validated": false,
-   "validation": "Only 3 calls on realized quarters."
+   "validated": true,
+   "validation": "Beat the persistence rule on the same realized quarters."
   }
- }
+ },
+ "_method": "2026-12-16 document tiers"
 }

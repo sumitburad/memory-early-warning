@@ -12,5 +12,33 @@
   "revenue": 30215566000.0,
   "yoy": 330.32394675504935,
   "source_url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O"
+ },
+ "2382": {
+  "year": 2026,
+  "month": 11,
+  "revenue": 370243708000.0,
+  "yoy": 91.88900095373953,
+  "source_url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L"
+ },
+ "2324": {
+  "year": 2026,
+  "month": 11,
+  "revenue": 76451642000.0,
+  "yoy": 21.413459900877925,
+  "source_url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L"
+ },
+ "3231": {
+  "year": 2026,
+  "month": 11,
+  "revenue": 560866508000.0,
+  "yoy": 99.86373461092312,
+  "source_url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L"
+ },
+ "2356": {
+  "year": 2026,
+  "month": 11,
+  "revenue": 85136298000.0,
+  "yoy": 63.23285901842667,
+  "source_url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L"
  }
 }
