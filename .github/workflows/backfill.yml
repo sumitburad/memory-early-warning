@@ -1,0 +1,50 @@
+name: Backfill price history (one-off)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "probe = list archived pages and save samples; run = build the history file"
+        required: true
+        default: probe
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-update
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Backfill (no AI)
+        run: python -m mew.backfill ${{ inputs.mode }}
+      - name: Save probe output to the backfill-probe branch
+        if: inputs.mode == 'probe'
+        run: |
+          git config user.name "memory-early-warning bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B backfill-probe
+          git add -f probe
+          git commit -m "Backfill probe $(date -u +%F)"
+          git push -f origin backfill-probe
+      - name: Commit history
+        if: inputs.mode != 'probe'
+        run: |
+          git config user.name "memory-early-warning bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Backfill price history from archived public pages"
+          git pull --rebase
+          git push
