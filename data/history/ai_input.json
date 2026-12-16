@@ -409,13 +409,13 @@
    ],
    "counts_toward_score": false,
    "group": "context only",
-   "latest": 1178000.0,
+   "latest": 1180500.0,
    "unit": "KRW",
    "as_of": "2026-12-14",
-   "display": "₩1,178,000",
-   "z_vs_trailing_8": -0.19,
+   "display": "₩1,180,500",
+   "z_vs_trailing_8": -0.16,
    "vote": 0,
-   "change_vs_4_readings_ago": 86139.62
+   "change_vs_4_readings_ago": 88639.62
   },
   {
    "name": "Brent crude price (energy cost proxy)",
@@ -425,23 +425,16 @@
    ],
    "counts_toward_score": false,
    "group": "context only",
-   "latest": 82.16,
+   "latest": 82.2,
    "unit": "$ per barrel",
    "as_of": "2026-12-14",
-   "display": "$82.16 per barrel",
+   "display": "$82.20 per barrel",
    "z_vs_trailing_8": -1.53,
    "vote": -1,
-   "change_vs_4_readings_ago": -10.41
+   "change_vs_4_readings_ago": -10.37
   }
  ],
- "state_changes_since_last_week": [
-  {
-   "product": "DRAM",
-   "horizon": "near",
-   "from": "Green",
-   "to": "Amber"
-  }
- ],
+ "state_changes_since_last_week": [],
  "data_this_pipeline_could_not_fetch_this_week": [],
  "method": "Each signal against its own last 8 readings; groups vote by majority; composite of group votes; Red above 0.4, Green below -0.1, Amber between (mixed); replayed at every quarter end since 2016 with data published by then, scored on realized quarters against the persistence rule."
 }
