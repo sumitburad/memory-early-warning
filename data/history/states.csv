@@ -1,9 +1,13 @@
-run_date,product,horizon,composite,raw_state,state
-2026-12-14,DRAM,near,-1.0,Green,Green
-2026-12-14,DRAM,far,-0.33,Green,Green
-2026-12-14,NAND,near,0.0,Amber,Amber
-2026-12-14,NAND,far,-0.33,Green,Green
-2026-12-15,DRAM,near,-1.0,Green,Green
-2026-12-15,DRAM,far,-0.33,Green,Green
-2026-12-15,NAND,near,0.0,Amber,Amber
-2026-12-15,NAND,far,-0.33,Green,Green
+run_date,product,horizon,composite,raw_state,state,method
+2026-12-14,DRAM,near,-1.0,Green,Green,
+2026-12-14,DRAM,far,-0.33,Green,Green,
+2026-12-14,NAND,near,0.0,Amber,Amber,
+2026-12-14,NAND,far,-0.33,Green,Green,
+2026-12-15,DRAM,near,-1.0,Green,Green,
+2026-12-15,DRAM,far,-0.33,Green,Green,
+2026-12-15,NAND,near,0.0,Amber,Amber,
+2026-12-15,NAND,far,-0.33,Green,Green,
+2026-12-16,DRAM,near,0.0,Amber,Amber,2026-12-16 majority-vote
+2026-12-16,DRAM,far,-0.33,Green,Green,2026-12-16 majority-vote
+2026-12-16,NAND,near,0.0,Amber,Amber,2026-12-16 majority-vote
+2026-12-16,NAND,far,-0.33,Green,Green,2026-12-16 majority-vote

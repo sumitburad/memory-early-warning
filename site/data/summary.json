@@ -1,36 +1,31 @@
 {
- "generated": "2026-12-15T16:14:58+00:00",
- "run_date": "2026-12-15",
- "input_bytes": 7447,
- "attempts": [
-  {
-   "model": "gemini-3.6-flash",
-   "tokens": 7587,
-   "missing_fields": [],
-   "numbers_not_in_data": [],
-   "colour_words": []
-  }
- ],
- "model": "gemini-3.6-flash",
- "tokens": 7587,
- "source": "gemini",
- "note": null,
- "text": {
-  "states": "DRAM: Green for the next one to two quarters (flat to down); Green for quarters three and four (flat to down). NAND: Amber for the next one to two quarters (rising but moderating, or mixed); Green for quarters three and four (flat to down).",
-  "headline": "Memory price signals indicate flat to down trends across upcoming quarters",
-  "summary": "This week's reading across signal groups is driven by key individual indicators. Market tightness is led by DDR4 8Gb spot price and 512Gb TLC NAND wafer spot price, while Demand pull is driven by Hyperscaler capex growth. Capacity cycle is anchored by Chip-equipment makers' revenue growth, and Corroboration is led by Nanya revenue growth and Micron gross margin.",
-  "dram": "For DRAM, price signals for the next one to two quarters point to flat to down with 67% agreement among indicators. In quarters three and four, price signals also point to flat to down with 75% agreement.",
-  "nand": "For NAND, price indicators for the next one to two quarters point to rising but moderating, or mixed, though there is no agreement figure available. For quarters three and four, signals point to flat to down with 75% agreement.",
-  "likely_scenario": "Historical outcomes show what happened after similar past readings, not a promise. For DRAM in the next one to two quarters (15 quarters), the median price change was -17.6% with a middle half of -31.4% to 5.0%, where the 81% backtest hit rate outperformed the 77% naive hit rate. For DRAM in quarters three and four (15 quarters), the median change was 8.2% with a middle half of -15.3% to 21.9%. For NAND in the next one to two quarters (3 quarters), the median was -28.2% with a middle half of -31.3% to -1.9%, but the evidence is thin; its backtest hit rate reached 73% against 56% naive. For NAND in quarters three and four (9 quarters), the median change was 1.4% with a middle half of -28.2% to 25.6%, backed by a 65% hit rate versus 45% naive.",
-  "watch": [
-   "DDR4 8Gb spot price: 40.1 $ per chip (2026-12-15), key indicator driving DRAM market tightness",
-   "512Gb TLC NAND wafer spot price: 10.1 $ per 512Gb (2026-12-07), key indicator driving NAND market tightness",
-   "Hyperscaler capex growth: 93.5 % YoY (2026-09-30), key indicator driving demand pull"
+ "generated": "2026-12-16T06:29:29+00:00",
+ "run_date": "2026-12-16",
+ "input_bytes": 9380,
+ "source": "rules",
+ "note": "The evidence conflicts this week, so the note is written by fixed rules and no AI was used.",
+ "conflicts": {
+  "DRAM": [
+   "near: signal groups point in opposite directions",
+   "far: signal groups point in opposite directions"
   ],
-  "caveats": "The evidence is thin for NAND in the next one to two quarters because it relies on only 3 quarters of historical data. Furthermore, for DRAM in quarters three and four, the model's 52% backtest hit rate performs no better than the 52% naive baseline.",
-  "procurement": [
-   "DRAM, next one to two quarters: delay non-urgent buys, use spot, and avoid long-term price floors.",
-   "NAND, next one to two quarters: stagger purchases and hedge."
+  "NAND": [
+   "near: signal groups point in opposite directions",
+   "far: signal groups point in opposite directions"
   ]
+ },
+ "text": {
+  "states": "DRAM: Amber for the next one to two quarters (mixed signals; not validated); Green for quarters three and four (easing: flat to down; not validated). NAND: Amber for the next one to two quarters (mixed signals; not validated); Green for quarters three and four (easing: flat to down; not validated).",
+  "headline": "DRAM spot is cooling; near-term contract and allocation risk remains. NAND is showing earlier easing; confirm pass-through in client SSD quotes.",
+  "summary": "DRAM spot is cooling; near-term contract and allocation risk remains. DDR4 8Gb spot: -9.3% over 4 weeks and -11.9% over 13 weeks (cooling). Published forecast for 2027Q1: Conventional DRAM contract prices +3% to +8% (KitGuru (reporting TrendForce), 2026-11-28). NAND is showing earlier easing; confirm pass-through in client SSD quotes. 512Gb TLC wafer spot: -29.3% over 4 weeks and -51.4% over 13 weeks (cooling). Published forecast for 2027Q1: NAND Flash (all products) contract prices -5% to 0% (TrendForce, 2026-11-19).",
+  "dram": "DRAM spot is cooling; near-term contract and allocation risk remains. DDR4 8Gb spot: -9.3% over 4 weeks and -11.9% over 13 weeks (cooling). Published forecast for 2027Q1: Conventional DRAM contract prices +3% to +8% (KitGuru (reporting TrendForce), 2026-11-28).",
+  "nand": "NAND is showing earlier easing; confirm pass-through in client SSD quotes. 512Gb TLC wafer spot: -29.3% over 4 weeks and -51.4% over 13 weeks (cooling). Published forecast for 2027Q1: NAND Flash (all products) contract prices -5% to 0% (TrendForce, 2026-11-19).",
+  "likely_scenario": "DRAM, the next one to two quarters: after 5 realized past quarters in this state, contract prices moved a median of -6.6% (middle half -30.4% to +12.7%). Not validated: treat as a planning scenario. DRAM, quarters three and four: after 7 realized past quarters in this state, contract prices moved a median of +12.7% (middle half -2.5% to +30.5%). Not validated: treat as a planning scenario. NAND, the next one to two quarters: after 5 realized past quarters in this state, contract prices moved a median of -27.8% (middle half -28.2% to -13.4%). Not validated: treat as a planning scenario. NAND, quarters three and four: after 3 realized past quarters in this state, contract prices moved a median of +3.5% (middle half -1.4% to +5.8%). The evidence is thin. Not validated: treat as a planning scenario.",
+  "watch": [
+   "512Gb TLC NAND wafer spot price: $10.07 per 512Gb (2026-12-07)",
+   "DDR4 8Gb spot price: $40.14 per chip (2026-12-16)",
+   "Micron gross margin: 86.8% (FQ4 FY26, quarter to 3 Sep 2026, SEC filing 9 Oct 2026)"
+  ],
+  "caveats": "Not validated in the replay: DRAM the next one to two quarters; DRAM quarters three and four; NAND the next one to two quarters; NAND quarters three and four. All sources refreshed this week."
  }
 }

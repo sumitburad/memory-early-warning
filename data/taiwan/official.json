@@ -1,0 +1,16 @@
+{
+ "2408": {
+  "year": 2026,
+  "month": 11,
+  "revenue": 47328491000.0,
+  "yoy": 365.43136084648467,
+  "source_url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L"
+ },
+ "8299": {
+  "year": 2026,
+  "month": 11,
+  "revenue": 30215566000.0,
+  "yoy": 330.32394675504935,
+  "source_url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O"
+ }
+}
