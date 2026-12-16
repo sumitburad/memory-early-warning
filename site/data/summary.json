@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T06:31:38+00:00",
+ "generated": "2026-12-16T06:32:58+00:00",
  "run_date": "2026-12-16",
  "input_bytes": 9309,
  "source": "rules",
@@ -17,7 +17,7 @@
  "text": {
   "states": "DRAM: Amber for the next one to two quarters (mixed signals; not validated); Green for quarters three and four (easing: flat to down; not validated). NAND: Amber for the next one to two quarters (mixed signals; not validated); Green for quarters three and four (easing: flat to down; not validated).",
   "headline": "DRAM spot is cooling; near-term contract and allocation risk remains. NAND is showing earlier easing; confirm pass-through in client SSD quotes.",
-  "summary": "DRAM spot is cooling; near-term contract and allocation risk remains. DDR4 8Gb spot: -9.3% over 4 weeks and -11.9% over 13 weeks (cooling). Published forecast for 2027Q1: Conventional DRAM contract prices +3% to +8% (KitGuru (reporting TrendForce), 2026-11-28). NAND is showing earlier easing; confirm pass-through in client SSD quotes. 512Gb TLC wafer spot: -29.3% over 4 weeks and -51.4% over 13 weeks (cooling). Published forecast for 2027Q1: NAND Flash (all products) contract prices -5% to 0% (TrendForce, 2026-11-19).",
+  "summary": "For both DRAM and NAND, market tightness points down, confirmation points up, demand points up, capacity points down. Groups pointing in opposite directions make the readings mixed, so this note is written by fixed rules.",
   "dram": "DRAM spot is cooling; near-term contract and allocation risk remains. DDR4 8Gb spot: -9.3% over 4 weeks and -11.9% over 13 weeks (cooling). Published forecast for 2027Q1: Conventional DRAM contract prices +3% to +8% (KitGuru (reporting TrendForce), 2026-11-28).",
   "nand": "NAND is showing earlier easing; confirm pass-through in client SSD quotes. 512Gb TLC wafer spot: -29.3% over 4 weeks and -51.4% over 13 weeks (cooling). Published forecast for 2027Q1: NAND Flash (all products) contract prices -5% to 0% (TrendForce, 2026-11-19).",
   "likely_scenario": "DRAM, the next one to two quarters: after 5 realized past quarters in this state, contract prices moved a median of -6.6% (middle half -30.4% to +12.7%). Not validated: treat as a planning scenario. DRAM, quarters three and four: after 7 realized past quarters in this state, contract prices moved a median of +12.7% (middle half -2.5% to +30.5%). Not validated: treat as a planning scenario. NAND, the next one to two quarters: after 5 realized past quarters in this state, contract prices moved a median of -27.8% (middle half -28.2% to -13.4%). Not validated: treat as a planning scenario. NAND, quarters three and four: after 3 realized past quarters in this state, contract prices moved a median of +3.5% (middle half -1.4% to +5.8%). The evidence is thin. Not validated: treat as a planning scenario.",
