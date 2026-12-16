@@ -27,6 +27,28 @@
     <div class="plain" id="cards-plain"></div>
   </section>
 
+  <section id="pcview" class="panel">
+    <h2>What it means for a notebook</h2>
+    <p class="hint">Memory and storage cost per notebook at public prices: PC DRAM from TrendForce's SO-DIMM contract price, SSDs from its street price for value-grade TLC PCIe drives. A public benchmark, not anyone's quote; company mixes, quotes and allocations never enter this page.</p>
+    <div class="tablewrap"><table id="pcl"><thead><tr><th>Configuration</th><th>Spec</th><th class="n">DRAM</th><th class="n">SSD</th><th class="n">Total</th><th class="n">vs 3 months ago</th><th class="n">vs 12 months ago</th></tr></thead><tbody></tbody></table></div>
+    <p class="hint" id="pcl-asof"></p>
+    <div class="two">
+      <div><h4>Cost per notebook, monthly</h4><div class="chart"><canvas id="c-pc-cost" aria-label="Memory and storage cost per notebook"></canvas></div></div>
+      <div><h4>PC DRAM and client SSD prices</h4><div class="chart"><canvas id="c-pc-lines" aria-label="SO-DIMM contract and SSD street prices"></canvas></div></div>
+    </div>
+    <h3>Planning range for the next four quarters</h3>
+    <div class="tablewrap"><table id="pcp"><thead><tr><th>Configuration</th><th>Quarter</th><th class="n">Low (lower quarter)</th><th class="n">Middle</th><th class="n">High (upper quarter)</th><th class="n">Buffer over middle</th><th class="n">Past cases</th></tr></thead><tbody></tbody></table></div>
+    <p class="hint" id="pcl-note"></p>
+    <div class="plain" id="pcl-plain"></div>
+  </section>
+
+  <section id="alerts" class="panel">
+    <h2>Alerts this week</h2>
+    <p class="hint">The document's monitoring triggers, checked on public data every Monday.</p>
+    <ul class="alerts" id="alerts-list"></ul>
+    <p class="hint" id="alerts-note"></p>
+  </section>
+
   <section id="readings" class="panel">
     <h2>Three readings per product</h2>
     <p class="hint">Kept apart on purpose: a cooling price trend is not the same as cheap or available supply.</p>
@@ -59,7 +81,7 @@
 
   <section id="scorecard" class="panel">
     <h2>How each call is built</h2>
-    <p class="hint">Signals vote up, down or neutral; each group votes by majority; each horizon averages its groups' votes. Share prices, chip-equipment revenue and energy are shown for context and do not vote.</p>
+    <p class="hint">Signals vote up, down or neutral; each group votes by majority; each horizon averages its groups' votes. Tier 1 (market tightness, supplier inventory, AI demand) sets the direction, weighted as in the design note; Tier 2 (company revenue, margins and PC builds) is shown as a check beside the next 1–2 quarters; Tier 3 (capacity and new fabs) sizes and times a move and never votes.</p>
     <div id="sc"></div>
     <div class="plain" id="sc-plain"></div>
   </section>
@@ -78,7 +100,7 @@
 
   <section id="signals" class="panel">
     <h2>Signals</h2>
-    <p class="hint">Every signal in the framework, grouped by how far ahead it tends to lead contract prices. Each reading is compared with that signal's own last 8 readings: one clearly above or below them pushes costs up or eases them. Only signals with enough free history to test count toward the DRAM and NAND states; the rest are shown for context, with their source.</p>
+    <p class="hint">Every signal in the framework, grouped by the document's tiers. Price signals vote on a fixed band (for example spot up more than 5% on the previous quarter); slower signals compare their latest reading with their own last 8 quarters. Signals without a free feed are shown with their source and never counted.</p>
     <div class="chips" aria-label="Legend">
       <span class="chip up">▲ Pushes costs up</span><span class="chip down">▼ Eases costs</span><span class="chip flat">● Neutral</span>
       <span class="chip wait">◌ Not counted yet</span><span class="chip manual">✎ Context, entered by hand</span><span class="chip none">○ No free feed</span>
@@ -89,7 +111,7 @@
 
   <section class="panel">
     <h2>Spot prices, weekly</h2>
-    <p class="hint">Spot is the first public price to turn. DDR4 and DDR5 chips in dollars per chip; NAND as 512Gb TLC wafer, dollars per 512Gb.</p>
+    <p class="hint">Spot is the first public price to turn. DDR4 and DDR5 chips in dollars per chip; NAND as 512Gb TLC wafer, dollars per 512Gb. History before December 2026 comes from archived copies of DRAMeXchange's and TrendForce's public price pages (Internet Archive); each point links back to its capture in data/history/archive_prices.csv.</p>
     <div class="chart"><canvas id="c-spot" aria-label="Weekly spot prices"></canvas></div>
     <ul class="hint" id="spot-notes"></ul>
   </section>
@@ -120,6 +142,9 @@
     <div class="plain" id="acc-plain"></div>
     <div class="tablewrap"><table id="acc"><thead><tr><th>Product</th><th>Horizon</th><th>Status</th><th class="n">Model right</th><th class="n">Persistence right, same dates</th><th class="n">Spot-only rule</th><th class="n">Missed rises</th><th class="n">False alarms</th><th class="n">Tests (calls)</th></tr></thead><tbody></tbody></table></div>
     <p class="hint" id="acc-note"></p>
+    <h3>Weights and the confirmation check, tested</h3>
+    <p class="hint">The same replay with the document's weights (spot and spread 0.20, inventory 0.18, HBM 0.15, hyperscaler capex 0.12) instead of equal group weights, each with and without the confirmation check. Pooled over DRAM and NAND, realized windows only. The rules in use are marked.</p>
+    <div class="tablewrap"><table id="wt"><thead><tr><th>Rules</th><th class="n">DRAM, next 1–2 quarters</th><th class="n">DRAM, quarters 3–4</th><th class="n">NAND, next 1–2 quarters</th><th class="n">NAND, quarters 3–4</th><th class="n">All</th><th class="n">Persistence, same calls</th></tr></thead><tbody></tbody></table></div>
     <h3>What followed each state (realized windows)</h3>
     <div class="tablewrap"><table id="mx"><thead><tr><th>Product</th><th>Horizon</th><th>State</th><th class="n">Rose 3%+</th><th class="n">Flat</th><th class="n">Fell 3%+</th><th>After this state (median, middle half)</th></tr></thead><tbody></tbody></table></div>
     <h3>Turning points and warnings</h3>
@@ -133,11 +158,12 @@
   <section class="panel">
     <h2>Method</h2>
     <ol class="steps">
-      <li>Every Monday a GitHub Actions job fetches public data with plain Python: TrendForce spot and contract price boards, Micron and hyperscaler filings from the SEC, Taiwanese memory makers' monthly revenue (checked against the exchange's own release), share prices and Brent crude. No AI is used to collect, store, score or forecast.</li>
-      <li>Each signal gets a vote, up, down or neutral, from its latest reading against its own last eight readings. Revenue is scored on its 3-month average level, not on year-on-year growth, so slowing growth is not mistaken for falling sales.</li>
-      <li>Signals share a group by lead time and each group votes by majority, so one outlier cannot override the rest: market tightness (spot prices, DDR4 spot premium over the month's contract price, supplier inventory), demand (hyperscaler capex), capacity (Micron capex) and confirmation (memory makers' revenue and gross margin). Share prices, chip-equipment revenue and energy are context only until they show added predictive value.</li>
-      <li>Next one to two quarters = average of market tightness and confirmation. Quarters three and four = average of market tightness, demand and capacity. Above +0.4 is Red, below −0.1 Green, between Amber (mixed). With fewer than two groups holding current data there is no call. A change of colour shows only after two weekly runs agree.</li>
-      <li>Every past quarter end since 2016 is replayed with only the data published by then. A horizon is marked validated only when, on realized quarters, it beat the persistence rule on the same dates with at least eight calls.</li>
+      <li>Every Monday a GitHub Actions job fetches public data with plain Python: TrendForce spot and contract price boards, Micron, hyperscaler and PC maker filings from the SEC, Taiwanese memory makers' and notebook makers' monthly revenue (checked against the exchange's own release), share prices and Brent crude. Price history back to 2015 comes from archived copies of the same public price pages. A few public facts with no feed (hyperscaler capex guidance changes, HBM's share of DRAM wafers, new-fab dates) are entered by hand with their source. No AI is used to collect, store, score or forecast.</li>
+      <li>Price signals vote on fixed bands: spot momentum (last 13 weeks against the 13 before) up or down more than 5%; chips costing more than the module they go into (above 1.1x) or well below it (under 0.9x); spot more than 10% above or below the latest contract price. Slower signals vote by their latest reading against their own last 8 quarters (the document's look-back). Revenue is scored on its 3-month average level.</li>
+      <li>Signals share a group and each group votes by majority, so one outlier cannot override the rest. Tier 1: market tightness (spot momentum, chips against modules, spot against contract), supplier inventory (Micron inventory days) and AI demand (hyperscaler capex, guidance changes, HBM's share of DRAM wafers). Tier 2, confirmation: memory makers' revenue and margin, Compal's notebook revenue and PC makers' inventory days. Tier 3, capacity (Micron capex, equipment revenue, new fabs), sizes and times a move but never votes.</li>
+      <li>Next one to two quarters = weighted average of market tightness and supplier inventory; quarters three and four add AI demand. The weights are the design note's (spot and spread 0.20, inventory 0.18, HBM 0.15 plus hyperscaler capex 0.12): in the replay they beat equal weights, and holding a call at amber when confirmation disagreed made results worse, so confirmation is shown beside the call instead. Above +0.4 is Red, below −0.1 Green, between Amber (mixed). With fewer than two groups holding current data there is no call. A change of colour shows only after two weekly runs agree.</li>
+      <li>Every past quarter end since 2016 is replayed with only the data published by then, against TrendForce's published DRAM and NAND figures and against PC DRAM and client SSD prices measured from its own price prints. A horizon is marked validated only when, on realized quarters, it beat the persistence rule on the same dates with at least eight calls. The document's weights and the confirmation check are tested the same way, and the results are shown.</li>
+      <li>Alerts: each Monday the document's triggers are checked (spot premium widening two weeks running, chips above modules, NAND wafer spot down two months running, a confirmed colour change); a triggered one opens an issue in the GitHub repository.</li>
       <li>The buyer's decision gate is fixed rules. The note is fixed rules whenever the evidence conflicts; otherwise Google Gemini writes it from the aggregated numbers, and any reply with a number not in those figures, a colour name or buying advice is rejected.</li>
     </ol>
     <p class="hint">Direction and pressure, not point prices. Public data only; not investment advice and not the view of any company. Code and every stored data point: <a id="repo" href="https://github.com/sumitburad/memory-early-warning">github.com/sumitburad/memory-early-warning</a>.</p>

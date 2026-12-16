@@ -42,6 +42,7 @@ def compact(latest):
                 "replay_calls_realized": a["calls"], "replay_hit_rate_pct": a["hit_rate"],
                 "persistence_hit_rate_same_dates_pct": a["persistence_hit_rate"],
                 "missed_increases": a["missed_increases"], "false_alarms": a["false_alarms"],
+                "held_at_amber_by_confirmation": x.get("held"),
             }
         prods[p]["groups"] = {groups[g]: {"vote": v["vote"], **v["tally"]} for g, v in r["groups"].items()}
         rd = latest["readings"][p]
@@ -56,22 +57,38 @@ def compact(latest):
         inds.append({"name": i["name"], "products": i["products"], "counts_toward_score": scored,
                      "group": groups.get(i["group"], "context only"), "latest": i["latest"], "unit": i["unit"],
                      "as_of": i.get("as_of_label") or i["as_of"], "display": fmt_value(i["latest"], i["unit"]) if i["latest"] is not None else None,
-                     "z_vs_trailing_8": i["z"], "vote": i["vote"],
+                     "z_vs_trailing_8": i["z"], "vote": i["vote"], "rule": i.get("rule"), "band": i.get("band"),
                      "change_vs_4_readings_ago": round(hist[-1] - hist[-5], 2) if len(hist) >= 5 else None})
     names = {"dram_spot": "TrendForce DRAM price board", "dram_contract": "TrendForce DRAM contract board",
              "wafer_spot": "TrendForce NAND price board", "taiwan_2408": "Nanya monthly revenue",
              "taiwan_8299": "Phison monthly revenue", "official_2408": "Nanya revenue cross-check (TWSE)",
              "official_8299": "Phison revenue cross-check (TPEx)", "equity_MU": "Micron share price",
-             "equity_000660.KS": "SK hynix share price", "equity_^SOX": "chip share index", "equity_BZ=F": "Brent crude price"}
+             "equity_000660.KS": "SK hynix share price", "equity_^SOX": "chip share index", "equity_BZ=F": "Brent crude price",
+             "taiwan_2382": "Quanta monthly revenue", "taiwan_2324": "Compal monthly revenue", "taiwan_3231": "Wistron monthly revenue",
+             "taiwan_2356": "Inventec monthly revenue", "official_2382": "Quanta revenue cross-check (TWSE)",
+             "official_2324": "Compal revenue cross-check (TWSE)", "official_3231": "Wistron revenue cross-check (TWSE)",
+             "official_2356": "Inventec revenue cross-check (TWSE)"}
     raw = [k for k, v in latest.get("fetch", {}).items() if isinstance(v, dict) and not v.get("ok")]
     sec = [k[6:] for k in raw if k.startswith("edgar_")]
     failed = [names.get(k, k) for k in raw if not k.startswith("edgar_")] + (["SEC filings for " + ", ".join(sec)] if sec else [])
+    pcl = latest.get("pc") or {}
+    pc_cost = []
+    for c in pcl.get("configs", []):
+        if c.get("now"):
+            nxt = (c.get("plan") or [{}])[0]
+            pc_cost.append({"configuration": c["name"] + " (" + c["spec"] + ")", "memory_and_storage_usd": c["now"]["total"],
+                            "change_vs_12_months_pct": c.get("vs_12m"), "next_quarter_planning_middle_usd": nxt.get("mid"),
+                            "next_quarter_planning_high_usd": nxt.get("high")})
     return {"run_date": latest["run_date"], "products": prods, "indicators": inds,
+            "pc_cost_per_notebook_public_prices": pc_cost,
+            "alerts_this_week": [t["title"] for t in latest.get("triggers", []) if t.get("fired")],
             "state_changes_since_last_week": latest.get("changes", []),
             "data_this_pipeline_could_not_fetch_this_week": failed,
-            "method": "Each signal against its own last 8 readings; groups vote by majority; composite of group votes; "
-                      "Red above 0.4, Green below -0.1, Amber between (mixed); replayed at every quarter end since 2016 "
-                      "with data published by then, scored on realized quarters against the persistence rule."}
+            "method": "Price signals vote on fixed bands, slower signals against their own last 8 quarters; groups vote by "
+                      "majority; next 1-2 quarters from market tightness and supplier inventory, held at Amber when company "
+                      "revenue and margins point the other way; quarters 3-4 add AI demand; Red above 0.4, Green below -0.1, "
+                      "Amber between (mixed); replayed at every quarter end since 2016 with data published by then, scored "
+                      "on realized quarters against the persistence rule."}
 
 
 PROMPT = """You write the weekly note for a public memory-price early-warning dashboard read by PC and notebook procurement and finance teams.
@@ -85,6 +102,8 @@ Rules:
 - If validated_in_replay is false for a horizon, say the call for that horizon is not validated and treat it as a planning scenario.
 - Never advise buying, delaying, stockpiling or using spot. Do not restate the decision gate.
 - Keep price level, momentum and supply separate: cooling momentum is not cheap or available supply.
+- If held_at_amber_by_confirmation is set for a horizon, say the leading signals read one way but company revenue and margins point the other way, so that horizon shows mixed signals.
+- In summary, give the mainstream notebook's memory and storage cost from pc_cost_per_notebook_public_prices once, called a public-price benchmark, not a quote.
 - Do not say anything shifted or changed from earlier weeks unless state_changes_since_last_week in DATA shows it.
 - summary: two or three sentences on what drives this week's reading, by signal group.
 - dram and nand: two or three sentences each on price level, momentum and supply, and the published forecast.
@@ -177,8 +196,14 @@ def rules_text(latest, data):
         thin = " The evidence is thin." if l["n"] < 5 else ""
         return (f"{p}, {HZ[hz]}: after {l['n']} realized past quarters in this state, contract prices moved a median of "
                 f"{l['median']:+.1f}% (middle half {l['p25']:+.1f}% to {l['p75']:+.1f}%).{thin}{tag}")
-    watch = sorted([i for i in data["indicators"] if i["z_vs_trailing_8"] is not None and i["counts_toward_score"]],
-                   key=lambda i: -abs(i["z_vs_trailing_8"]))[:3]
+    def strength(i):
+        if i.get("rule") == "band" and i.get("band") and i["latest"] is not None:
+            lo, hi = i["band"]
+            v = i["latest"]
+            return (v - hi) / max(abs(hi), 1) if v >= hi else (lo - v) / max(abs(lo), 1) if v <= lo else 0
+        return abs(i["z_vs_trailing_8"] or 0)
+    watch = sorted([i for i in data["indicators"] if i["counts_toward_score"] and i["latest"] is not None and i["vote"]],
+                   key=lambda i: -strength(i))[:3]
     gaps = data["data_this_pipeline_could_not_fetch_this_week"]
     unvalidated = [f"{p} {HZ[hz]}" for p, r in latest["products"].items() for hz in ("near", "far") if r[hz]["state"] and not r[hz]["validated"]]
     cav = []

@@ -32,6 +32,11 @@
         c.append(el('div', 'small', 'Signal agreement: ' + r.confidence.toLowerCase() + (r.agreement != null ? ' (' + r.agreement + '% of voting signals point the same way)' : '') + ' · composite ' + sgn(r.composite, 2)));
         const l = r.likely || {};
         c.append(el('div', 'small', l.n ? ('History after this state (realized quarters only): median ' + sgn(l.median) + '%, middle half ' + sgn(l.p25) + '% to ' + sgn(l.p75) + '%, ' + l.n + ' cases' + (l.n < 5 ? ', thin' : '')) : 'No realized past quarters in this state.'));
+        if (r.held) c.append(el('div', 'small', 'Held at amber: the leading signals read ' + r.held.from.toLowerCase() + ', but company revenue and margins (confirmation) point ' + r.held.confirmation + '.'));
+        else if (hz === 'near' && (st === 'Red' || st === 'Green') && r.confirmation != null) {
+          const agrees = r.confirmation !== 0 && (r.confirmation > 0) === (st === 'Red');
+          c.append(el('div', 'small', r.confirmation === 0 ? 'Confirmation (company revenue and margins): neutral.' : agrees ? 'Confirmed by company revenue and margins.' : 'Not confirmed: company revenue and margins point the other way, as they often do near a turn.'));
+        }
         if (!r.validated) c.append(el('div', 'small', r.validation));
         if (r.pending) c.append(el('div', 'small', 'Pending change to ' + r.pending + ': needs one more weekly run to confirm.'));
         box.append(c);
@@ -44,7 +49,7 @@
       return p + ', ' + HZ[hz].toLowerCase() + ': ' + parts.join(', ') + ', so the box is ' + (r.state ? r.state.toLowerCase() + ' (' + MEANING[r.state] + ')' : 'grey (no call)') + '.';
     };
     plain('cards-plain', [
-      'Each box answers one question: over that period, are memory contract prices more likely to rise (red), fall or stay flat (green), or is the evidence mixed (amber)? The colour comes from counting how many signals point up and how many point down.',
+      'Each box answers one question: over that period, are memory contract prices more likely to rise (red), fall or stay flat (green), or is the evidence mixed (amber)? The colour comes from the leading signals: spot price momentum, chips against modules, spot against contract and supplier inventory for the next 1–2 quarters, plus AI demand for quarters 3–4. Company revenue and margins are shown as a check under the next 1–2 quarters\' box: ' + (latest.method.gate ? 'when they point the other way, the box stays amber.' : 'in the replay, holding a call back when they disagreed made the calls worse, because they turn after prices do, so they do not change the colour.'),
       '"Not validated" means that when these rules were replayed on past years, they did not beat the simplest possible guess, "next quarter will look like the last one". Treat those boxes as a scenario to plan for, not a forecast to act on.',
       'This week: ' + why('DRAM', 'near') + ' ' + why('NAND', 'near'),
     ]);
@@ -90,8 +95,10 @@
     const box = $('sc');
     box.replaceChildren();
     const names = latest.method.group_names;
-    const LEAD = { tightness: '3–6 months ahead', demand: '6–12 months ahead', capacity: '12–30 months ahead', corroboration: 'same quarter' };
-    const COUNTS = { tightness: 'both horizons', demand: 'quarters 3–4', capacity: 'quarters 3–4', corroboration: 'next 1–2 quarters' };
+    const LEAD = { tightness: 'Tier 1 · 3–6 months ahead', inventory: 'Tier 1 · 3–6 months ahead', demand: 'Tier 1 · 6–12 months ahead', corroboration: 'Tier 2 · same quarter' };
+    const COUNTS = { tightness: 'both horizons', inventory: 'both horizons', demand: 'quarters 3–4',
+      corroboration: latest.method.gate ? 'confirms: can hold the next 1–2 quarters at amber' : 'a check shown beside the next 1–2 quarters; does not change the colour' };
+    const wts = latest.method.weighting === 'document' ? latest.method.doc_weights : null;
     const sentences = [];
     for (const p of ['DRAM', 'NAND']) {
       const pr = latest.products[p];
@@ -123,18 +130,20 @@
       for (const hz of ['near', 'far']) {
         const r = pr[hz];
         const vs = r.groups_used.map((g) => pr.groups[g].vote).filter((x) => x != null);
-        const line = HZ[hz] + ': average of ' + r.groups_used.map((g) => names[g] + ' ' + (pr.groups[g].vote == null ? 'n/a' : sgn(pr.groups[g].vote, 0))).join(', ')
-          + ' = ' + sgn(r.composite, 2) + ' → ' + (r.state ? r.state + ' (' + MEANING[r.state] + ')' : 'no call') + (r.validated ? '' : ' · not validated');
+        const line = HZ[hz] + ': ' + (wts ? 'weighted ' : '') + 'average of ' + r.groups_used.map((g) => names[g] + (wts ? ' (weight ' + wts[g][p] + ')' : '') + ' ' + (pr.groups[g].vote == null ? 'n/a' : sgn(pr.groups[g].vote, 0))).join(', ')
+          + ' = ' + sgn(r.composite, 2) + ' → ' + (r.held ? r.held.from + ', held at Amber by confirmation (' + r.held.confirmation + ')' : r.state ? r.state + ' (' + MEANING[r.state] + ')' : 'no call') + (r.validated ? '' : ' · not validated');
         box.append(el('p', 'formula', line));
         const up = vs.filter((x) => x > 0).length, dn = vs.filter((x) => x < 0).length;
         sentences.push(p + ', ' + HZ[hz].toLowerCase() + ': ' + up + ' of the ' + r.groups_used.length + ' groups point up and ' + dn + ' point down, so the average is ' + sgn(r.composite, 2) + ' and the box is ' + (r.state ? r.state.toLowerCase() : 'grey') + '.');
       }
-      const ctx = latest.indicators.filter((x) => !(x.group in names) && x.products.includes(p)).map((x) => x.name);
+      const cap = latest.indicators.filter((x) => x.group === 'capacity' && x.products.includes(p)).map((x) => x.name);
+      if (cap.length) box.append(el('p', 'subl', 'Tier 3, sizes and times a move but never votes: ' + cap.join(', ') + ', and the new-fab timelines.'));
+      const ctx = latest.indicators.filter((x) => !(x.group in names) && x.group !== 'capacity' && x.products.includes(p)).map((x) => x.name);
       if (ctx.length) box.append(el('p', 'subl', 'Shown for context, not counted: ' + ctx.join(', ') + '.'));
     }
     plain('sc-plain', [
-      'Think of it as a vote. Each signal compares its latest reading with its own recent past and votes up (costs likely to rise), down (likely to ease) or neutral. Signals that tend to move together sit in one group, and each group casts one vote, the side most of its signals took, so a single odd reading cannot swing the result.',
-      'For each period we average the group votes: +1 means every group points up, −1 every group points down, 0 means they cancel out. Above +0.4 is red, below −0.1 green, and anything between amber.',
+      'Think of it as a vote. Price signals vote on a fixed band: spot up more than 5% on the quarter before is an up vote, down more than 5% a down vote; chips costing more than the module they go into is an up vote. Slower signals compare their latest reading with their own last 8 quarters. Signals that move together sit in one group, and each group casts one vote, the side most of its signals took, so a single odd reading cannot swing the result.',
+      'For each period we average the group votes: +1 means every group points up, −1 every group points down, 0 means they cancel out. Above +0.4 is red, below −0.1 green, and anything between amber. ' + (latest.method.weighting === 'document' ? 'The groups are weighted as in the design note (market tightness 0.20, supplier inventory 0.18, AI demand 0.27 for DRAM and 0.12 for NAND), because that did best when the rules were replayed on past years. ' : '') + (latest.method.gate ? 'For the next 1–2 quarters, company revenue and margins then act as a check: if they point the other way, the box stays amber.' : 'Company revenue and margins are shown as a check but do not change the colour.'),
       ...sentences,
     ]);
   }
@@ -197,9 +206,10 @@
     const tb = document.querySelector('#acc tbody');
     tb.replaceChildren();
     const sent = [];
-    for (const p of ['DRAM', 'NAND']) {
+    for (const p of Object.keys(bt)) {
       for (const hz of ['near', 'far']) {
         const b = bt[p][hz], a = b.actual;
+        if ((p === 'PC DRAM' || p === 'Client SSD') && !a.windows) continue;
         const tr = el('tr');
         const st = el('td');
         st.append(el('span', 'chip ' + (b.validated ? 'down' : 'wait'), b.validated ? 'Validated' : 'Not validated'));
@@ -212,14 +222,14 @@
           el('td', 'n', a.windows + ' (' + a.calls + ')'));
         tb.append(tr);
         const right = a.hit_rate == null ? 0 : Math.round(a.hit_rate * a.calls / 100);
-        sent.push(p + ', ' + HZ[hz].toLowerCase() + ': on past quarters whose outcome is known, the rules made ' + a.calls + ' calls and were right ' + right + (right === 1 ? ' time' : ' times')
+        if (p === 'DRAM' || p === 'NAND') sent.push(p + ', ' + HZ[hz].toLowerCase() + ': on past quarters whose outcome is known, the rules made ' + a.calls + ' calls and were right ' + right + (right === 1 ? ' time' : ' times')
           + (a.hit_rate != null ? ' (' + a.hit_rate + '%)' : '') + '. On the same dates, assuming "the next quarters look like the last one" was right '
           + (a.persistence_hit_rate == null ? 'an unknown share' : a.persistence_hit_rate + '%') + ' of the time. The rules missed ' + a.missed_increases + ' price rise' + (a.missed_increases === 1 ? '' : 's') + ' of 3% or more and raised ' + a.false_alarms + ' false alarm' + (a.false_alarms === 1 ? '' : 's') + '. ' + (b.validated ? 'That beats the simple rule, so the horizon is validated.' : 'That does not beat the simple rule, so the horizon is not validated.'));
       }
     }
     const ap = (p, hz) => bt[p][hz].all_published;
     $('acc-note').textContent = 'Including quarters where TrendForce only ever published a forecast, the hit rates would be DRAM ' + ap('DRAM', 'near').hit_rate + '% and ' + ap('DRAM', 'far').hit_rate + '%, NAND ' + ap('NAND', 'near').hit_rate + '% and ' + ap('NAND', 'far').hit_rate
-      + '% (next 1–2 quarters and quarters 3–4). Neighbouring windows share a quarter, so there are about half as many independent tests as windows. The two-week confirmation rule needs weekly data, which only starts in October 2025, so it is not tested here. Spot prices, the inputs that move today\'s calls most, only start in October 2025, so the replay mostly tests the slower signals.';
+      + '% (next 1–2 quarters and quarters 3–4). Neighbouring windows share a quarter, so there are about half as many independent tests as windows. Spot prices come from archived copies of TrendForce\'s public price pages from 2015; module spot (for the chips-versus-module signal) starts in 2022 and contract prints are sparse before 2025. PC DRAM and client SSD rows are measured from TrendForce\'s own price prints, which reach back only to 2025, so they have few tests so far. The two-week colour confirmation is not part of the replay.';
     plain('acc-plain', [
       'We went back to the end of every quarter since 2016, ran the same rules using only the data that had been published by that day, and checked what contract prices actually did next. It is like grading a weather forecast against the weather that followed.',
       'A "call" is a red box (prices will rise 3% or more) or a green box (they will not). Amber makes no call. We compare the hit rate with a simple rule anyone could use: "the next quarters will look like the last one". A horizon is marked validated only if it beat that rule, on at least eight calls.',
@@ -227,7 +237,7 @@
     ]);
     const mx = document.querySelector('#mx tbody');
     mx.replaceChildren();
-    for (const p of ['DRAM', 'NAND']) {
+    for (const p of Object.keys(bt)) {
       for (const hz of ['near', 'far']) {
         const m = bt[p][hz].actual.matrix;
         for (const st of ['Red', 'Amber', 'Green', 'No call']) {
@@ -453,6 +463,89 @@
     });
   }
 
+
+  function weightsTest() {
+    const box = $('wt');
+    if (!box || !latest.weights_test) return;
+    const tb = box.querySelector('tbody');
+    tb.replaceChildren();
+    const NAME = { equal_gate: 'Equal group weights, with confirmation check', document_gate: "Document's weights, with confirmation check",
+      equal_nogate: 'Equal group weights, no confirmation check', document_nogate: "Document's weights, no confirmation check" };
+    for (const [k, w] of Object.entries(latest.weights_test)) {
+      const tr = el('tr', w.in_use ? 'inuse' : null);
+      tr.append(el('td', 'nm', (NAME[k] || k) + (w.in_use ? ' (in use)' : '')));
+      for (const key of ['DRAM near', 'DRAM far', 'NAND near', 'NAND far']) {
+        const r = w.rows[key];
+        tr.append(el('td', 'n', r.hit_rate == null ? '—' : r.hit_rate + '% (' + r.hits + ' of ' + r.calls + ')'));
+      }
+      tr.append(el('td', 'n', w.hit_rate == null ? '—' : w.hit_rate + '% (' + w.hits + ' of ' + w.calls + ')'));
+      tr.append(el('td', 'n', w.persistence_hits + ' of ' + w.calls));
+      tb.append(tr);
+    }
+  }
+
+  const pcCharts = {};
+  function pcLayer() {
+    const P = latest.pc;
+    if (!P) return;
+    const tb = document.querySelector('#pcl tbody');
+    tb.replaceChildren();
+    for (const c of P.configs) {
+      const tr = el('tr');
+      const n = c.now;
+      tr.append(el('td', 'nm', c.name), el('td', null, c.spec),
+        el('td', 'n', n ? money(n.dram) : '—'), el('td', 'n', n ? money(n.ssd) : '—'), el('td', 'n', n ? money(n.total) : '—'),
+        el('td', 'n', c.vs_3m == null ? '—' : sgn(c.vs_3m) + '%'), el('td', 'n', c.vs_12m == null ? '—' : sgn(c.vs_12m) + '%'));
+      tb.append(tr);
+    }
+    const n0 = P.configs[0] && P.configs[0].now;
+    $('pcl-asof').textContent = n0 ? 'PC DRAM at ' + money(n0.dram_per_gb) + ' per GB (' + n0.dram_item + ' contract, ' + n0.dram_as_of + ' print); SSDs at the ' + n0.ssd_as_of + ' street-price update.' : '';
+    const pt = document.querySelector('#pcp tbody');
+    pt.replaceChildren();
+    for (const c of P.configs) {
+      for (const r of c.plan) {
+        const tr = el('tr');
+        tr.append(el('td', 'nm', c.name), el('td', null, r.quarter || ('+' + r.h + 'Q')), el('td', 'n', money(r.low)), el('td', 'n', money(r.mid)), el('td', 'n', money(r.high)),
+          el('td', 'n', r.buffer_pct == null ? '—' : '+' + r.buffer_pct + '%'), el('td', 'n', r.n));
+        pt.append(tr);
+      }
+    }
+    $('pcl-note').textContent = P.note;
+    const COLS = ['#2f6fdb', '#1a9e77', '#d0612c', '#7a5bd6'];
+    const ds = P.configs.map((c, i) => ({ label: c.name + ' (' + c.spec + ')', data: c.history.map((h) => ({ x: h[0], y: h[1] })), borderColor: COLS[i], backgroundColor: COLS[i], pointRadius: 2, tension: 0.2 }));
+    const labels = [...new Set(P.configs.flatMap((c) => c.history.map((h) => h[0])))].sort();
+    if (pcCharts.cost) pcCharts.cost.destroy();
+    if (labels.length) pcCharts.cost = new Chart($('c-pc-cost'), { type: 'line', data: { datasets: ds },
+      options: { maintainAspectRatio: false, scales: { x: { type: 'category', labels, ticks: { maxTicksLimit: 10 } }, y: { title: { display: true, text: '$ per notebook (memory + storage)' } } } } });
+    const ls = P.lines.filter((l) => l.points.length).map((l, i) => ({ label: l.name, data: l.points.map((q) => ({ x: q[0], y: q[1] })), borderColor: COLS[i], backgroundColor: COLS[i], pointRadius: 2, tension: 0.2 }));
+    const ll = [...new Set(P.lines.flatMap((l) => l.points.map((q) => q[0])))].sort();
+    if (pcCharts.lines) pcCharts.lines.destroy();
+    if (ll.length) pcCharts.lines = new Chart($('c-pc-lines'), { type: 'line', data: { datasets: ls },
+      options: { maintainAspectRatio: false, scales: { x: { type: 'category', labels: ll, ticks: { maxTicksLimit: 10 } }, y: { title: { display: true, text: '$ per module or drive' } } } } });
+    const m = P.configs[0];
+    plain('pcl-plain', [
+      'What the memory and storage in a notebook cost at public prices today, and what to budget for the next four quarters.',
+      m && m.now ? 'A mainstream notebook (16GB DDR5 + 512GB SSD) carries about ' + money(m.now.total) + ' of memory and storage at these prices' + (m.vs_12m != null ? ', ' + sgn(m.vs_12m) + '% on a year ago' : '') + '.' : '',
+      'The planning range is not a forecast of your price. It takes what contract prices did after past quarters that looked like this one and applies the middle half of those outcomes to today\'s cost. The buffer column is how much to hold above the middle case to cover the high end of that range.',
+    ].filter(Boolean));
+  }
+
+  function alerts() {
+    const ul = $('alerts-list');
+    if (!ul) return;
+    ul.replaceChildren();
+    const tr = latest.triggers || [];
+    for (const t of tr) {
+      const li = el('li', t.fired ? 'fired' : 'quiet');
+      li.append(el('span', 'chip ' + (t.fired ? 'up' : 'flat'), t.fired ? 'Triggered' : 'Quiet'), document.createTextNode(' ' + t.title + '. '));
+      if (t.lines && t.lines.length) li.append(el('span', 'subl', t.lines.join(' · ')));
+      ul.append(li);
+    }
+    const a = latest.alerts || {};
+    $('alerts-note').textContent = (tr.some((t) => t.fired) ? 'Each triggered alert is opened as an issue in the GitHub repository, which notifies whoever watches it. ' : '')
+      + 'Checked every Monday from public data; no AI is involved in the triggers.' + (a.error ? ' Last attempt to open issues failed: ' + a.error : '');
+  }
+
   function plainSwitch() {
     const b = $('plain-toggle');
     let on = true;
@@ -490,6 +583,9 @@
       fetchTable();
       charts();
       outlook();
+      weightsTest();
+      pcLayer();
+      alerts();
       $('foot').textContent = 'Generated ' + l.generated + '. Public data only; not investment advice and not the view of any company.';
     } catch (e) {
       $('meta').textContent = 'The data could not be loaded: ' + e;

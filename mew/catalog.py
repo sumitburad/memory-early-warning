@@ -8,12 +8,17 @@ import datetime as dt
 
 # Sections follow the framework's lead times. "group" is the model group whose vote the section feeds.
 SECTIONS = [
-    {"key": "capacity", "title": "Capacity", "lead": "12–30 months ahead", "counts": "quarters 3–4"},
-    {"key": "demand", "title": "Demand and input costs", "lead": "6–12 months ahead", "counts": "quarters 3–4"},
-    {"key": "tightness", "title": "Market tightness", "lead": "3–6 months ahead", "counts": "both horizons"},
-    {"key": "policy", "title": "Policy", "lead": "any time", "counts": None},
-    {"key": "corroboration", "title": "Confirmation", "lead": "same quarter", "counts": "the next 1–2 quarters"},
-    {"key": "outcome", "title": "Outcome", "lead": "what the signals try to anticipate", "counts": None},
+    {"key": "tightness", "title": "Market tightness", "lead": "3–6 months ahead", "counts": "both horizons",
+     "tier": "Tier 1: direction"},
+    {"key": "inventory", "title": "Supplier inventory", "lead": "3–6 months ahead", "counts": "both horizons",
+     "tier": "Tier 1: direction"},
+    {"key": "demand", "title": "AI demand", "lead": "6–12 months ahead", "counts": "quarters 3–4", "tier": "Tier 1: direction"},
+    {"key": "corroboration", "title": "Confirmation and PC turn detectors", "lead": "same quarter",
+     "counts": "a check beside the next 1–2 quarters", "tier": "Tier 2: confirms"},
+    {"key": "capacity", "title": "Capacity", "lead": "12–30 months ahead", "counts": None,
+     "tier": "Tier 3: size and timing, never direction"},
+    {"key": "policy", "title": "Policy", "lead": "any time", "counts": None, "tier": "Context"},
+    {"key": "outcome", "title": "Outcome", "lead": "what the signals try to anticipate", "counts": None, "tier": "Outcome"},
 ]
 
 TF_PRESS = ("TrendForce press center", "https://www.trendforce.com/presscenter/news")
@@ -23,6 +28,49 @@ DIGITIMES = ("DigiTimes", "https://www.digitimes.com/")
 # Framework fields for the live indicators: framework row, component, type, lead, reliability, false-signal risk,
 # what is measured here, and what a reading above (up) or below (down) its recent range tends to do.
 META = {
+    "mom_ddr4": dict(framework="Spot price momentum", component="DRAM", type="Leading", lead="1–2 quarters",
+                     reliability="High", risk="Thin and volatile; can whipsaw",
+                     measure="TrendForce DDR4 8Gb (1Gx8) spot: average of the last 13 weeks against the 13 weeks before",
+                     up="has led contract prices up by 1–2 quarters", down="has led contract prices down by 1–2 quarters"),
+    "mom_ddr5": dict(framework="Spot price momentum", component="DRAM", type="Leading", lead="1–2 quarters",
+                     reliability="High", risk="Short history (DDR5 spot from 2024)",
+                     measure="TrendForce DDR5 16Gb (2Gx8) 4800/5600 spot: last 13 weeks against the 13 before",
+                     up="has led contract prices up by 1–2 quarters", down="has led contract prices down by 1–2 quarters"),
+    "inv_ddr5": dict(framework="Spot-to-contract spread / inversion", component="DRAM", type="Leading", lead="1–3 quarters",
+                     reliability="High", risk="Module and chip spot trade in different channels",
+                     measure="8 x DDR5 16Gb chip spot over the DDR5 16GB UDIMM module spot; above 1.0 the chips cost more than the module",
+                     up="means chips are scarcer than modules, an early sign of higher contract prices",
+                     down="means chips are cheap against modules, a sign of easing"),
+    "inv_ddr4": dict(framework="Spot-to-contract spread / inversion", component="DRAM", type="Leading", lead="1–3 quarters",
+                     reliability="Med-High", risk="DDR4 is in end-of-life; its squeeze can run ahead of the market",
+                     measure="8 x DDR4 chip spot over the DDR4 module spot (8GB UDIMM with 8Gb chips, later 16GB UDIMM with 16Gb chips)",
+                     up="means chips are scarcer than modules, an early sign of higher contract prices",
+                     down="means chips are cheap against modules, a sign of easing"),
+    "mom_wafer": dict(framework="Spot price momentum", component="NAND", type="Leading", lead="1–2 quarters",
+                      reliability="High", risk="Thin and volatile; can whipsaw",
+                      measure="NAND wafer spot (512Gb TLC; earlier 256Gb TLC, before 2020 64Gb MLC chips): last 13 weeks against the 13 before",
+                      up="has led NAND contract prices up by 1–2 quarters", down="has led NAND contract prices down by 1–2 quarters"),
+    "capex_guide": dict(framework="Hyperscaler capex guidance", component="All", type="Leading", lead="6–12 months",
+                        reliability="Med-High", risk="Cost-driven raises (memory prices themselves) inflate it",
+                        measure="Raises minus cuts to full-year capex guidance by Microsoft, Alphabet, Amazon and Meta over the last 6 months, entered by hand from public reports",
+                        up="adds memory demand over the next 6–12 months", down="means less new memory demand over the next 6–12 months"),
+    "hbm_shift": dict(framework="HBM allocation", component="DRAM", type="Leading", lead="6–12 months",
+                      reliability="High", risk="Estimates, revised often",
+                      measure="Expected rise in HBM's share of DRAM wafers over the next year, percentage points, from public estimates (entered by hand)",
+                      up="moves wafers away from standard DRAM (an HBM bit takes about three times the wafer area), lifting DDR5 and PC DRAM prices",
+                      down="frees wafers for standard DRAM"),
+    "odm_nb": dict(framework="PC shipments / channel", component="PC", type="Coincident", lead="same quarter",
+                   reliability="Med", risk="Pull-forward ahead of price rises; some server work",
+                   measure="Compal Electronics monthly revenue (mostly notebooks built for PC brands), 3-month average",
+                   up="confirms PC builds, and memory buying, are holding up", down="suggests PC builds and memory buying are slowing"),
+    "pc_dio": dict(framework="PC shipments / channel inventory", component="PC", type="Coincident", lead="0–1 quarter",
+                   reliability="Med", risk="Pull-forward stockpiling ahead of price rises; HP includes printers, Dell servers",
+                   measure="HP Inc. and Dell inventory days (inventory over cost of sales x 91), average of the two, from their filings",
+                   up="means PC makers hold more stock, so they buy less memory ahead",
+                   down="means lean PC inventories, so buying continues"),
+    "odm_srv": dict(framework="PC shipments / channel (context)", component="PC + servers", type="Coincident", lead="same quarter",
+                    reliability="Low-Med", risk="Mostly AI servers now", measure="Quanta, Wistron and Inventec combined monthly revenue, 3-month average",
+                    up="shows system builds (largely AI servers) rising", down="shows system builds slowing"),
     "spot_ddr5": dict(framework="Spot price", component="DRAM", type="Leading", lead="3–6 months", reliability="High",
                       risk="Thin and volatile; can whipsaw", measure="TrendForce DDR5 16Gb (2Gx8) 4800/5600 session average",
                       up="tends to pull contract prices up within 3–6 months",
@@ -37,9 +85,9 @@ META = {
                        down="tends to pull NAND contract prices down within 3–6 months"),
     "spread_ddr4": dict(framework="Spot-to-contract spread", component="DRAM", type="Leading", lead="3–6 months",
                         reliability="High", risk="Rare; small sample",
-                        measure="DDR4 8Gb spot near each month-end contract print, over that contract price",
+                        measure="DDR4 8Gb spot near each contract print, over that contract price (contract from the live board and archived copies)",
                         up="tends to lift contract prices within 3–6 months",
-                        down="leaves contract prices less room to rise"),
+                        down="tends to pull contract prices down within 3–6 months"),
     "mu_dio": dict(framework="Supplier inventory weeks", component="DRAM + NAND", type="Leading", lead="3–6 months",
                    reliability="High", risk="Disclosure lag",
                    measure="Proxy: Micron inventory days (all inventory, including work in progress), from its filings",
@@ -47,7 +95,7 @@ META = {
                    down="tends to firm prices within 3–6 months"),
     "hyper_capex": dict(framework="Hyperscaler capex", component="All", type="Leading", lead="6–12 months",
                         reliability="Med-High", risk="Cost-driven vs demand-driven raises",
-                        measure="Microsoft, Alphabet, Amazon, Meta and Oracle capex, trailing four quarters vs a year earlier (reported, not guidance)",
+                        measure="Microsoft, Alphabet, Amazon, Meta and Oracle capex per quarter, $bn, as reported; scored on its level against the last 8 quarters",
                         up="adds memory demand over the next 6–12 months",
                         down="means less new memory demand over the next 6–12 months"),
     "mu_capex": dict(framework="Memory supplier capex and bit supply", component="DRAM + NAND", type="Leading",
@@ -105,10 +153,6 @@ PLACEHOLDERS = [
     dict(id="bit_supply", section="capacity", name="Memory bit-supply growth", component="DRAM + NAND", type="Leading",
          lead="12–18 months", frequency="quarterly", reliability="Med-High", risk="Node migration dilutes added capacity",
          status="paid data (TrendForce)", rule="Slower bit-supply growth tightens supply later and lifts prices.", sources=[TF_PRESS]),
-    dict(id="hbm_share", section="demand", name="HBM bit share / allocation", component="DRAM", type="Leading", lead="6–12 months",
-         frequency="quarterly", reliability="High", risk="HBM yield swings", status="paid data (TrendForce, TechInsights)",
-         rule="More wafers moved to HBM leave less for standard DRAM (an HBM bit takes about three times the wafer area), lifting DDR5 prices.",
-         sources=[TF_PRESS, ("TechInsights", "https://www.techinsights.com/")]),
     dict(id="foundry_price", section="demand", name="Foundry price guidance", component="CPU / GPU / wafers", type="Leading",
          lead="6–12 months", frequency="event", reliability="High", risk="Customer- and volume-specific",
          status="event-based (earnings calls and trade press)", rule="Higher foundry prices raise CPU and GPU costs.", sources=[TSMC_IR, DIGITIMES]),
@@ -126,7 +170,7 @@ PLACEHOLDERS = [
     dict(id="fab_utilization", section="tightness", name="Fab utilization (advanced and 8-inch)", component="CPU / wafers", type="Leading",
          lead="3–6 months", frequency="quarterly", reliability="High", risk="Mix-dependent", status="paid data (TrendForce); partly in earnings calls",
          rule="Utilization above 85–90% points to price increases.", sources=[TF_PRESS, TSMC_IR]),
-    dict(id="pc_shipments", section="tightness", name="PC shipments / channel inventory", component="CPU / SoC", type="Leading",
+    dict(id="pc_shipments", section="corroboration", name="PC shipments / channel inventory", component="CPU / SoC", type="Leading",
          lead="3–6 months", frequency="quarterly", reliability="Med", risk="Pull-in distortion", status="paid data; free quarterly headlines only",
          rule="Pulled-forward PC shipments (channel stocking) tend to be followed by weaker demand later.",
          sources=[("IDC", "https://www.idc.com/"), ("Gartner newsroom", "https://www.gartner.com/en/newsroom")]),
@@ -138,12 +182,14 @@ PLACEHOLDERS = [
 
 # Row order inside each section, following the framework table. "outcome_DRAM"/"outcome_NAND" are the contract prints.
 ORDER = {
+    "tightness": ["mom_ddr5", "mom_ddr4", "inv_ddr5", "inv_ddr4", "spread_ddr4", "mom_wafer", "spread_nand",
+                  "spot_ddr5", "spot_ddr4", "spot_wafer", "fab_utilization"],
+    "inventory": ["mu_dio"],
+    "demand": ["hbm_shift", "hyper_capex", "capex_guide", "foundry_price", "cowos", "abf_lead_times", "energy"],
+    "corroboration": ["nanya_rev", "phison_rev", "mu_gm", "odm_nb", "pc_dio", "pc_shipments", "odm_srv", "eq_mu", "eq_skh"],
     "capacity": ["new_fabs", "wwsems_billings", "equip_rev", "sme_book_to_bill", "mu_capex", "bit_supply"],
-    "demand": ["hbm_share", "hyper_capex", "foundry_price", "cowos", "abf_lead_times", "energy"],
-    "tightness": ["spot_ddr5", "spot_ddr4", "spot_wafer", "spread_ddr4", "spread_nand", "mu_dio", "fab_utilization", "pc_shipments"],
     "policy": ["trade_policy"],
-    "corroboration": ["nanya_rev", "phison_rev", "mu_gm", "eq_mu", "eq_skh"],
-    "outcome": ["outcome_DRAM", "outcome_NAND"],
+    "outcome": ["outcome_DRAM", "outcome_PC DRAM", "outcome_NAND", "outcome_Client SSD"],
 }
 
 # Shown in the reply, not on the public page: company-internal measures stay off it.
@@ -156,6 +202,14 @@ def fmt_value(v, unit):
         return "—"
     if unit == "$ per chip":
         return f"${v:,.2f} per chip"
+    if unit == "x":
+        return f"{v:.2f}x"
+    if unit == "pts":
+        return f"{v:+.0f} pts"
+    if unit == "net raises":
+        return f"{v:+.0f} net"
+    if unit in ("$ per module", "$ per drive"):
+        return f"${v:,.2f}"
     if unit == "$ per 512Gb":
         return f"${v:,.2f} per 512Gb"
     if unit == "$ per barrel":
@@ -191,8 +245,10 @@ def fmt_date(d, frequency):
 def change_words(latest, previous, unit):
     if latest is None or previous is None:
         return "First reading"
-    if unit in ("%", "% YoY", "% QoQ"):
+    if unit in ("%", "% YoY", "% QoQ", "pts", "net raises", "x"):
         diff = latest - previous
+        if unit == "x":
+            return "Unchanged" if round(diff, 2) == 0 else f"{'Up' if diff > 0 else 'Down'} {abs(diff):.2f}x"
         return "Unchanged" if round(diff, 1) == 0 else f"{'Up' if diff > 0 else 'Down'} {abs(diff):.1f} pts"
     if unit == "days":
         diff = latest - previous
@@ -207,11 +263,11 @@ def position_words(z):
     if z is None:
         return None
     if z >= 1.5:
-        return "far above its last 8 readings"
+        return "far above its last 8 quarters"
     if z >= 0.5:
-        return "above its last 8 readings"
+        return "above its last 8 quarters"
     if z > -0.5:
-        return "within the range of its last 8 readings"
+        return "within the range of its last 8 quarters"
     if z > -1.5:
-        return "below its last 8 readings"
-    return "far below its last 8 readings"
+        return "below its last 8 quarters"
+    return "far below its last 8 quarters"

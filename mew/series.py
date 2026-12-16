@@ -8,6 +8,7 @@ History comes from three places, merged by date (later sources win on the same d
 """
 import datetime as dt
 import functools
+import json
 import re
 import statistics as st
 
@@ -30,20 +31,20 @@ def pdate(s):
 
 
 # Which items make up each price series. A series can chain several items over time (the mainstream speed grade
-# changed: DDR4 2133 -> 2400 -> 2666 -> 3200); "rank" breaks ties when two are listed on the same day.
+# changed: DDR4 2133 -> 2400 -> 2666 -> 3200), so items are matched loosely; eTT (untested) grades are left out.
 SERIES = {
     "ddr4_8gb_spot": dict(kind="chip_spot", label="DDR4 8Gb chip spot", unit="$ per chip",
-                          match=r"^DDR4 8Gb \(?1Gx8\)? ?(2133|2400|2666|3200)", rank=r"(3200|2666|2400|2133)"),
+                          match=r"^DDR4 8Gb? ?\(?1G[x*]8\)?(?!.*eTT)"),
     "ddr5_16gb_spot": dict(kind="chip_spot", label="DDR5 16Gb chip spot", unit="$ per chip",
-                           match=r"^DDR5 16Gb? \(2Gx8\) 4800/5600"),
+                           match=r"^DDR5 16Gb? ?\(?2G[x*]8\)? ?4800"),
     "ddr4_16gb_spot": dict(kind="chip_spot", label="DDR4 16Gb chip spot", unit="$ per chip",
-                           match=r"^DDR4 16Gb \(2Gx8\) (2666|3200)", rank=r"(3200|2666)"),
+                           match=r"^DDR4 16Gb? ?\(?2G[x*]8\)?(?!.*eTT)"),
     "ddr3_4gb_spot": dict(kind="chip_spot", label="DDR3 4Gb chip spot", unit="$ per chip",
-                          match=r"^DDR3 4Gb 512Mx8 1600/1866"),
+                          match=r"^DDR3 4Gb 512Mx8 1[36]"),
     "ddr4_8gb_contract": dict(kind="contract", label="DDR4 8Gb chip contract", unit="$ per chip",
-                              match=r"^DDR4 8Gb ?\(?1Gx8\)?$"),
+                              match=r"^DDR4 8Gb ?\(?1G[x*]8\)?"),
     "ddr4_16gb_contract": dict(kind="contract", label="DDR4 16Gb chip contract", unit="$ per chip",
-                               match=r"^DDR4 16Gb ?\(?2Gx8\)?$"),
+                               match=r"^DDR4 16Gb ?\(?2G[x*]8\)?"),
     "ddr5_8gb_sodimm": dict(kind="contract", label="DDR5 8GB SO-DIMM contract", unit="$ per module",
                             match=r"^DDR5 8GB SO-?DIMM"),
     "ddr4_8gb_sodimm": dict(kind="contract", label="DDR4 8GB SO-DIMM contract", unit="$ per module",
@@ -60,80 +61,108 @@ SERIES = {
                           match=r"^512Gb TLC$"),
     "wafer_256_tlc": dict(kind="wafer_spot", label="256Gb TLC NAND wafer spot", unit="$ per 256Gb",
                           match=r"^256Gb TLC$"),
-    "wafer_128_tlc": dict(kind="wafer_spot", label="128Gb TLC NAND wafer spot", unit="$ per 128Gb",
-                          match=r"^128Gb TLC$"),
+    "flash_mlc64_spot": dict(kind="flash_spot", label="64Gb MLC NAND chip spot", unit="$ per chip",
+                             match=r"^(MLC )?64Gb ?8G"),
     "ssd_512_street": dict(kind="ssd_street", label="512GB client SSD street price (TLC PCIe, value grade)",
                            unit="$ per drive", match=r"^512GB.*TLC PCIe"),
     "ssd_1tb_street": dict(kind="ssd_street", label="1TB client SSD street price (TLC PCIe, value grade)",
                            unit="$ per drive", match=r"^1TB.*TLC PCIe"),
-    "ssd_256_street": dict(kind="ssd_street", label="256GB client SSD street price (TLC PCIe, value grade)",
-                           unit="$ per drive", match=r"^256GB.*TLC PCIe"),
 }
 
-BOARD_TABLE_KIND = {  # current board layout: (board, table) -> kind
-    ("dram_spot", "0"): "chip_spot", ("dram_spot", "1"): "contract", ("dram_spot", "2"): "module_spot",
-    ("dram_contract", "0"): "chip_spot", ("dram_contract", "1"): "contract", ("dram_contract", "2"): "module_spot",
-    ("wafer_spot", "0"): "flash_spot", ("wafer_spot", "1"): "flash_contract", ("wafer_spot", "2"): "wafer_spot",
-    ("wafer_spot", "4"): "ssd_street",
-}
+CHIP = re.compile(r"^(DDR\d?|LPDDR ?\d|GDDR\d) ?\d+G", re.I)
+RETAIL = r"^(ADATA|AVEXIR|G\.SKILL|Kingston|Tigo|tigo|Asgard|KLEVV|BR|Intel|Samsung|Crucial|WD|Kimtigo|Toshiba|PNY|Silicon Power)\b"
 
 
 def _norm(item):
     return re.sub(r"\s+", " ", str(item or "")).strip()
 
 
-def _pick(points, spec):
-    """points: {date: [(item, value, source)]} -> one value per date, preferring the higher-ranked item."""
-    out = {}
-    for d, lst in points.items():
-        if spec.get("rank"):
-            order = spec["rank"].strip("()").split("|")
-            def rk(x):
-                m = re.search(spec["rank"], x[0])
-                return order.index(m.group(1)) if m else len(order)
-            lst = sorted(lst, key=rk)
-        out[d] = lst[0]
+def table_kind(items, headers):
+    """What a price table holds: from its header row when it has one, else from its items (the archived
+    DRAMeXchange home page has no header row)."""
+    h = " ".join(headers or [])
+    its = [_norm(i) for i in items]
+
+    def has(pat):
+        return any(re.search(pat, i, re.I) for i in its)
+
+    if (headers and headers[0] == "Brand") or has(RETAIL):
+        return "other"            # brand SSDs and retail modules
+    if has(r"GDDR|LPDDR|eMMC|MicroSD|USB|mCOB"):
+        return "other"
+    if has(r"TB-|GB-mSATA|PCIe-Value"):
+        return "ssd_street"
+    if has(r"^\d+Gb TLC$"):
+        return "wafer_spot"
+    if has(r"SO-DIMM"):
+        return "contract"         # contract table: SO-DIMM modules (with hyphen) and chips
+    if has(r"[SUR]DIMM"):
+        return "module_spot"      # module spot: "DDR4 SODIMM 8GB 2666", "DDR5 UDIMM 16GB 4800/5600"
+    if has(r"MLC|SLC|3D TLC"):
+        return "flash_spot" if ("Daily" in h or not headers) else "flash_contract"
+    if any(CHIP.search(i) for i in its):
+        return "chip_spot" if ("Daily" in h or not headers) else "contract"
+    return "other"
+
+
+@functools.lru_cache(maxsize=None)
+def tagged():
+    """Every price row from the archive and the live boards, tagged with its table kind:
+    [(kind, date, item, value, source_url, seen)], where seen is the first day the row could be read (the archive
+    capture or the board fetch). The free contract table runs a month or more behind, so seen matters there."""
+    groups = {}
+    for r in _rows(path("history", "archive_prices.csv")):
+        if r.get("item"):
+            groups.setdefault(("a", r["page"], r["snapshot"], r["table"]), []).append(r)
+    for board in ("dram_spot", "dram_contract", "wafer_spot"):
+        for r in _rows(path("boards", board + ".csv")):
+            groups.setdefault(("b", board, r["as_of"] or r["fetched"], r["table"]), []).append(r)
+    out = []
+    for key, rows in groups.items():
+        try:
+            hdr = json.loads(rows[0].get("headers") or "[]")
+        except ValueError:
+            hdr = []
+        kind = table_kind([r["item"] for r in rows], hdr)
+        for r in rows:
+            d = pdate(r.get("date") or r.get("as_of") or r.get("fetched"))
+            v = num(r.get("value") if key[0] == "a" else r.get("avg"))
+            seen = pdate(r["snapshot"][:4] + "-" + r["snapshot"][4:6] + "-" + r["snapshot"][6:8]) if key[0] == "a" \
+                else pdate(r.get("fetched"))
+            if d and v is not None:
+                out.append((kind, d, _norm(r["item"]), v, r.get("snapshot_url") or r.get("source_url") or "",
+                            max(d, seen or d)))
     return out
+
+
+def _speed_rank(item):
+    """Prefer the fastest (mainstream) speed grade when two are listed on the same day."""
+    m = re.findall(r"(\d{4})(?:/\d{4})?", item)
+    return -max(int(x) for x in m) if m else 0
 
 
 @functools.lru_cache(maxsize=None)
 def history(sid):
-    """[(date, available_date, value, item, source)] for one series, all sources merged."""
+    """[(date, available_date, value, item, source)] for one series, all sources merged (one value per date)."""
     spec = SERIES[sid]
     pat = re.compile(spec["match"], re.I)
-    by_src = []
-    # 1) archived pages
-    arch = {}
-    for r in _rows(path("history", "archive_prices.csv")):
-        if r.get("kind") != spec["kind"] or not pat.search(_norm(r["item"])):
-            continue
-        d, v = pdate(r["date"]), num(r["value"])
-        if d and v is not None:
-            arch.setdefault(d, []).append((_norm(r["item"]), v, r.get("snapshot_url") or ""))
-    by_src.append(_pick(arch, spec))
-    # 2) weekly news seed (spot only)
+    merged, seen = {}, {}
+    for kind, d, item, v, url, s in tagged():
+        if kind == spec["kind"] and pat.search(item):
+            merged.setdefault(d, []).append((item, v, url))
+            seen[(d, item)] = min(s, seen.get((d, item), s))
+    # TrendForce's weekly spot posts fill weeks the archive missed
     seed_map = {"ddr4_8gb_spot": "spot_ddr4_8gb", "wafer_512_tlc": "spot_nand_wafer_512gb_tlc"}
     if sid in seed_map:
-        sd = {}
         for r in _rows(path("seed", "spot_weekly.csv")):
-            if r["series"] == seed_map[sid] and pdate(r["date"]):
-                sd[pdate(r["date"])] = [("seed", float(r["value"]), r["source_url"])]
-        by_src.append(_pick(sd, {}))
-    # 3) live boards
-    live = {}
-    for board in ("dram_spot", "dram_contract", "wafer_spot"):
-        for r in _rows(path("boards", board + ".csv")):
-            if BOARD_TABLE_KIND.get((board, str(r["table"]))) != spec["kind"] or not pat.search(_norm(r["item"])):
-                continue
-            d, v = pdate(r["as_of"]) or pdate(r["fetched"]), num(r["avg"])
-            if d and v is not None:
-                live.setdefault(d, []).append((_norm(r["item"]), v, r["source_url"]))
-    by_src.append(_pick(live, spec))
-    merged = {}
-    for src in by_src:
-        for d, (item, v, url) in src.items():
-            merged[d] = (item, v, url)
-    return [(d, d, v, item, url) for d, (item, v, url) in sorted(merged.items())]
+            d = pdate(r["date"])
+            if r["series"] == seed_map[sid] and d and d not in merged:
+                merged[d] = [("weekly spot update", float(r["value"]), r["source_url"])]
+    out = []
+    for d in sorted(merged):
+        item, v, url = sorted(merged[d], key=lambda x: _speed_rank(x[0]))[0]
+        out.append((d, seen.get((d, item), d), v, item, url))
+    return out
 
 
 def plain(sid):

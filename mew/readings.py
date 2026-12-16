@@ -102,6 +102,11 @@ def build(ind, result, pubs, today, fiscal_label):
                                    + (f", {chg:+.1f}% on the previous print." if chg is not None else "."))
                 if chg is not None:
                     level_p = "up" if chg > 0 else "down" if chg < 0 else "neutral"
+            for iid, label in (("inv_ddr5", "DDR5"), ("inv_ddr4", "DDR4")):
+                iv = ind.get(iid) or {}
+                if iv.get("latest") is not None:
+                    level_lines.append(f"{label} chips against the module they go into: {iv['latest']:.2f}x at the {iv['as_of']} module print"
+                                       + (" (inverted: the chips cost more than the module)." if iv["latest"] >= 1 else "."))
             sp = ind["spread_ddr4"]
             if sp["latest"] is not None:
                 level_lines.append(f"DDR4 8Gb spot sat {sp['latest']:+.0f}% against the {sp['as_of'][:7]} contract price "
@@ -136,7 +141,12 @@ def build(ind, result, pubs, today, fiscal_label):
             lab = fiscal_label(inv["as_of"])
             pos = ("above" if (inv["z"] or 0) >= 0.5 else "below" if (inv["z"] or 0) <= -0.5 else "within the range of")
             sup_lines.append(f"Micron inventory: {inv['latest']:.0f} days ({lab}), {pos} its last 8 quarters.")
-        sup_lines.append("Allocation of wafers to HBM and servers versus PCs: no free data (TrendForce, paid).")
+        hb = ind.get("hbm_shift") or {}
+        if product == "DRAM" and hb.get("latest") is not None:
+            sup_lines.append(f"HBM's share of DRAM wafers is expected to rise about {hb['latest']:.0f} points over the next year "
+                             f"(public estimate, {hb['as_of']}), leaving fewer wafers for PC and other standard DRAM.")
+        else:
+            sup_lines.append("Allocation of wafers to servers versus PCs: no free data (TrendForce, paid).")
         sup_p = _pressure_from_vote(inv["vote"]) if inv["vote"] is not None else "unknown"
         if nf:
             pub_line = f"Published forecast for {nf['quarter']}: {nf['segment']} contract prices {_range(nf)} ({nf['source']}, {nf['published']})."

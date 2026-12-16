@@ -8,7 +8,9 @@ treated as known.
 
 The question each call answers: will contract prices rise by 3% or more over the window? Red says yes, Green says no,
 Amber (mixed signals) makes no call. Baselines on the same dates: "persistence" (yes if the quarter just ended rose
-3% or more) and "spot only" (yes if the spot price rose over the last 13 weeks; spot history starts in October 2025).
+3% or more) and "spot only" (yes if the spot price rose over the last 13 weeks; spot history from archived price pages, 2015 on).
+Besides TrendForce's published DRAM and NAND figures, PC-specific outcomes are measured from TrendForce's own price
+prints: SO-DIMM contract prices (PC DRAM) and value-grade client SSD street prices.
 """
 import datetime as dt
 import math
@@ -16,7 +18,7 @@ import math
 from .common import add_quarters, quarter_end, quarter_of
 
 UP = 3.0                                  # % over the window: at or above is a rise, at or below -UP a fall
-ACTUAL = {"actual", "estimate", "derived"}
+ACTUAL = {"actual", "estimate", "derived", "measured"}
 FIRST = "2015Q4"
 WINDOWS = {"near": (1, 2), "far": (3, 4)}
 CALL = {"Red": "rise", "Green": "no rise", "Amber": "mixed"}
@@ -69,40 +71,44 @@ def _vintage(ind):
             "spot_to": spot}
 
 
-def run(hist, build_indicators, score, spot_series, today):
-    """Returns ledger rows (one per product, quarter end and horizon) and the states seen at each quarter end."""
-    ddr4, _, wafer = spot_series()
-    spot_for = {"DRAM": ddr4, "NAND": wafer}
-    ledger = []
+def run(hist, build_indicators, score, spot_for, today, targets=None, configs=None):
+    """Ledger rows (one per target, quarter end and horizon) for each scoring configuration.
+    targets maps an outcome series to the model product whose call it judges (e.g. "PC DRAM" -> "DRAM");
+    configs maps a name to keyword arguments for score (weights, confirmation gate). Returns {config: ledger}."""
+    targets = targets or {"DRAM": "DRAM", "NAND": "NAND"}
+    configs = configs or {"main": {}}
+    ledgers = {c: [] for c in configs}
     q = FIRST
     while quarter_end(q) < today:
         T = quarter_end(q)
         ind = build_indicators(T)
         vint = _vintage(ind)
-        for product in ("DRAM", "NAND"):
-            s = score(ind, product)
-            h = hist[product]
-            last = h.get(q)
-            pers = None if last is None else ("rise" if last["qoq"] >= UP else "no rise")
-            spot = spot_call(spot_for[product], T)
-            for hz, (a, b) in WINDOWS.items():
-                val, basis = window(h, q, a, b, today)
-                state = s[hz]["state"]
-                call = CALL.get(state)
-                out = outcome_class(val)
-                rose = None if out is None else out == "up"
+        for cname, kw in configs.items():
+            scored = {m: score(ind, m, **kw) for m in set(targets.values())}
+            for target, model_p in targets.items():
+                s = scored[model_p]
+                h = hist.get(target, {})
+                last = h.get(q)
+                pers = None if last is None else ("rise" if last["qoq"] >= UP else "no rise")
+                spot = spot_call(spot_for.get(model_p, []), T)
+                for hz, (a, b) in WINDOWS.items():
+                    val, basis = window(h, q, a, b, today)
+                    state = s[hz]["state"]
+                    call = CALL.get(state)
+                    out = outcome_class(val)
+                    rose = None if out is None else out == "up"
 
-                def hit(c):
-                    return None if rose is None or c not in ("rise", "no rise") else (c == "rise") == rose
-                ledger.append({
-                    "product": product, "horizon": hz, "forecast_date": T.isoformat(), "quarter": q,
-                    "target": f"{add_quarters(q, a)}–{add_quarters(q, b)}",
-                    "inputs": vint, "composite": s[hz]["composite"], "state": state, "model_call": call,
-                    "persistence_call": pers, "spot_call": spot, "realized": val, "basis": basis, "outcome": out,
-                    "model_hit": hit(call), "persistence_hit": hit(pers), "spot_hit": hit(spot),
-                })
+                    def hit(c):
+                        return None if rose is None or c not in ("rise", "no rise") else (c == "rise") == rose
+                    ledgers[cname].append({
+                        "product": target, "horizon": hz, "forecast_date": T.isoformat(), "quarter": q,
+                        "target": f"{add_quarters(q, a)}–{add_quarters(q, b)}",
+                        "inputs": vint, "composite": s[hz]["composite"], "state": state, "model_call": call,
+                        "persistence_call": pers, "spot_call": spot, "realized": val, "basis": basis, "outcome": out,
+                        "model_hit": hit(call), "persistence_hit": hit(pers), "spot_hit": hit(spot),
+                    })
         q = add_quarters(q, 1)
-    return ledger
+    return ledgers
 
 
 def _rate(rows, key):
@@ -114,7 +120,7 @@ def summarize(ledger):
     """Scores per product and horizon. The headline uses realized quarters only; the same figures including quarters
     with only a published forecast are given alongside."""
     out = {}
-    for product in ("DRAM", "NAND"):
+    for product in dict.fromkeys(r["product"] for r in ledger):
         out[product] = {}
         for hz, (a, b) in WINDOWS.items():
             rows = [r for r in ledger if r["product"] == product and r["horizon"] == hz]

@@ -9,6 +9,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  issues: write
 
 concurrency:
   group: weekly-update
@@ -39,6 +40,11 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           GEMINI_BACKUP_MODEL: ${{ vars.GEMINI_BACKUP_MODEL }}
         run: python -m mew.summarize
+      - name: Alerts (opens a GitHub issue per triggered alert; no AI)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PAGE_URL: https://sumitburad.github.io/memory-early-warning/
+        run: python -m mew.alerts
       - name: Commit data and page
         run: |
           git config user.name "memory-early-warning bot"

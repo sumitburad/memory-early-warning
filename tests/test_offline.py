@@ -63,15 +63,48 @@ def test_degraded(tmp):
         if boards:
             assert len(pc["ddr5"]["spot"]) == 1, pc["ddr5"]
         summary = json.load(open(os.path.join(site, "summary.json")))
-        # only one signal group has data, so there must be no call rather than a colour
-        assert all(v[h]["state"] is None for v in latest["products"].values() for h in ("near", "far")), latest["products"]
+        # without filings there is no supplier-inventory vote, so the next 1-2 quarters must be no call rather than a
+        # colour; quarters 3-4 may still be called from spot momentum and the hand-entered demand facts (two groups)
+        assert all(v["near"]["state"] is None for v in latest["products"].values()), latest["products"]
+        for v in latest["products"].values():
+            if v["far"]["state"]:
+                assert sum(1 for g in v["far"]["groups_used"] if v["groups"][g]["vote"] is not None) >= 2, v
         assert summary["source"] == "rules" and "no call" in summary["text"]["states"], summary["text"]
         assert "no call this week" in summary["text"]["likely_scenario"], summary["text"]
         rows = [r for sec in latest["signal_sections"] for r in sec["rows"]]
-        assert len(rows) == 28 and all(r["sources"] and all(u.startswith("https://") for _, u in r["sources"]) for r in rows if r["kind"] != "outcome"), rows
+        assert len(rows) == 39 and all(r["sources"] and all(u.startswith("https://") for _, u in r["sources"]) for r in rows if r["kind"] != "outcome"), rows
         assert {r["kind"] for r in rows} >= {"scored", "placeholder", "manual", "outcome", "context"}, {r["kind"] for r in rows}
         print(name, "ok:", {p: (v["near"]["state"], v["far"]["state"]) for p, v in latest["products"].items()},
               "| indicators voting:", sum(1 for i in latest["indicators"] if i.get("vote")))
+
+
+def test_signals():
+    """Table classification, momentum, the confirmation hold and the trigger rules."""
+    import datetime as dt
+    from mew import series as S, model as M
+    assert S.table_kind(["DDR4 8Gb 1Gx8 2133 MHZ", "DDR3 4Gb 512Mx8 1333/1600MHz"], []) == "chip_spot"
+    assert S.table_kind(["DDR4 4GB SO-DIMM 2133MHz", "DDR4 4Gb 512Mx8 2133MHz"], []) == "contract"
+    assert S.table_kind(["DDR5 8GB SO-DIMM", "DDR4 8Gb 1Gx8"], ["Item", "Session High", "Session Low", "Session Average"]) == "contract"
+    assert S.table_kind(["DDR4 SODIMM 8GB 2666", "DDR4 UDIMM 8GB 2666"], []) == "module_spot"
+    assert S.table_kind(["512Gb TLC", "256Gb TLC"], []) == "wafer_spot"
+    assert S.table_kind(["64Gb  8Gx8 MLC", "32Gb 4Gx8 MLC"], []) == "flash_spot"
+    assert S.table_kind(["ADATA", "Kingston"], []) == "other"
+    assert S.table_kind(["1TB-mSATA/M.2 TLC PCIe-Value Grade"], ["Item", "High", "Low", "Average"]) == "ssd_street"
+    d0 = dt.date(2026, 1, 5)
+    flat_then_up = [(d0 + dt.timedelta(weeks=i), d0 + dt.timedelta(weeks=i), 10.0 if i < 13 else 12.0) for i in range(26)]
+    assert S.momentum(flat_then_up)[-1][2] == 20.0, S.momentum(flat_then_up)[-1]
+    ind = {
+        "a": {"id": "a", "products": ["DRAM"], "group": "tightness", "vote": 1, "z": None},
+        "b": {"id": "b", "products": ["DRAM"], "group": "inventory", "vote": 0, "z": 0.1},
+        "c": {"id": "c", "products": ["DRAM"], "group": "corroboration", "vote": -1, "z": -1.0},
+    }
+    r = M.score(ind, "DRAM", weighting="equal", gate=True)
+    assert r["near"]["composite"] == 0.5 and r["near"]["state"] == "Amber" and r["near"]["held"]["from"] == "Red", r["near"]
+    assert M.score(ind, "DRAM", weighting="equal", gate=False)["near"]["state"] == "Red"
+    assert M.score(ind, "DRAM", weighting="document", gate=False)["near"]["composite"] == 0.53  # 0.20 / (0.20 + 0.18)
+    ind["c"]["vote"] = 1
+    assert M.score(ind, "DRAM", weighting="equal", gate=True)["near"]["state"] == "Red"
+    print("signal rules ok")
 
 
 def test_ai_guard():
@@ -132,6 +165,7 @@ if __name__ == "__main__":
     test_parser()
     test_ai_guard()
     test_replay_rules()
+    test_signals()
     with tempfile.TemporaryDirectory() as tmp:
         test_degraded(tmp)
         test_ai_loop(tmp)

@@ -107,3 +107,12 @@ details.ledger summary { font-size: 14px; font-weight: 600; }
 tr.grouprow td { font-weight: 700; background: color-mix(in srgb, var(--line) 35%, transparent); }
 #acc td, #qq td { white-space: nowrap; }
 #qq td:nth-child(6) { white-space: normal; min-width: 180px; }
+
+/* PC maker view, alerts, weights test */
+ul.alerts { list-style: none; padding: 0; margin: 0.5rem 0; }
+ul.alerts li { padding: 0.45rem 0; border-bottom: 1px solid var(--line, #e3e6ea); line-height: 1.5; }
+ul.alerts li .subl { display: block; margin-top: 0.15rem; }
+ul.alerts li.fired { font-weight: 600; }
+ul.alerts li.fired .subl { font-weight: 400; }
+tr.inuse td { background: rgba(47, 111, 219, 0.06); }
+tr.inuse td.nm { font-weight: 600; }

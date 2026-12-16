@@ -35,7 +35,7 @@ DRAM,2024Q4,2.5,0,5,forecast,Conventional DRAM,TrendForce,https://www.trendforce
 DRAM,2025Q1,-10.5,-13,-8,forecast,Conventional DRAM,TrendForce,https://www.trendforce.com/presscenter/news/20241230-12424.html
 DRAM,2025Q2,5.5,3,8,forecast,Revised from a small decline to a rise,Investing.com (TrendForce); TrendForce,https://ng.investing.com/news/stock-market-news/trendforce-revises-2q25-pc-dram-forecast-predicts-price-stability-93CH-1842890 https://www.trendforce.com/presscenter/news/20250417-12551.html
 DRAM,2025Q3,12.5,10,15,forecast,Conventional DRAM,TrendForce,https://www.trendforce.com/presscenter/news/20250707-12633.html
-DRAM,2025Q4,47.5,45,50,forecast,"Conventional DRAM, late-quarter estimate",I-Connect007 (TrendForce),https://iconnect007.com/article/147855/global-dram-revenue-jumps-309-in-3q25/147852/ein
+DRAM,2025Q4,47.5,45,50,actual,"Realized: conventional DRAM contract prices rose 45-50% QoQ (blended with HBM 50-55%), per the 4Q25 revenue report",TrendForce,https://www.trendforce.com/presscenter/news/20260226-12937.html
 DRAM,2026Q1,95.5,93,98,actual,Conventional DRAM,TrendForce,https://www.trendforce.com/presscenter/news/20260601-13070.html
 DRAM,2026Q2,60.5,58,63,estimate,Conventional DRAM,TrendForce; EE Times Japan (TrendForce),https://www.trendforce.com/presscenter/news/20260601-13070.html https://eetimes.itmedia.co.jp/ee/spv/2607/07/news074.html
 DRAM,2026Q3,15.5,13,18,forecast,Conventional DRAM,TrendForce,https://www.trendforce.com/presscenter/news/20260703-13134.html
@@ -71,5 +71,5 @@ NAND,2025Q3,7.5,5,10,forecast,,TrendForce,https://www.trendforce.com/presscenter
 NAND,2025Q4,7.5,5,10,forecast,,TrendForce,https://www.trendforce.com/presscenter/news/20250925-12736.html
 NAND,2026Q1,57.5,55,60,forecast,,TrendForce,https://www.trendforce.com/presscenter/news/20260202-12911.html
 NAND,2026Q2,57.5,55,60,estimate,Reported after the quarter as 55-60% (forecast had been 70-75%),EE Times Japan (TrendForce),https://eetimes.itmedia.co.jp/ee/spv/2607/07/news074.html
-NAND,2026Q3,12.5,10,15,forecast,,TrendForce,https://www.trendforce.com/presscenter/news/20260703-13134.html
+NAND,2026Q3,16,,,actual,Realized NAND ASP +16% QoQ (Counterpoint Global Memory Tracker); TrendForce had forecast +10-15% and published no realized figure,Counterpoint,https://www.tweaktown.com/news/115028/nand-revenue-hits-record-high-as-ai-demand-lifts-average-prices-16-percent/index.html
 NAND,2026Q4,10.5,8,13,forecast,Cut from +15-20%,TrendForce,https://www.trendforce.com/presscenter/news/20261119-13314.html
