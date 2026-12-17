@@ -7,12 +7,62 @@
   const money = (v) => (v == null || isNaN(v) ? '—' : '$' + (+v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
   const safeUrl = (u) => (/^https:\/\//.test(u || '') ? u : null);
   const HZ = { near: 'Next 1–2 quarters', far: 'Quarters 3–4' };
+  const qlab = (q) => (q ? 'Q' + q.slice(-1) + ' ' + q.slice(0, 4) : '');
+  const qrng = (qs) => (!qs || !qs.length ? '' : qs[0].slice(0, 4) === qs[qs.length - 1].slice(0, 4)
+    ? 'Q' + qs[0].slice(-1) + '–Q' + qs[qs.length - 1].slice(-1) + ' ' + qs[0].slice(0, 4) : qlab(qs[0]) + '–' + qlab(qs[qs.length - 1]));
+  const hzName = (p, hz) => { const r = latest && latest.products[p][hz]; return r && r.quarters ? qrng(r.quarters) + ' (' + HZ[hz].toLowerCase() + ')' : HZ[hz]; };
+  // one palette for every chart: DDR5 deep navy, DDR4 sky blue, NAND green, SSDs orange and purple
+  const PAL = { ddr5: '#0b3d91', ddr4: '#4ba3e3', nand: '#1a9e77', ssd512: '#d0612c', ssd1tb: '#7a4fd6', dram: '#2f6fdb' };
   const MEANING = { Red: 'upward cost pressure', Amber: 'mixed signals', Green: 'easing: flat to down', 'No call': 'fewer than two signal groups have current data' };
   const ARROW = (v) => (v == null ? '◌' : v > 0 ? '▲' : v < 0 ? '▼' : '●');
   const CODE = (v) => (v == null ? 'wait' : v > 0 ? 'up' : v < 0 ? 'down' : 'flat');
   const pctl = (xs, p) => { const s = [...xs].sort((a, b) => a - b); if (!s.length) return null; const k = (s.length - 1) * p, lo = Math.floor(k), hi = Math.ceil(k); return s[lo] + (s[hi] - s[lo]) * (k - lo); };
   const plain = (id, parts) => { const box = $(id); if (!box) return; box.replaceChildren(el('b', null, 'In plain English. ')); for (const t of parts) box.append(el('p', null, t)); };
   let latest = null;
+
+  function execSummary() {
+    const E = latest.executive;
+    if (!E) return;
+    const MONS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const rd = latest.run_date;
+    $('exec-meta').textContent = 'Run of ' + (+rd.slice(8, 10)) + ' ' + MONS[+rd.slice(5, 7) - 1] + ' ' + rd.slice(0, 4) + '. Built by fixed rules from the readings below; no AI. Colours show where memory contract prices are likely to head in each quarter.';
+    const tl = $('timeline');
+    tl.replaceChildren();
+    tl.append(el('div', 'tl-h tl-p', ''));
+    E.timeline.forEach((q, i) => tl.append(el('div', 'tl-h' + (i === 0 ? ' tl-now' : ''), i === 0 ? q + ' · now' : q)));
+    const WORD = { Red: 'Rising cost pressure', Amber: 'Mixed signals', Green: 'Easing, flat to down' };
+    for (const p of ['DRAM', 'NAND']) {
+      tl.append(el('div', 'tl-p', p));
+      const now = el('div', 'tl-now-cell');
+      const pubs = E.now_published[p] || [];
+      now.append(el('div', 'tl-small', 'In progress. Published:'));
+      for (const f of pubs) now.append(el('div', 'tl-small', f.segment + ' ' + sgn(f.low, 0) + '% to ' + sgn(f.high, 0) + '%'));
+      if (!pubs.length) now.append(el('div', 'tl-small', 'no published figure'));
+      tl.append(now);
+      for (const hz of ['near', 'far']) {
+        const r = latest.products[p][hz];
+        const b = el('div', 'band ' + (r.state ? r.state.toLowerCase() : 'nocall') + (r.state && !r.validated ? ' nv' : ''));
+        b.style.gridColumn = hz === 'near' ? '3 / span 2' : '5 / span 2';
+        b.append(el('div', 'bq', qrng(r.quarters) + ' · ' + HZ[hz].toLowerCase()));
+        b.append(el('div', 'bs', r.state ? WORD[r.state] : 'No call'));
+        const a = (latest.backtest[p] || {})[hz] ? latest.backtest[p][hz].actual : null;
+        b.append(el('div', 'bv', (r.validated ? 'Validated' : 'Not yet validated') + (a && a.calls ? ' · right ' + a.hits + ' of ' + a.calls + ' in past cycles' : '')));
+        if (hz === 'near') {
+          const pf = (latest.published_forecasts || []).filter((f) => f.product === p && r.quarters && f.quarter === r.quarters[0] && f.low != null && /^(Conventional|NAND)/.test(f.segment))[0];
+          if (pf) b.append(el('div', 'bp', 'TrendForce ' + qlab(pf.quarter) + ': ' + sgn(pf.low, 0) + '% to ' + sgn(pf.high, 0) + '%'));
+        }
+        tl.append(b);
+      }
+    }
+    const ul = $('exec-lines');
+    ul.replaceChildren();
+    for (const l of E.lines) {
+      const li = el('li', 'ex-' + l.key);
+      li.append(el('b', null, l.head + ' '));
+      if (l.detail) li.append(el('span', 'subl', l.detail));
+      ul.append(li);
+    }
+  }
 
   function cards() {
     const box = $('cards');
@@ -22,7 +72,7 @@
         const r = latest.products[p][hz];
         const st = r.state || 'No call';
         const c = el('div', 'card ' + (r.state ? st.toLowerCase() : 'nocall'));
-        const head = el('div', 'label', p + ' · ' + HZ[hz]);
+        const head = el('div', 'label', p + ' · ' + hzName(p, hz));
         if (r.state && !r.validated) head.append(el('span', 'badge', 'Not validated'));
         c.append(head);
         // the box colour shows the state; its name stays readable for screen readers only
@@ -46,7 +96,7 @@
     const why = (p, hz) => {
       const r = latest.products[p][hz];
       const parts = r.groups_used.map((g) => { const v = latest.products[p].groups[g].vote; return names[g].toLowerCase() + ' ' + (v == null ? 'has no data' : v > 0 ? 'points up' : v < 0 ? 'points down' : 'is neutral'); });
-      return p + ', ' + HZ[hz].toLowerCase() + ': ' + parts.join(', ') + ', so the box is ' + (r.state ? r.state.toLowerCase() + ' (' + MEANING[r.state] + ')' : 'grey (no call)') + '.';
+      return p + ', ' + hzName(p, hz) + ': ' + parts.join(', ') + ', so the box is ' + (r.state ? r.state.toLowerCase() + ' (' + MEANING[r.state] + ')' : 'grey (no call)') + '.';
     };
     plain('cards-plain', [
       'Each box answers one question: over that period, are memory contract prices more likely to rise (red), fall or stay flat (green), or is the evidence mixed (amber)? The colour comes from the leading signals: spot price momentum, chips against modules, spot against contract and supplier inventory for the next 1–2 quarters, plus AI demand for quarters 3–4. Company revenue and margins are shown as a check under the next 1–2 quarters\' box: ' + (latest.method.gate ? 'when they point the other way, the box stays amber.' : 'in the replay, holding a call back when they disagreed made the calls worse, because they turn after prices do, so they do not change the colour.'),
@@ -166,7 +216,7 @@
         const tr = el('tr');
         const status = r.h <= 2 ? (pr.near.validated ? 'Validated' : 'Not validated') : r.h <= 4 ? (pr.far.validated ? 'Validated' : 'Not validated') : 'History only';
         const pub = pubs.filter((f) => f.product === p && f.quarter === r.quarter);
-        tr.append(el('td', null, r.quarter), el('td', 'n', r.n));
+        tr.append(el('td', null, qlab(r.quarter)), el('td', 'n', r.n));
         if (r.n) {
           tr.append(el('td', 'n', sgn(r.qoq_median) + '%'), el('td', null, sgn(r.median) + '% (' + sgn(r.p25) + '% to ' + sgn(r.p75) + '%)'), el('td', 'n', r.rise_share + '%'));
         } else {
@@ -177,27 +227,45 @@
         tb.append(tr);
       }
       const fc = o.rows.reduce((a, r) => a + (r.forecast_points || 0), 0);
-      $('out-note-' + p).textContent = o.analogs.length + ' past quarter ends matched (' + o.match + '): ' + o.analogs.join(', ') + '. Dashed line: median after all past quarter ends. The axis shows the middle 80% of past cases, so the most extreme paths run off it.'
+      $('out-note-' + p).textContent = o.analogs.length + ' past quarter ends matched (' + o.match + '): ' + o.analogs.join(', ') + '. Dashed line: median after all past quarter ends.'
         + (fc ? ' ' + fc + ' of the quarter values used are TrendForce forecasts, because no realized figure was published for them.' : '');
       if (typeof Chart === 'undefined') continue;
       const labels = o.rows.map((r) => r.quarter);
+      // The axis is held between -100% and +200% so the usual range stays readable; a value beyond it is drawn on the
+      // edge with a triangle, its real value in the tooltip, and the number of paths beyond the edge is printed on top.
+      const CAP = 200, FLOOR = -100;
       const at = (arr) => labels.map((_, k) => (arr[k] == null ? null : arr[k]));
-      const ds = o.paths.map((x) => ({ label: 'after ' + x.from, data: at(x.cum), borderColor: 'rgba(128,128,128,0.35)', borderWidth: 1, pointRadius: 0, tension: 0, spanGaps: false }));
-      ds.push({ label: 'Middle half of matched cases', data: at(o.rows.map((r) => r.p75)), borderColor: 'transparent', backgroundColor: 'rgba(47,111,219,0.15)', pointRadius: 0, fill: '+1' });
-      ds.push({ label: 'Middle half (bottom)', data: at(o.rows.map((r) => r.p25)), borderColor: 'transparent', pointRadius: 0, fill: false });
-      ds.push({ label: 'Median of matched cases', data: at(o.rows.map((r) => r.median)), borderColor: '#2f6fdb', borderWidth: 3, pointRadius: 3, tension: 0 });
-      ds.push({ label: 'Median after all quarters', data: at(o.rows.map((r) => r.all_quarters_median)), borderColor: '#999', borderDash: [6, 4], borderWidth: 1.5, pointRadius: 0 });
+      const clampSet = (arr) => at(arr).map((v) => (v == null ? null : Math.max(FLOOR, Math.min(CAP, v))));
+      const over = (arr) => (ctx) => { const v = at(arr)[ctx.dataIndex]; return v != null && (v > CAP || v < FLOOR); };
+      const ds = o.paths.map((x) => ({ label: 'after ' + x.from, data: clampSet(x.cum), real: at(x.cum), borderColor: 'rgba(128,128,128,0.35)', borderWidth: 1, tension: 0, spanGaps: false,
+        pointRadius: (ctx) => (over(x.cum)(ctx) ? 4 : 0), pointStyle: 'triangle', pointBackgroundColor: 'rgba(110,110,110,0.75)', pointBorderColor: 'rgba(110,110,110,0.75)' }));
+      ds.push({ label: 'Middle half of matched cases', data: clampSet(o.rows.map((r) => r.p75)), real: at(o.rows.map((r) => r.p75)), borderColor: 'transparent', backgroundColor: 'rgba(47,111,219,0.15)', pointRadius: 0, fill: '+1' });
+      ds.push({ label: 'Middle half (bottom)', data: clampSet(o.rows.map((r) => r.p25)), real: at(o.rows.map((r) => r.p25)), borderColor: 'transparent', pointRadius: 0, fill: false });
+      ds.push({ label: 'Median of matched cases', data: clampSet(o.rows.map((r) => r.median)), real: at(o.rows.map((r) => r.median)), borderColor: PAL.ddr5, backgroundColor: PAL.ddr5, borderWidth: 3, pointRadius: 3, tension: 0 });
+      ds.push({ label: 'Median after all quarters', data: clampSet(o.rows.map((r) => r.all_quarters_median)), real: at(o.rows.map((r) => r.all_quarters_median)), borderColor: '#999', borderDash: [6, 4], borderWidth: 1.5, pointRadius: 0 });
       const pf = pubs.filter((f) => f.product === p && f.low != null && labels.includes(f.quarter) && /^(Conventional|NAND)/.test(f.segment));
-      for (const f of pf) ds.push({ label: 'Published forecast ' + f.quarter + ': ' + range(f), data: labels.map((q) => (q === f.quarter ? (f.low + f.high) / 2 : null)), borderColor: '#c98a00', backgroundColor: '#c98a00', pointRadius: 7, pointStyle: 'rectRot', showLine: false });
+      for (const f of pf) ds.push({ label: 'Published forecast ' + qlab(f.quarter) + ': ' + range(f), data: labels.map((q) => (q === f.quarter ? (f.low + f.high) / 2 : null)), borderColor: '#c98a00', backgroundColor: '#c98a00', pointRadius: 7, pointStyle: 'rectRot', showLine: false });
+      const beyond = labels.map((_, k) => o.paths.filter((x) => x.cum[k] != null && x.cum[k] > CAP).length);
+      if (beyond.some((n) => n)) ds.push({ label: 'Path above +200% (count on top, value in tooltip)', data: labels.map(() => null), borderColor: 'rgba(110,110,110,0.75)', backgroundColor: 'rgba(110,110,110,0.75)', pointStyle: 'triangle', pointRadius: 5, showLine: false });
+      const lo = Math.max(FLOOR, Math.floor((Math.min(0, ...o.rows.filter((r) => r.n).map((r) => r.p10)) - 10) / 10) * 10);
+      const hi = Math.min(CAP, Math.ceil((Math.max(0, ...o.rows.filter((r) => r.n).map((r) => r.p90)) + 10) / 10) * 10);
+      const edge = { id: 'edge', afterDatasetsDraw(c) {
+        const { ctx, chartArea, scales } = c;
+        if (!beyond.some((n) => n) || hi < CAP) return;
+        ctx.save(); ctx.font = '600 11px sans-serif'; ctx.fillStyle = '#5d6670'; ctx.textAlign = 'center';
+        beyond.forEach((n, k) => { if (n) ctx.fillText('▲' + n, scales.x.getPixelForValue(k), chartArea.top - 4); });
+        ctx.restore();
+      } };
       if (outCharts[p]) outCharts[p].destroy();
       outCharts[p] = new Chart($('c-out-' + p), {
-        type: 'line', data: { labels, datasets: ds },
-        options: { maintainAspectRatio: false, interaction: { mode: 'nearest', intersect: false },
-          plugins: { legend: { labels: { filter: (it) => !/^after |Middle half \(bottom\)/.test(it.text) } } },
-          scales: { y: { min: Math.floor((Math.min(0, ...o.rows.filter((r) => r.n).map((r) => r.p10)) - 10) / 10) * 10,
-            max: Math.ceil((Math.max(0, ...o.rows.filter((r) => r.n).map((r) => r.p90)) + 10) / 10) * 10,
-            title: { display: true, text: '% change in contract price from now' } } } },
+        type: 'line', data: { labels, datasets: ds }, plugins: [edge],
+        options: { maintainAspectRatio: false, interaction: { mode: 'nearest', intersect: false }, layout: { padding: { top: 14 } },
+          plugins: { legend: { labels: { usePointStyle: true, filter: (it) => !/^after |Middle half \(bottom\)/.test(it.text) } },
+            tooltip: { callbacks: { label: (ctx) => { const r = ctx.dataset.real; const v = r ? r[ctx.dataIndex] : ctx.parsed.y; return ctx.dataset.label + ': ' + sgn(v) + '%' + (r && (v > CAP || v < FLOOR) ? ' (beyond the axis)' : ''); } } } },
+          scales: { x: { ticks: { callback: (v) => qlab(labels[v]) } }, y: { min: lo, max: hi, title: { display: true, text: '% change in contract price from now' } } } },
       });
+      const nb = beyond.reduce((x, y) => Math.max(x, y), 0);
+      if (nb) $('out-note-' + p).textContent += ' The axis stops at +200%: paths above it run along the top edge, ▲n above a quarter counts how many, and the tooltip gives the real value.';
     }
   }
 
@@ -392,7 +460,7 @@
     Chart.defaults.color = col('--muted');
     Chart.defaults.borderColor = col('--line');
     const byId = Object.fromEntries(latest.indicators.map((i) => [i.id, i]));
-    const COL = { ddr4: '#2f6fdb', ddr5: '#7a4fd6', nand: '#1a9e77' };
+    const COL = { ddr4: PAL.ddr4, ddr5: PAL.ddr5, nand: PAL.nand };
     const series = [['spot_ddr4', COL.ddr4], ['spot_ddr5', COL.ddr5], ['spot_wafer', COL.nand]].filter(([id]) => byId[id] && byId[id].history.length);
     // dots on every reading, so a series with only a few weeks of history still shows
     const line = (label, pts, c, extra) => Object.assign({ label, data: pts, borderColor: c, backgroundColor: c, pointRadius: 2.5, pointHoverRadius: 5, borderWidth: 2, tension: 0, spanGaps: true }, extra || {});
@@ -440,7 +508,8 @@
       r.append(b);
       tb.append(r);
     }
-    const sSets = pc.filter((it) => it.spread.length).map((it) => line(it.name, it.spread.map(([d, v, cd, cv]) => ({ x: d, y: v, cd, cv })), COL[it.id]));
+    const since = new Date(Date.parse(latest.run_date) - 730 * 864e5).toISOString().slice(0, 10);  // last two years: contract prints are continuous from late 2024
+    const sSets = pc.filter((it) => it.spread.length).map((it) => line(it.name, it.spread.filter((x) => x[0] >= since).map(([d, v, cd, cv]) => ({ x: d, y: v, cd, cv })), COL[it.id])).filter((d) => d.data.length);
     if (sSets.length) {
       new Chart($('c-spread'), {
         type: 'line',
@@ -458,7 +527,7 @@
     const val = (p) => qs.map((q) => { const r = ch[p].find((x) => x[0] === q); return r ? r[1] : null; });
     new Chart($('c-contract'), {
       type: 'bar',
-      data: { labels: qs, datasets: [{ label: 'DRAM', data: val('DRAM'), backgroundColor: '#2f6fdb' }, { label: 'NAND', data: val('NAND'), backgroundColor: '#1a9e77' }] },
+      data: { labels: qs, datasets: [{ label: 'DRAM', data: val('DRAM'), backgroundColor: PAL.dram }, { label: 'NAND', data: val('NAND'), backgroundColor: PAL.nand }] },
       options: { maintainAspectRatio: false, scales: { x: { ticks: { maxTicksLimit: 12 } }, y: { title: { display: true, text: '% change on the quarter' } } } },
     });
   }
@@ -505,19 +574,43 @@
     for (const c of P.configs) {
       for (const r of c.plan) {
         const tr = el('tr');
-        tr.append(el('td', 'nm', c.name), el('td', null, r.quarter || ('+' + r.h + 'Q')), el('td', 'n', money(r.low)), el('td', 'n', money(r.mid)), el('td', 'n', money(r.high)),
+        const usd0 = (v) => '$' + Math.round(v).toLocaleString('en-US');
+        tr.append(el('td', 'nm', c.name), el('td', null, r.quarter ? qlab(r.quarter) : ('+' + r.h + 'Q')), el('td', 'n', usd0(r.low)), el('td', 'n', usd0(r.mid)), el('td', 'n', usd0(r.high)),
           el('td', 'n', r.buffer_pct == null ? '—' : '+' + r.buffer_pct + '%'), el('td', 'n', r.n));
         pt.append(tr);
       }
     }
     $('pcl-note').textContent = P.note;
-    const COLS = ['#2f6fdb', '#1a9e77', '#d0612c', '#7a5bd6'];
-    const ds = P.configs.map((c, i) => ({ label: c.name + ' (' + c.spec + ')', data: c.history.map((h) => ({ x: h[0], y: h[1] })), borderColor: COLS[i], backgroundColor: COLS[i], pointRadius: 2, tension: 0.2 }));
-    const labels = [...new Set(P.configs.flatMap((c) => c.history.map((h) => h[0])))].sort();
+    // history, then the planning range (middle half of past paths) as a shaded band with its middle case dashed
+    const CC = [PAL.ddr5, PAL.ssd512];
+    const rgba = (hex, a) => 'rgba(' + [1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16)).join(',') + ',' + a + ')';
+    const QE = { 1: '03-31', 2: '06-30', 3: '09-30', 4: '12-31' };
+    const qEnd = (q) => q.slice(0, 4) + '-' + QE[q.slice(-1)];
+    const ds = [];
+    P.configs.forEach((c, i) => {
+      const hist = c.history.map((h) => ({ x: h[0], y: h[1] }));
+      ds.push({ label: c.name + ' (' + c.spec + ')', data: hist, borderColor: CC[i], backgroundColor: CC[i], pointRadius: 2, tension: 0.2 });
+      // planning datasets are labelled briefly so the legend stays short
+      const last = hist[hist.length - 1];
+      const plan = (c.plan || []).filter((r) => r.quarter);
+      if (!last || !plan.length) return;
+      const pts = (key) => [last].concat(plan.map((r) => ({ x: qEnd(r.quarter), y: r[key], q: r.quarter, n: r.n })));
+      ds.push({ label: c.name.split(' ')[0] + ': planning range', data: pts('high'), borderColor: 'transparent', backgroundColor: rgba(CC[i], 0.16), pointRadius: 0, fill: '+1', tension: 0.2 });
+      ds.push({ label: c.name + ': range bottom', data: pts('low'), borderColor: 'transparent', pointRadius: 0, fill: false, tension: 0.2 });
+      ds.push({ label: c.name.split(' ')[0] + ': middle case', data: pts('mid'), borderColor: CC[i], backgroundColor: CC[i], borderDash: [6, 4], pointRadius: 3, tension: 0.2 });
+    });
+    const labels = [...new Set(ds.flatMap((d) => d.data.map((q) => q.x)))].sort();
+    const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const tick = (lbl) => MON[+lbl.slice(5, 7) - 1] + ' ' + lbl.slice(2, 4);
     if (pcCharts.cost) pcCharts.cost.destroy();
     if (labels.length) pcCharts.cost = new Chart($('c-pc-cost'), { type: 'line', data: { datasets: ds },
-      options: { maintainAspectRatio: false, scales: { x: { type: 'category', labels, ticks: { maxTicksLimit: 10 } }, y: { title: { display: true, text: '$ per notebook (memory + storage)' } } } } });
-    const ls = P.lines.filter((l) => l.points.length).map((l, i) => ({ label: l.name, data: l.points.map((q) => ({ x: q[0], y: q[1] })), borderColor: COLS[i], backgroundColor: COLS[i], pointRadius: 2, tension: 0.2 }));
+      options: { maintainAspectRatio: false, interaction: { mode: 'nearest', intersect: false },
+        plugins: { legend: { labels: { filter: (it) => !/range bottom/.test(it.text) } },
+          tooltip: { callbacks: { label: (ctx) => ctx.dataset.label + ': ' + money(ctx.parsed.y) + (ctx.raw.q ? ' (' + qlab(ctx.raw.q) + ', ' + ctx.raw.n + ' past cases)' : '') } } },
+        scales: { x: { type: 'category', labels, ticks: { maxTicksLimit: 12, callback: (v) => tick(labels[v]) } },
+          y: { title: { display: true, text: '$ per notebook (memory + storage)' }, beginAtZero: true } } } });
+    const LC = { ddr5_8gb_sodimm: PAL.ddr5, ddr4_8gb_sodimm: PAL.ddr4, ssd_512_street: PAL.ssd512, ssd_1tb_street: PAL.ssd1tb };
+    const ls = P.lines.filter((l) => l.points.length).map((l) => ({ label: l.name, data: l.points.map((q) => ({ x: q[0], y: q[1] })), borderColor: LC[l.id], backgroundColor: LC[l.id], pointRadius: 2, tension: 0.2 }));
     const ll = [...new Set(P.lines.flatMap((l) => l.points.map((q) => q[0])))].sort();
     if (pcCharts.lines) pcCharts.lines.destroy();
     if (ll.length) pcCharts.lines = new Chart($('c-pc-lines'), { type: 'line', data: { datasets: ls },
@@ -573,6 +666,7 @@
       latest = l;
       const scored = l.indicators.filter((i) => i.group in l.method.group_names).length;
       $('meta').textContent = 'Updated ' + l.run_date + ' · next update Monday · ' + scored + ' scored signals from public sources';
+      execSummary();
       cards();
       readingsTable();
       gateTable();

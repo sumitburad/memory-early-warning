@@ -21,9 +21,16 @@
 </header>
 
 <main class="wrap">
-  <section id="status" aria-label="Current signals">
-    <div class="cards" id="cards"></div>
-    <p class="legend"><span class="dot red"></span>Red: upward cost pressure · <span class="dot amber"></span>Amber: mixed signals · <span class="dot green"></span>Green: easing, flat to down · <b>Not validated</b>: in the replay this horizon did no better than assuming last quarter repeats, so read it as a planning scenario.</p>
+  <section id="exec" class="panel exec" aria-label="Executive summary">
+    <h2>Executive summary</h2>
+    <p class="hint" id="exec-meta"></p>
+    <div class="timeline" id="timeline"></div>
+    <p class="legend"><span class="dot red"></span>Rising cost pressure · <span class="dot amber"></span>Mixed signals · <span class="dot green"></span>Easing, flat to down · <span class="swatch nv"></span>Striped: not yet validated (in the replay it did no better than assuming last quarter repeats), so read it as a planning scenario.</p>
+    <ul class="exec-lines" id="exec-lines"></ul>
+    <details class="calldetails" id="status">
+      <summary>Details behind each call</summary>
+      <div class="cards" id="cards"></div>
+    </details>
     <div class="plain" id="cards-plain"></div>
   </section>
 
@@ -33,7 +40,7 @@
     <div class="tablewrap"><table id="pcl"><thead><tr><th>Configuration</th><th>Spec</th><th class="n">DRAM</th><th class="n">SSD</th><th class="n">Total</th><th class="n">vs 3 months ago</th><th class="n">vs 12 months ago</th></tr></thead><tbody></tbody></table></div>
     <p class="hint" id="pcl-asof"></p>
     <div class="two">
-      <div><h4>Cost per notebook, monthly</h4><div class="chart"><canvas id="c-pc-cost" aria-label="Memory and storage cost per notebook"></canvas></div></div>
+      <div><h4>Cost per notebook: history and planning range</h4><div class="chart"><canvas id="c-pc-cost" aria-label="Memory and storage cost per notebook, with the planning range for the next four quarters"></canvas></div></div>
       <div><h4>PC DRAM and client SSD prices</h4><div class="chart"><canvas id="c-pc-lines" aria-label="SO-DIMM contract and SSD street prices"></canvas></div></div>
     </div>
     <h3>Planning range for the next four quarters</h3>
@@ -67,7 +74,7 @@
     <h2>This week's note</h2>
     <p class="byline" id="note-by"></p>
     <h3 id="note-headline"></h3>
-    <p class="states" id="note-states"></p>
+    <p class="states" id="note-states" hidden></p>
     <p id="note-summary"></p>
     <div class="two">
       <div><h4>DRAM</h4><p id="note-dram"></p></div>

@@ -347,7 +347,7 @@ DOC_WEIGHTS = {"tightness": {"DRAM": 0.20, "NAND": 0.20}, "inventory": {"DRAM": 
                "demand": {"DRAM": 0.27, "NAND": 0.12}}
 # Chosen by the replay (rule fixed before looking: the highest pooled hit rate on realized windows among the four
 # combinations, with at least 80% of the most calls; ties to the simpler rule). On 16 Dec 2026: the note's weights
-# without the confirmation hold, 58% (22 of 38) against 55-57% for the others (persistence: 18 of 38). The hold kept calls at amber near
+# without the confirmation hold, 59% (23 of 39) against 55-57% for the others (persistence: 18 of 39). The hold kept calls at amber near
 # turns (2018), when company revenue lags the turn. Confirmation is still shown beside each near-term call.
 WEIGHTING = "document"
 USE_GATE = False
@@ -377,8 +377,20 @@ def price_signals():
         "mom_wafer": S.chain_momentum("wafer_512_tlc", "wafer_256_tlc", "flash_mlc64_spot"),
         "inv_ddr5": S.ratio(sp["ddr5_16gb_spot"], sp["ddr5_16gb_udimm"], 8),    # 8 x 16Gb chips in a 16GB module
         "inv_ddr4": inv4,
-        "spread_ddr4": S.spread(sp["ddr4_8gb_spot"], S.plain("ddr4_8gb_contract")),
+        "spread_ddr4": weekly_spread_pit(sp["ddr4_8gb_spot"], S.plain("ddr4_8gb_contract")),
     }
+
+
+def weekly_spread_pit(spot, contract, max_age=92):
+    """Each spot week over the latest contract print already published that week (the free table lags a month or
+    more, so a print counts from the day it was first seen) and at most max_age days old, in %."""
+    out = []
+    for d, _, v in spot:
+        prior = [c for c in contract if c[1] <= d and 0 <= (d - c[0]).days <= max_age and c[2]]
+        if prior:
+            c = max(prior, key=lambda x: x[0])
+            out.append((d, d, round((v / c[2] - 1) * 100, 2)))
+    return out
 
 
 def capex_level(tickers, as_of):
@@ -479,7 +491,7 @@ def build_indicators(as_of):
         ("inv_ddr4", "DDR4 chips vs module: 8 chips' spot over the module spot", ["DRAM"], "tightness", 1, "x",
          sig["inv_ddr4"], "tf_module_spot", "weekly", B, (0.9, 1.1)),
         ("spread_ddr4", "DDR4 8Gb spot premium over the latest contract price", ["DRAM"], "tightness", 1, "%",
-         sig["spread_ddr4"], "tf_dram_contract", "monthly", B, (-10, 10)),
+         sig["spread_ddr4"], "tf_dram_contract", "weekly", B, (-10, 10)),
         ("mom_wafer", "NAND wafer spot momentum (last 13 weeks vs the 13 before)", ["NAND"], "tightness", 1, "%",
          sig["mom_wafer"], "tf_wafer_spot", "weekly", B, (-5, 5)),
         ("mu_dio", "Micron inventory days", ["DRAM", "NAND"], "inventory", -1, "days", dio, "sec_mu", "quarterly", "z", None),
@@ -759,7 +771,21 @@ def signal_sections(ind, result, hist):
                    "Reliability": p["reliability"], "False-signal risk": p["risk"], "Data": p["status"]}
         row = {"id": p["id"], "name": p["name"], "framework": p["name"], "component": p["component"], "details": details,
                "sources": [list(x) for x in p["sources"]], "strongest_for": []}
-        if mr:
+        if mr and p["id"] == "new_fabs":
+            # dated by expected start: show the next opening and the one after, not the furthest date
+            run_d = today()
+            up = [x for x in mr if pdate(x["date"]) and pdate(x["date"]) >= run_d] or mr[-1:]
+            nxt, then = up[0], (up[1] if len(up) > 1 else None)
+            opening = lambda x: x["note"] + " (expected " + cat.fmt_date(x["date"], "monthly") + ")"  # noqa: E731
+            row.update(kind="manual", latest=_reading(1, "Next: " + opening(nxt), nxt["date"], p["frequency"]),
+                       previous=_reading(1, "Then: " + opening(then), then["date"], p["frequency"]) if then else None,
+                       impact={"code": "manual", "label": "Context · entered by hand"},
+                       meaning=(f"{len(up)} new fabs or phases are due between {cat.fmt_date(up[0]['date'], 'monthly')} and "
+                                f"{cat.fmt_date(up[-1]['date'], 'monthly')}: most new DRAM output arrives from mid-2027 into 2028, "
+                                "which sizes and times any easing. Shown for context; not scored."))
+            if nxt["source_url"].startswith("https://"):
+                row["sources"] = [["Source of the next opening", nxt["source_url"]]] + row["sources"]
+        elif mr:
             last, before = mr[-1], (mr[-2] if len(mr) > 1 else None)
             def show(x):
                 return cat.fmt_value(x["value"], x["unit"]) + (f" ({x['note']})" if x["note"] else "")
@@ -797,7 +823,8 @@ def signal_sections(ind, result, hist):
             meaning = (f"Quarterly change in the average of TrendForce's published {r.get('item', '')} prints for "
                        f"{cat.fmt_date(quarter_end(last), 'quarterly')}. Measured from the price pages, not an estimate; "
                        "what a PC maker's memory and storage costs track. Not an input.")
-            data = "measured from TrendForce's live price board and archived copies of it (at least two prints a quarter)"
+            data = ("measured from TrendForce's live price board and archived copies of it ("
+                    + ("at least two monthly prints a quarter" if prod == "PC DRAM" else "street prices are updated about once a quarter, so one print can set a quarter") + ")")
             src = [["Latest print used", r["source_url"]]]
         else:
             name = f"{prod} contract price: " + ("published forecast" if r["basis"] == "forecast" else "published figure")
@@ -929,6 +956,85 @@ def triggers(ind, changes, pcmp):
     return out
 
 
+# ---------------------------------------------------------------- executive summary (fixed rules, no AI)
+STATE_WORDS = {"Red": "rising cost pressure", "Green": "easing, flat to down", "Amber": "mixed signals", None: "no call"}
+
+
+def qlabel(q):
+    """'2027Q1' -> 'Q1 2027'."""
+    return f"Q{q[-1]} {q[:4]}"
+
+
+def qrange(qs):
+    a, b = qs[0], qs[-1]
+    return f"Q{a[-1]}–Q{b[-1]} {a[:4]}" if a[:4] == b[:4] else f"{qlabel(a)}–{qlabel(b)}"
+
+
+def _evidence(ind, product, sign):
+    """Up to two of the strongest Tier 1 readings that point the way of the call, in plain words."""
+    words = {
+        "inv_ddr5": lambda v: f"DDR5 chips cost {v:.2f}x the module they go into",
+        "mom_ddr5": lambda v: f"DDR5 spot's last-quarter average is {v:+.0f}% on the quarter before",
+        "spread_ddr4": lambda v: f"DDR4 spot sits {v:+.0f}% against the latest contract price",
+        "inv_ddr4": lambda v: f"DDR4 chips cost {v:.2f}x the module they go into",
+        "mom_ddr4": lambda v: f"DDR4 spot's last-quarter average is {v:+.0f}% on the quarter before",
+        "mom_wafer": lambda v: f"NAND wafer spot's last-quarter average is {v:+.0f}% on the quarter before",
+    }
+    out = []
+    for iid, f in words.items():  # in order of relevance to a PC maker: DDR5 before legacy DDR4
+        r = ind.get(iid)
+        if not r or product not in r["products"] or r["vote"] is None or r["latest"] is None or r["vote"] * sign <= 0 or r.get("stale"):
+            continue
+        out.append(f(r["latest"]))
+    return out[:2]
+
+
+def executive(result, ind, summ, pubs, pcl, trig, changes, run):
+    """A short, rule-built summary for leaders: the calls on a quarter timeline and four plain lines."""
+    now_q = quarter_of(run)
+    lines = []
+    for p in ("DRAM", "NAND"):
+        n, f = result[p]["near"], result[p]["far"]
+        rec = summ[p]["near"]["actual"]
+        def tag(r):
+            return "" if r["state"] in (None, "Amber") else " (validated)" if r["validated"] else " (not yet validated)"
+        head = f"{p}: {STATE_WORDS[n['state']]} in {qrange(n['quarters'])}{tag(n)}"
+        if f["state"] == n["state"] and n["state"] in ("Red", "Green"):
+            head += f", continuing into {qrange(f['quarters'])}{tag(f)}"
+        else:
+            head += f"; {STATE_WORDS[f['state']]} in {qrange(f['quarters'])}{tag(f)}"
+        sign = 1 if n["state"] == "Red" else -1 if n["state"] == "Green" else 0
+        ev = _evidence(ind, p, sign) if sign else []
+        pub = rd.next_forecast(pubs, p, run)
+        detail = []
+        if ev:
+            detail.append("; ".join(ev) + ".")
+        if pub:
+            pct = lambda x: "0%" if round(x) == 0 else f"{x:+.0f}%"  # noqa: E731
+            detail.append(f"TrendForce's published {qlabel(pub['quarter'])} forecast: {pct(pub['low'])} to {pct(pub['high'])}.")
+        if rec["calls"]:
+            detail.append(f"In past cycles this call for the next two quarters was right {rec['hits']} of {rec['calls']} times"
+                          + (f" (the naive 'last quarter repeats' guess: {rec['persistence_hit_rate']}%)." if rec.get("persistence_hit_rate") is not None else "."))
+        lines.append({"key": p, "head": head + ".", "detail": " ".join(detail)})
+    mc = next((c for c in pcl.get("configs", []) if c.get("now")), None)
+    if mc:
+        nxt = (mc.get("plan") or [None])[0]
+        t = (f"A {mc['name'].lower()} ({mc['spec']}) carries ${mc['now']['total']:,.0f} of memory and storage at public prices"
+             + (f", {1 + mc['vs_12m'] / 100:.1f}x a year ago" if mc.get("vs_12m") is not None else ""))
+        d = (f"Budget ${nxt['low']:,.0f} to ${nxt['high']:,.0f} for {qlabel(nxt['quarter'])} (middle ${nxt['mid']:,.0f}), from what "
+             "contract prices did after past quarters with the same readings." if nxt and nxt.get("quarter") else "")
+        lines.append({"key": "notebook", "head": t + ".", "detail": d})
+    fired = [x["title"] for x in trig if x.get("fired")]
+    wk = (("Alerts: " + "; ".join(fired) + ".") if fired else "No alert fired this week.") + " " + (
+        "Colour changes: " + "; ".join(f"{c['product']} {c['horizon']} {c['from']} to {c['to']}" for c in changes) + "."
+        if changes else "No colour changed since the last run.")
+    lines.append({"key": "week", "head": "This week", "detail": wk})
+    now_pubs = {p: [{"segment": f["segment"], "low": f["low"], "high": f["high"], "source": f["source"], "url": f["url"]}
+                    for f in pubs if f["product"] == p and f["quarter"] == now_q and f["low"] is not None] for p in ("DRAM", "NAND")}
+    return {"now_quarter": now_q, "now_label": qlabel(now_q), "now_published": now_pubs, "lines": lines,
+            "timeline": [qlabel(add_quarters(now_q, k)) for k in range(0, 5)]}
+
+
 # The replay scores the current rules and three alternatives on the same dates: the document's weights instead of
 # equal group weights, each with and without the confirmation gate. The page shows all four.
 REPLAY_CONFIGS = {
@@ -972,8 +1078,8 @@ def main():
     same_method = prev.pop("_method", None) == METHOD_VERSION  # a rule change is not a market change: no alert for it
     states = confirm_states(result, run.isoformat())
     hist = contract_history()
-    hist["PC DRAM"] = pc.quarterly_outcome(pc.PC_DRAM_OUTCOME, "PC DRAM")
-    hist["Client SSD"] = pc.quarterly_outcome(pc.SSD_OUTCOME, "Client SSD")
+    hist["PC DRAM"] = pc.quarterly_outcome(pc.PC_DRAM_OUTCOME, "PC DRAM", until=run)
+    hist["Client SSD"] = pc.quarterly_outcome(pc.SSD_OUTCOME, "Client SSD", min_prints=1, until=run)
     pubs = rd.published_forecasts()
     readings = rd.build(ind, result, pubs, run, fiscal_label)
     sp = _spot()
@@ -986,6 +1092,9 @@ def main():
             r = result[p][hz]
             r["likely"] = rp.likely(ledger, p, hz, r["state"]) if r["state"] else {"n": 0}
             r["validated"], r["validation"] = summ[p][hz]["validated"], summ[p][hz]["why"]
+    for p in result:
+        for hz, (a, b) in rp.WINDOWS.items():
+            result[p][hz]["quarters"] = [add_quarters(quarter_of(run), k) for k in range(a, b + 1)]
     outlook = {p: rp.outlook(hist, ledger, p, result[p]["near"]["state"], result[p]["far"]["state"], run) for p in result}
     turns = {p: rp.turns(hist, ledger, p) for p in result}
     changes = []
@@ -1023,10 +1132,12 @@ def main():
         "price_compare": pcmp,
         "pc": pc.layer(run, outlook),
         "triggers": trig,
+        "executive": None,
         "contract_history": {p: [[q, v["qoq"], v["basis"], v["source_url"]] for q, v in sorted(h.items())] for p, h in hist.items()},
         "state_history": states,
         "fetch": {k: v for k, v in fetch_log.items() if isinstance(v, dict)},
     }
+    latest["executive"] = executive(result, {r["id"]: r for r in indicators}, summ, pubs, latest["pc"], trig, changes, run)
     write_json(path("history", "last_result.json"), {**result, "_method": METHOD_VERSION})
     write_json(f"{SITE_DATA}/latest.json", latest)
     flat = [{**{k: v for k, v in r.items() if k != "inputs"}, **{"inputs_" + k: v for k, v in r["inputs"].items()}} for r in ledger]

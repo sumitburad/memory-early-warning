@@ -116,3 +116,39 @@ ul.alerts li.fired { font-weight: 600; }
 ul.alerts li.fired .subl { font-weight: 400; }
 tr.inuse td { background: rgba(47, 111, 219, 0.06); }
 tr.inuse td.nm { font-weight: 600; }
+
+/* Executive summary: the calls on a quarter timeline */
+.exec h2 { margin-bottom: 2px; }
+.timeline { display: grid; grid-template-columns: 64px 1.1fr repeat(4, 1fr); gap: 6px; margin: 12px 0 6px; align-items: stretch; }
+.tl-h { font-size: 12px; font-weight: 600; color: var(--muted); text-align: center; padding: 2px 0; border-bottom: 2px solid var(--line); }
+.tl-h.tl-now { color: var(--fg); }
+.tl-p { font-weight: 700; font-size: 15px; align-self: center; }
+.tl-now-cell { border: 1px dashed var(--line); border-radius: 8px; padding: 6px 8px; background: color-mix(in srgb, var(--line) 25%, transparent); }
+.tl-small { font-size: 12px; color: var(--muted); line-height: 1.35; }
+.band { border-radius: 8px; padding: 8px 10px; line-height: 1.3; }
+.band .bq { font-size: 11px; font-weight: 600; opacity: .9; text-transform: uppercase; letter-spacing: .03em; }
+.band .bs { font-size: 18px; font-weight: 700; margin: 2px 0; }
+.band .bv, .band .bp { font-size: 12px; opacity: .95; }
+.band.red { background: var(--red); color: var(--on-red); }
+.band.amber { background: var(--amber); color: var(--on-amber); }
+.band.green { background: var(--green); color: var(--on-green); }
+.band.nocall { border: 1px dashed var(--line); color: var(--muted); }
+/* not yet validated: the same colour, striped and lighter, so it reads as a scenario */
+.band.nv.red { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--red) 70%, transparent) 0 10px, color-mix(in srgb, var(--red) 52%, transparent) 10px 20px); color: var(--fg); }
+.band.nv.green { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--green) 70%, transparent) 0 10px, color-mix(in srgb, var(--green) 52%, transparent) 10px 20px); color: var(--fg); }
+.band.nv.amber { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--amber) 70%, transparent) 0 10px, color-mix(in srgb, var(--amber) 52%, transparent) 10px 20px); color: var(--fg); }
+.swatch { display: inline-block; width: 18px; height: 10px; border-radius: 2px; margin: 0 4px 0 8px; vertical-align: middle; }
+.swatch.nv { background: repeating-linear-gradient(135deg, #9aa3ad 0 4px, #d5d9de 4px 8px); }
+ul.exec-lines { list-style: none; padding: 0; margin: 10px 0 6px; }
+ul.exec-lines li { padding: 7px 0 7px 12px; border-left: 3px solid var(--line); margin: 6px 0; }
+ul.exec-lines li.ex-DRAM, ul.exec-lines li.ex-NAND { border-left-color: var(--accent); }
+ul.exec-lines li .subl { display: block; font-size: 13px; margin-top: 2px; }
+details.calldetails { margin: 8px 0 0; }
+details.calldetails > summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 14px; padding: 4px 0; }
+details.calldetails .cards { margin-top: 8px; }
+@media (max-width: 720px) {
+  .timeline { display: block; }
+  .tl-h { display: none; }
+  .tl-p { margin: 12px 0 4px; }
+  .tl-now-cell, .band { margin: 6px 0; }
+}

@@ -61,9 +61,10 @@ def month_ends(start, end):
     return out
 
 
-def quarterly_outcome(sids, label):
+def quarterly_outcome(sids, label, min_prints=2, until=None):
     """Realized quarterly change of the average price, measured from TrendForce's own published prints (archived
-    and live). A quarter counts only when both it and the quarter before have at least two prints of the same item."""
+    and live). A quarter counts only when both it and the quarter before have at least min_prints prints of the same
+    item (contract prints are monthly; SSD street prices are updated about once a quarter, so one print is used)."""
     out = {}
     for sid in reversed(sids):          # earlier sids win
         by_q = {}
@@ -71,7 +72,9 @@ def quarterly_outcome(sids, label):
             by_q.setdefault(quarter_of(d), []).append((v, url))
         for q in sorted(by_q):
             p = add_quarters(q, -1)
-            if p in by_q and len(by_q[q]) >= 2 and len(by_q[p]) >= 2:
+            if until and quarter_end(q) > until:
+                continue  # a quarter still in progress is not an outcome yet
+            if p in by_q and len(by_q[q]) >= min_prints and len(by_q[p]) >= min_prints:
                 cur, prev = st.mean(v for v, _ in by_q[q]), st.mean(v for v, _ in by_q[p])
                 out[q] = {"qoq": round((cur / prev - 1) * 100, 1), "basis": "measured", "low": None, "high": None,
                           "source_url": by_q[q][-1][1], "item": S.SERIES[sid]["label"], "prints": len(by_q[q])}

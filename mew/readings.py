@@ -109,8 +109,8 @@ def build(ind, result, pubs, today, fiscal_label):
                                        + (" (inverted: the chips cost more than the module)." if iv["latest"] >= 1 else "."))
             sp = ind["spread_ddr4"]
             if sp["latest"] is not None:
-                level_lines.append(f"DDR4 8Gb spot sat {sp['latest']:+.0f}% against the {sp['as_of'][:7]} contract price "
-                                   "(legacy chip, same month; there is no free DDR5 chip contract price).")
+                level_lines.append(f"DDR4 8Gb spot sat {sp['latest']:+.0f}% against the latest published contract price "
+                                   f"in the week of {sp['as_of']} (legacy chip; there is no free DDR5 chip contract price).")
                 if level_p == "unknown":
                     level_p = "up" if sp["latest"] > 0 else "down"
         else:
@@ -149,7 +149,7 @@ def build(ind, result, pubs, today, fiscal_label):
             sup_lines.append("Allocation of wafers to servers versus PCs: no free data (TrendForce, paid).")
         sup_p = _pressure_from_vote(inv["vote"]) if inv["vote"] is not None else "unknown"
         if nf:
-            pub_line = f"Published forecast for {nf['quarter']}: {nf['segment']} contract prices {_range(nf)} ({nf['source']}, {nf['published']})."
+            pub_line = f"Published forecast for Q{nf['quarter'][-1]} {nf['quarter'][:4]}: {nf['segment']} contract prices {_range(nf)} ({nf['source']}, {nf['published']})."
         else:
             pub_line = "No published contract forecast for next quarter is on file."
         # decision gate
@@ -170,7 +170,7 @@ def build(ind, result, pubs, today, fiscal_label):
             above = ind["spread_ddr4"]["latest"] > 0
             gate.append({"rule": "Use spot only for qualified parts", "test": "Do landed cost and delivery beat the contract option?",
                          "status": "No" if above else "Check",
-                         "evidence": (f"Spot was {ind['spread_ddr4']['latest']:+.0f}% against the same month's contract price (DDR4 8Gb)."
+                         "evidence": (f"Spot was {ind['spread_ddr4']['latest']:+.0f}% against the latest published contract price (DDR4 8Gb)."
                                       + (" Spot is the dearer option." if above else " Check qualification, landed cost and delivery."))})
         else:
             gate.append({"rule": "Use spot only for qualified parts", "test": "Do landed cost and delivery beat the contract option?",

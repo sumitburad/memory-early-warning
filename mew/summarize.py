@@ -218,7 +218,8 @@ def rules_text(latest, data):
         words = []
         for g in order:
             v = r["groups"][g]["vote"]
-            words.append(names[g].lower() + (" has no data" if v is None else " points up" if v > 0 else " points down" if v < 0 else " is neutral"))
+            nm = names[g].lower().replace("ai ", "AI ")
+            words.append(nm + (" has no data" if v is None else " points up" if v > 0 else " points down" if v < 0 else " is neutral"))
         return ", ".join(words)
     d, n = drivers("DRAM"), drivers("NAND")
     summary = (f"For both DRAM and NAND, {d}." if d == n else f"DRAM: {d}. NAND: {n}.")
