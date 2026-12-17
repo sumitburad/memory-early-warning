@@ -82,7 +82,11 @@
     "rose": 4
    },
    "validated": true,
-   "validation": "Beat the persistence rule on the same realized quarters."
+   "validation": "Beat the persistence rule on the same realized quarters.",
+   "quarters": [
+    "2027Q1",
+    "2027Q2"
+   ]
   },
   "far": {
    "horizon": "quarters 3-4",
@@ -99,14 +103,18 @@
    "raw_state": "Red",
    "pending": null,
    "likely": {
-    "n": 3,
-    "median": -6.6,
-    "p25": -21.5,
-    "p75": 103.6,
-    "rose": 1
+    "n": 4,
+    "median": 90.9,
+    "p25": -14.1,
+    "p75": 194.8,
+    "rose": 2
    },
    "validated": false,
-   "validation": "Did no better than assuming the last quarter repeats, on the same realized quarters."
+   "validation": "Did no better than assuming the last quarter repeats, on the same realized quarters.",
+   "quarters": [
+    "2027Q3",
+    "2027Q4"
+   ]
   }
  },
  "NAND": {
@@ -187,7 +195,11 @@
     "rose": 2
    },
    "validated": false,
-   "validation": "Only 6 calls on realized quarters."
+   "validation": "Only 6 calls on realized quarters.",
+   "quarters": [
+    "2027Q1",
+    "2027Q2"
+   ]
   },
   "far": {
    "horizon": "quarters 3-4",
@@ -211,7 +223,11 @@
     "rose": 3
    },
    "validated": true,
-   "validation": "Beat the persistence rule on the same realized quarters."
+   "validation": "Beat the persistence rule on the same realized quarters.",
+   "quarters": [
+    "2027Q3",
+    "2027Q4"
+   ]
   }
  },
  "_method": "2026-12-16 document tiers"

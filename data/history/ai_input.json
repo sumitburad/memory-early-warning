@@ -1,5 +1,5 @@
 {
- "run_date": "2026-12-16",
+ "run_date": "2026-12-17",
  "products": {
   "DRAM": {
    "near": {
@@ -37,15 +37,15 @@
     "validated_in_replay": false,
     "validation_note": "Did no better than assuming the last quarter repeats, on the same realized quarters.",
     "after_past_quarters_in_this_state_realized_only": {
-     "n": 3,
-     "median": -6.6,
-     "p25": -21.5,
-     "p75": 103.6,
-     "rose": 1
+     "n": 4,
+     "median": 90.9,
+     "p25": -14.1,
+     "p75": 194.8,
+     "rose": 2
     },
-    "replay_calls_realized": 10,
-    "replay_hit_rate_pct": 30,
-    "persistence_hit_rate_same_dates_pct": 44,
+    "replay_calls_realized": 11,
+    "replay_hit_rate_pct": 36,
+    "persistence_hit_rate_same_dates_pct": 40,
     "missed_increases": 5,
     "false_alarms": 2,
     "held_at_amber_by_confirmation": null
@@ -79,19 +79,19 @@
    "readings": {
     "price_level": [
      "PC module contract (DDR5 8GB SO-DIMM): $165.00 at the 2026-10-30 print, +24.1% on the previous print.",
-     "DDR5 chips against the module they go into: 1.75x at the 2026-12-16 module print (inverted: the chips cost more than the module).",
-     "DDR4 chips against the module they go into: 3.40x at the 2026-12-16 module print (inverted: the chips cost more than the module).",
-     "DDR4 8Gb spot sat +70% against the 2026-10 contract price (legacy chip, same month; there is no free DDR5 chip contract price)."
+     "DDR5 chips against the module they go into: 1.71x at the 2026-12-16 module print (inverted: the chips cost more than the module).",
+     "DDR4 chips against the module they go into: 3.35x at the 2026-12-16 module print (inverted: the chips cost more than the module).",
+     "DDR4 8Gb spot sat +43% against the latest published contract price in the week of 2026-12-17 (legacy chip; there is no free DDR5 chip contract price)."
     ],
     "momentum": [
-     "DDR4 8Gb spot: -9.9% over 4 weeks and -11.2% over 13 weeks (cooling).",
-     "DDR5 16Gb spot: -11.7% over 4 weeks and -2.1% over 13 weeks (cooling)."
+     "DDR4 8Gb spot: -11.6% over 4 weeks and -12.9% over 13 weeks (cooling).",
+     "DDR5 16Gb spot: -13.7% over 4 weeks and -4.3% over 13 weeks (cooling)."
     ],
     "supply": [
      "Micron inventory: 131 days (FQ4 FY26, quarter to 3 Sep 2026, SEC filing 9 Oct 2026), within the range of its last 8 quarters.",
      "HBM's share of DRAM wafers is expected to rise about 10 points over the next year (public estimate, 2026-09-29), leaving fewer wafers for PC and other standard DRAM."
     ],
-    "published_forecast": "Published forecast for 2027Q1: Conventional DRAM contract prices +3% to +8% (KitGuru (reporting TrendForce), 2026-11-28)."
+    "published_forecast": "Published forecast for Q1 2027: Conventional DRAM contract prices +3% to +8% (KitGuru (reporting TrendForce), 2026-11-28)."
    },
    "decision_gate": [
     {
@@ -196,7 +196,7 @@
      "Micron inventory: 131 days (FQ4 FY26, quarter to 3 Sep 2026, SEC filing 9 Oct 2026), within the range of its last 8 quarters.",
      "Allocation of wafers to servers versus PCs: no free data (TrendForce, paid)."
     ],
-    "published_forecast": "Published forecast for 2027Q1: NAND Flash (all products) contract prices -5% to 0% (TrendForce, 2026-11-19)."
+    "published_forecast": "Published forecast for Q1 2027: NAND Flash (all products) contract prices -5% to 0% (TrendForce, 2026-11-19)."
    },
    "decision_gate": [
     {
@@ -225,10 +225,10 @@
    ],
    "counts_toward_score": true,
    "group": "Market tightness",
-   "latest": 7.55,
+   "latest": 7.42,
    "unit": "%",
-   "as_of": "2026-12-16",
-   "display": "7.5%",
+   "as_of": "2026-12-17",
+   "display": "7.4%",
    "z_vs_trailing_8": null,
    "vote": 1,
    "rule": "band",
@@ -236,7 +236,7 @@
     -5,
     5
    ],
-   "change_vs_4_readings_ago": -11.25
+   "change_vs_4_readings_ago": -11.38
   },
   {
    "name": "DDR5 16Gb spot momentum (last 13 weeks vs the 13 before)",
@@ -245,10 +245,10 @@
    ],
    "counts_toward_score": true,
    "group": "Market tightness",
-   "latest": 15.13,
+   "latest": 14.96,
    "unit": "%",
-   "as_of": "2026-12-16",
-   "display": "15.1%",
+   "as_of": "2026-12-17",
+   "display": "15.0%",
    "z_vs_trailing_8": null,
    "vote": 1,
    "rule": "band",
@@ -256,7 +256,7 @@
     -5,
     5
    ],
-   "change_vs_4_readings_ago": -6.04
+   "change_vs_4_readings_ago": -6.21
   },
   {
    "name": "DDR5 chips vs module: 8 x 16Gb chip spot over the 16GB module spot",
@@ -265,10 +265,10 @@
    ],
    "counts_toward_score": true,
    "group": "Market tightness",
-   "latest": 1.747,
+   "latest": 1.707,
    "unit": "x",
    "as_of": "2026-12-16",
-   "display": "1.75x",
+   "display": "1.71x",
    "z_vs_trailing_8": null,
    "vote": 1,
    "rule": "band",
@@ -276,7 +276,7 @@
     0.9,
     1.1
    ],
-   "change_vs_4_readings_ago": -0.23
+   "change_vs_4_readings_ago": -0.27
   },
   {
    "name": "DDR4 chips vs module: 8 chips' spot over the module spot",
@@ -285,10 +285,10 @@
    ],
    "counts_toward_score": true,
    "group": "Market tightness",
-   "latest": 3.4,
+   "latest": 3.351,
    "unit": "x",
    "as_of": "2026-12-16",
-   "display": "3.40x",
+   "display": "3.35x",
    "z_vs_trailing_8": null,
    "vote": 1,
    "rule": "band",
@@ -296,7 +296,7 @@
     0.9,
     1.1
    ],
-   "change_vs_4_readings_ago": -0.43
+   "change_vs_4_readings_ago": -0.48
   },
   {
    "name": "DDR4 8Gb spot premium over the latest contract price",
@@ -305,10 +305,10 @@
    ],
    "counts_toward_score": true,
    "group": "Market tightness",
-   "latest": 70.4,
+   "latest": 43.13,
    "unit": "%",
-   "as_of": "2026-10-30",
-   "display": "70.4%",
+   "as_of": "2026-12-17",
+   "display": "43.1%",
    "z_vs_trailing_8": null,
    "vote": 1,
    "rule": "band",
@@ -316,7 +316,7 @@
     -10,
     10
    ],
-   "change_vs_4_readings_ago": -3.6
+   "change_vs_4_readings_ago": -25.14
   },
   {
    "name": "NAND wafer spot momentum (last 13 weeks vs the 13 before)",
@@ -510,15 +510,15 @@
    ],
    "counts_toward_score": false,
    "group": "context only",
-   "latest": 53.2,
+   "latest": 52.0,
    "unit": "$ per chip",
-   "as_of": "2026-12-16",
-   "display": "$53.20 per chip",
-   "z_vs_trailing_8": 1.18,
+   "as_of": "2026-12-17",
+   "display": "$52.00 per chip",
+   "z_vs_trailing_8": 1.12,
    "vote": 1,
    "rule": "z",
    "band": null,
-   "change_vs_4_readings_ago": -7.47
+   "change_vs_4_readings_ago": -8.67
   },
   {
    "name": "DDR4 8Gb spot price",
@@ -527,15 +527,15 @@
    ],
    "counts_toward_score": false,
    "group": "context only",
-   "latest": 40.143,
+   "latest": 39.36,
    "unit": "$ per chip",
-   "as_of": "2026-12-16",
-   "display": "$40.14 per chip",
-   "z_vs_trailing_8": 1.04,
+   "as_of": "2026-12-17",
+   "display": "$39.36 per chip",
+   "z_vs_trailing_8": 0.99,
    "vote": 1,
    "rule": "z",
    "band": null,
-   "change_vs_4_readings_ago": -3.61
+   "change_vs_4_readings_ago": -4.39
   },
   {
    "name": "512Gb TLC NAND wafer spot price",
@@ -616,15 +616,15 @@
    ],
    "counts_toward_score": false,
    "group": "context only",
-   "latest": 784.8,
+   "latest": 801.79,
    "unit": "$",
    "as_of": "2026-12-14",
-   "display": "$784.80",
-   "z_vs_trailing_8": 1.07,
+   "display": "$801.79",
+   "z_vs_trailing_8": 1.12,
    "vote": 1,
    "rule": "z",
    "band": null,
-   "change_vs_4_readings_ago": 190.29
+   "change_vs_4_readings_ago": 207.28
   },
   {
    "name": "SK hynix share price",
@@ -633,15 +633,15 @@
    ],
    "counts_toward_score": false,
    "group": "context only",
-   "latest": 1176000.0,
+   "latest": 1223000.0,
    "unit": "KRW",
    "as_of": "2026-12-14",
-   "display": "₩1,176,000",
-   "z_vs_trailing_8": 0.51,
+   "display": "₩1,223,000",
+   "z_vs_trailing_8": 0.58,
    "vote": 1,
    "rule": "z",
    "band": null,
-   "change_vs_4_readings_ago": 84139.62
+   "change_vs_4_readings_ago": 131139.62
   },
   {
    "name": "Brent crude price (energy cost proxy)",
@@ -651,15 +651,15 @@
    ],
    "counts_toward_score": false,
    "group": "context only",
-   "latest": 84.71,
+   "latest": 86.41,
    "unit": "$ per barrel",
    "as_of": "2026-12-14",
-   "display": "$84.71 per barrel",
-   "z_vs_trailing_8": 0.33,
+   "display": "$86.41 per barrel",
+   "z_vs_trailing_8": 0.43,
    "vote": 0,
    "rule": "z",
    "band": null,
-   "change_vs_4_readings_ago": -7.86
+   "change_vs_4_readings_ago": -6.16
   }
  ],
  "pc_cost_per_notebook_public_prices": [

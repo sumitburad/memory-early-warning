@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-16T18:11:16+00:00",
- "run_date": "2026-12-16",
- "input_bytes": 14105,
+ "generated": "2026-12-17T05:51:58+00:00",
+ "run_date": "2026-12-17",
+ "input_bytes": 14137,
  "source": "rules",
  "note": "The evidence conflicts this week, so the note is written by fixed rules and no AI was used.",
  "conflicts": {
@@ -12,13 +12,13 @@
  "text": {
   "states": "DRAM: Red for the next one to two quarters (upward cost pressure); Red for quarters three and four (upward cost pressure; not validated). NAND: Green for the next one to two quarters (easing: flat to down; not validated); Green for quarters three and four (easing: flat to down).",
   "headline": "DRAM spot is cooling; near-term contract and allocation risk remains. NAND is showing earlier easing; confirm pass-through in client SSD quotes.",
-  "summary": "DRAM: market tightness points up, supplier inventory is neutral, ai demand points up. NAND: market tightness points down, supplier inventory is neutral, ai demand points up. Groups pointing in opposite directions make the readings mixed, so this note is written by fixed rules.",
-  "dram": "DRAM spot is cooling; near-term contract and allocation risk remains. DDR4 8Gb spot: -9.9% over 4 weeks and -11.2% over 13 weeks (cooling). Published forecast for 2027Q1: Conventional DRAM contract prices +3% to +8% (KitGuru (reporting TrendForce), 2026-11-28).",
-  "nand": "NAND is showing earlier easing; confirm pass-through in client SSD quotes. 512Gb TLC wafer spot: -37.7% over 4 weeks and -51.4% over 13 weeks (cooling). Published forecast for 2027Q1: NAND Flash (all products) contract prices -5% to 0% (TrendForce, 2026-11-19).",
-  "likely_scenario": "DRAM, the next one to two quarters: after 4 realized past quarters in this state, contract prices moved a median of +108.0% (middle half +22.8% to +194.8%). The evidence is thin. DRAM, quarters three and four: after 3 realized past quarters in this state, contract prices moved a median of -6.6% (middle half -21.5% to +103.6%). The evidence is thin. Not validated: treat as a planning scenario. NAND, the next one to two quarters: after 5 realized past quarters in this state, contract prices moved a median of -27.8% (middle half -28.2% to +3.5%). Not validated: treat as a planning scenario. NAND, quarters three and four: after 6 realized past quarters in this state, contract prices moved a median of -1.4% (middle half -22.7% to +7.0%).",
+  "summary": "DRAM: market tightness points up, supplier inventory is neutral, AI demand points up. NAND: market tightness points down, supplier inventory is neutral, AI demand points up. Groups pointing in opposite directions make the readings mixed, so this note is written by fixed rules.",
+  "dram": "DRAM spot is cooling; near-term contract and allocation risk remains. DDR4 8Gb spot: -11.6% over 4 weeks and -12.9% over 13 weeks (cooling). Published forecast for Q1 2027: Conventional DRAM contract prices +3% to +8% (KitGuru (reporting TrendForce), 2026-11-28).",
+  "nand": "NAND is showing earlier easing; confirm pass-through in client SSD quotes. 512Gb TLC wafer spot: -37.7% over 4 weeks and -51.4% over 13 weeks (cooling). Published forecast for Q1 2027: NAND Flash (all products) contract prices -5% to 0% (TrendForce, 2026-11-19).",
+  "likely_scenario": "DRAM, the next one to two quarters: after 4 realized past quarters in this state, contract prices moved a median of +108.0% (middle half +22.8% to +194.8%). The evidence is thin. DRAM, quarters three and four: after 4 realized past quarters in this state, contract prices moved a median of +90.9% (middle half -14.1% to +194.8%). The evidence is thin. Not validated: treat as a planning scenario. NAND, the next one to two quarters: after 5 realized past quarters in this state, contract prices moved a median of -27.8% (middle half -28.2% to +3.5%). Not validated: treat as a planning scenario. NAND, quarters three and four: after 6 realized past quarters in this state, contract prices moved a median of -1.4% (middle half -22.7% to +7.0%).",
   "watch": [
-   "DDR4 8Gb spot premium over the latest contract price: 70.4% (2026-10-30)",
    "PC makers' inventory days (HP Inc. and Dell): 58 days (2026-09-30)",
+   "DDR4 8Gb spot premium over the latest contract price: 43.1% (2026-12-17)",
    "Hyperscaler capex per quarter: $230.42bn (2026-09-30)"
   ],
   "caveats": "Not validated in the replay: DRAM quarters three and four; NAND the next one to two quarters. All sources refreshed this week."

@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-16T18:11:16+00:00",
- "run_date": "2026-12-16",
+ "generated": "2026-12-17T05:51:57+00:00",
+ "run_date": "2026-12-17",
  "method": {
   "lookback_days": 730,
   "vote_threshold_z": 0.5,
@@ -124,7 +124,11 @@
      "rose": 4
     },
     "validated": true,
-    "validation": "Beat the persistence rule on the same realized quarters."
+    "validation": "Beat the persistence rule on the same realized quarters.",
+    "quarters": [
+     "2027Q1",
+     "2027Q2"
+    ]
    },
    "far": {
     "horizon": "quarters 3-4",
@@ -141,14 +145,18 @@
     "raw_state": "Red",
     "pending": null,
     "likely": {
-     "n": 3,
-     "median": -6.6,
-     "p25": -21.5,
-     "p75": 103.6,
-     "rose": 1
+     "n": 4,
+     "median": 90.9,
+     "p25": -14.1,
+     "p75": 194.8,
+     "rose": 2
     },
     "validated": false,
-    "validation": "Did no better than assuming the last quarter repeats, on the same realized quarters."
+    "validation": "Did no better than assuming the last quarter repeats, on the same realized quarters.",
+    "quarters": [
+     "2027Q3",
+     "2027Q4"
+    ]
    }
   },
   "NAND": {
@@ -229,7 +237,11 @@
      "rose": 2
     },
     "validated": false,
-    "validation": "Only 6 calls on realized quarters."
+    "validation": "Only 6 calls on realized quarters.",
+    "quarters": [
+     "2027Q1",
+     "2027Q2"
+    ]
    },
    "far": {
     "horizon": "quarters 3-4",
@@ -253,7 +265,11 @@
      "rose": 3
     },
     "validated": true,
-    "validation": "Beat the persistence rule on the same realized quarters."
+    "validation": "Beat the persistence rule on the same realized quarters.",
+    "quarters": [
+     "2027Q3",
+     "2027Q4"
+    ]
    }
   }
  },
@@ -263,16 +279,16 @@
    "level": {
     "lines": [
      "PC module contract (DDR5 8GB SO-DIMM): $165.00 at the 2026-10-30 print, +24.1% on the previous print.",
-     "DDR5 chips against the module they go into: 1.75x at the 2026-12-16 module print (inverted: the chips cost more than the module).",
-     "DDR4 chips against the module they go into: 3.40x at the 2026-12-16 module print (inverted: the chips cost more than the module).",
-     "DDR4 8Gb spot sat +70% against the 2026-10 contract price (legacy chip, same month; there is no free DDR5 chip contract price)."
+     "DDR5 chips against the module they go into: 1.71x at the 2026-12-16 module print (inverted: the chips cost more than the module).",
+     "DDR4 chips against the module they go into: 3.35x at the 2026-12-16 module print (inverted: the chips cost more than the module).",
+     "DDR4 8Gb spot sat +43% against the latest published contract price in the week of 2026-12-17 (legacy chip; there is no free DDR5 chip contract price)."
     ],
     "pressure": "up"
    },
    "momentum": {
     "lines": [
-     "DDR4 8Gb spot: -9.9% over 4 weeks and -11.2% over 13 weeks (cooling).",
-     "DDR5 16Gb spot: -11.7% over 4 weeks and -2.1% over 13 weeks (cooling)."
+     "DDR4 8Gb spot: -11.6% over 4 weeks and -12.9% over 13 weeks (cooling).",
+     "DDR5 16Gb spot: -13.7% over 4 weeks and -4.3% over 13 weeks (cooling)."
     ],
     "pressure": "down",
     "word": "cooling"
@@ -284,7 +300,7 @@
     ],
     "pressure": "neutral"
    },
-   "published": "Published forecast for 2027Q1: Conventional DRAM contract prices +3% to +8% (KitGuru (reporting TrendForce), 2026-11-28).",
+   "published": "Published forecast for Q1 2027: Conventional DRAM contract prices +3% to +8% (KitGuru (reporting TrendForce), 2026-11-28).",
    "next_forecast": {
     "product": "DRAM",
     "segment": "Conventional DRAM",
@@ -301,7 +317,7 @@
      "rule": "Protect committed builds",
      "test": "Does confirmed supply cover committed builds through your replenishment lead time?",
      "status": "Check internally",
-     "evidence": "Published forecast for 2027Q1: Conventional DRAM contract prices +3% to +8% (KitGuru (reporting TrendForce), 2026-11-28). Rising published prices make shortfalls costlier."
+     "evidence": "Published forecast for Q1 2027: Conventional DRAM contract prices +3% to +8% (KitGuru (reporting TrendForce), 2026-11-28). Rising published prices make shortfalls costlier."
     },
     {
      "rule": "Re-quote flexible volumes",
@@ -313,7 +329,7 @@
      "rule": "Use spot only for qualified parts",
      "test": "Do landed cost and delivery beat the contract option?",
      "status": "No",
-     "evidence": "Spot was +70% against the same month's contract price (DDR4 8Gb). Spot is the dearer option."
+     "evidence": "Spot was +43% against the latest published contract price (DDR4 8Gb). Spot is the dearer option."
     }
    ],
    "conflicts": []
@@ -340,7 +356,7 @@
     ],
     "pressure": "neutral"
    },
-   "published": "Published forecast for 2027Q1: NAND Flash (all products) contract prices -5% to 0% (TrendForce, 2026-11-19).",
+   "published": "Published forecast for Q1 2027: NAND Flash (all products) contract prices -5% to 0% (TrendForce, 2026-11-19).",
    "next_forecast": {
     "product": "NAND",
     "segment": "NAND Flash (all products)",
@@ -357,7 +373,7 @@
      "rule": "Protect committed builds",
      "test": "Does confirmed supply cover committed builds through your replenishment lead time?",
      "status": "Check internally",
-     "evidence": "Published forecast for 2027Q1: NAND Flash (all products) contract prices -5% to 0% (TrendForce, 2026-11-19)."
+     "evidence": "Published forecast for Q1 2027: NAND Flash (all products) contract prices -5% to 0% (TrendForce, 2026-11-19)."
     },
     {
      "rule": "Re-quote flexible volumes",
@@ -481,12 +497,12 @@
    "source": "TrendForce DRAM price board (live) and archived DRAMeXchange price pages (Internet Archive)",
    "source_url": "https://www.trendforce.com/price/dram/dram_spot",
    "n": 469,
-   "latest": 7.55,
-   "as_of": "2026-12-16",
+   "latest": 7.42,
+   "as_of": "2026-12-17",
    "mean8": null,
    "z": null,
    "vote": 1,
-   "available": "2026-12-16",
+   "available": "2026-12-17",
    "stale": false,
    "history": [
     [
@@ -1126,8 +1142,8 @@
      9.5
     ],
     [
-     "2026-12-16",
-     7.55
+     "2026-12-17",
+     7.42
     ]
    ]
   },
@@ -1149,12 +1165,12 @@
    "source": "TrendForce DRAM price board (live) and archived DRAMeXchange price pages (Internet Archive)",
    "source_url": "https://www.trendforce.com/price/dram/dram_spot",
    "n": 110,
-   "latest": 15.13,
-   "as_of": "2026-12-16",
+   "latest": 14.96,
+   "as_of": "2026-12-17",
    "mean8": null,
    "z": null,
    "vote": 1,
-   "available": "2026-12-16",
+   "available": "2026-12-17",
    "stale": false,
    "history": [
     [
@@ -1594,8 +1610,8 @@
      15.96
     ],
     [
-     "2026-12-16",
-     15.13
+     "2026-12-17",
+     14.96
     ]
    ]
   },
@@ -1617,12 +1633,12 @@
    "source": "TrendForce module spot table (live board and archived copies)",
    "source_url": "https://www.trendforce.com/price/dram/dram_spot",
    "n": 53,
-   "latest": 1.747,
+   "latest": 1.707,
    "as_of": "2026-12-16",
    "mean8": null,
    "z": null,
    "vote": 1,
-   "available": "2026-12-16",
+   "available": "2026-12-17",
    "stale": false,
    "history": [
     [
@@ -1835,7 +1851,7 @@
     ],
     [
      "2026-12-16",
-     1.747
+     1.707
     ]
    ]
   },
@@ -1857,12 +1873,12 @@
    "source": "TrendForce module spot table (live board and archived copies)",
    "source_url": "https://www.trendforce.com/price/dram/dram_spot",
    "n": 235,
-   "latest": 3.4,
+   "latest": 3.351,
    "as_of": "2026-12-16",
    "mean8": null,
    "z": null,
    "vote": 1,
-   "available": "2026-12-16",
+   "available": "2026-12-17",
    "stale": false,
    "history": [
     [
@@ -2503,7 +2519,7 @@
     ],
     [
      "2026-12-16",
-     3.4
+     3.351
     ]
    ]
   },
@@ -2516,7 +2532,7 @@
    "group": "tightness",
    "direction": 1,
    "unit": "%",
-   "frequency": "monthly",
+   "frequency": "weekly",
    "rule": "band",
    "band": [
     -10,
@@ -2524,142 +2540,618 @@
    ],
    "source": "TrendForce DRAM contract table (live board and archived copies)",
    "source_url": "https://www.trendforce.com/price/dram/dram_contract",
-   "n": 32,
-   "latest": 70.4,
-   "as_of": "2026-10-30",
+   "n": 151,
+   "latest": 43.13,
+   "as_of": "2026-12-17",
    "mean8": null,
    "z": null,
    "vote": 1,
-   "available": "2026-12-13",
+   "available": "2026-12-17",
    "stale": false,
    "history": [
     [
-     "2018-09-17",
-     -9.9
+     "2018-09-23",
+     -10.27
+    ],
+    [
+     "2018-09-28",
+     -11.95
+    ],
+    [
+     "2018-10-05",
+     -12.09
+    ],
+    [
+     "2018-10-12",
+     -12.99
+    ],
+    [
+     "2018-10-21",
+     -13.81
+    ],
+    [
+     "2018-10-26",
+     -14.86
+    ],
+    [
+     "2018-11-01",
+     -15.51
+    ],
+    [
+     "2018-11-16",
+     -17.26
+    ],
+    [
+     "2018-11-23",
+     -17.58
+    ],
+    [
+     "2018-11-30",
+     -18.53
+    ],
+    [
+     "2018-12-07",
+     -20.27
+    ],
+    [
+     "2018-12-14",
+     -20.74
     ],
     [
      "2018-12-23",
-     -12.7
+     -12.71
+    ],
+    [
+     "2018-12-28",
+     -13.11
+    ],
+    [
+     "2019-01-05",
+     -15.21
+    ],
+    [
+     "2019-01-12",
+     -16.42
+    ],
+    [
+     "2019-01-20",
+     -18.45
+    ],
+    [
+     "2019-01-25",
+     -18.58
+    ],
+    [
+     "2019-02-01",
+     -18.71
     ],
     [
      "2019-02-15",
      -19.1
     ],
     [
+     "2019-03-28",
+     -36.77
+    ],
+    [
+     "2019-04-06",
+     -38.57
+    ],
+    [
+     "2019-04-10",
+     -40.04
+    ],
+    [
+     "2019-04-20",
+     -42.21
+    ],
+    [
+     "2019-05-04",
+     -46.59
+    ],
+    [
+     "2019-05-14",
+     -47.93
+    ],
+    [
      "2019-07-19",
-     -37.7
+     -37.73
     ],
     [
-     "2019-09-23",
-     -46.2
-    ],
-    [
-     "2019-11-18",
-     -53.0
-    ],
-    [
-     "2019-12-10",
-     -54.3
-    ],
-    [
-     "2020-02-29",
-     -42.9
-    ],
-    [
-     "2020-03-16",
-     -40.4
-    ],
-    [
-     "2020-04-04",
+     "2019-07-27",
      -39.4
     ],
     [
-     "2024-11-29",
-     12.4
+     "2019-08-05",
+     -39.45
     ],
     [
-     "2024-12-31",
-     8.3
+     "2019-08-22",
+     -41.72
+    ],
+    [
+     "2019-08-29",
+     -43.33
+    ],
+    [
+     "2019-09-21",
+     -46.17
+    ],
+    [
+     "2019-09-23",
+     -46.22
+    ],
+    [
+     "2019-10-05",
+     -48.45
+    ],
+    [
+     "2019-10-09",
+     -49.33
+    ],
+    [
+     "2019-10-18",
+     -50.17
+    ],
+    [
+     "2019-10-24",
+     -51.05
+    ],
+    [
+     "2019-11-17",
+     -53.05
+    ],
+    [
+     "2019-11-24",
+     -54.05
+    ],
+    [
+     "2019-11-27",
+     -54.22
+    ],
+    [
+     "2019-12-08",
+     -54.33
+    ],
+    [
+     "2019-12-15",
+     -50.5
+    ],
+    [
+     "2019-12-21",
+     -49.55
+    ],
+    [
+     "2019-12-26",
+     -49.5
+    ],
+    [
+     "2020-02-20",
+     -44.78
+    ],
+    [
+     "2020-02-29",
+     -42.88
+    ],
+    [
+     "2020-03-08",
+     -40.62
+    ],
+    [
+     "2020-03-15",
+     -40.05
+    ],
+    [
+     "2020-03-16",
+     -40.38
+    ],
+    [
+     "2020-04-04",
+     -39.38
+    ],
+    [
+     "2020-04-12",
+     -40.33
+    ],
+    [
+     "2020-04-16",
+     -41.95
+    ],
+    [
+     "2020-04-23",
+     -42.88
+    ],
+    [
+     "2020-04-30",
+     -44.67
+    ],
+    [
+     "2020-05-10",
+     -45.67
+    ],
+    [
+     "2020-05-16",
+     -47.27
+    ],
+    [
+     "2020-05-21",
+     -48.1
+    ],
+    [
+     "2020-05-29",
+     -48.92
+    ],
+    [
+     "2020-06-06",
+     -49.55
+    ],
+    [
+     "2020-06-12",
+     -50.52
+    ],
+    [
+     "2020-06-20",
+     -52.5
+    ],
+    [
+     "2020-07-02",
+     -53.85
     ],
     [
      "2025-01-24",
-     7.9
+     7.85
     ],
     [
-     "2025-02-27",
-     7.5
+     "2025-02-02",
+     8.0
     ],
     [
-     "2025-04-30",
-     9.0
+     "2025-02-07",
+     7.48
     ],
     [
-     "2025-06-30",
-     95.1
+     "2025-02-14",
+     7.33
     ],
     [
-     "2025-07-31",
-     28.7
+     "2025-02-20",
+     7.48
     ],
     [
-     "2025-08-29",
-     -14.1
+     "2025-03-07",
+     6.81
     ],
     [
-     "2025-09-30",
-     2.3
+     "2025-03-22",
+     12.96
     ],
     [
-     "2025-10-31",
-     44.0
+     "2025-03-27",
+     19.26
     ],
     [
-     "2025-11-28",
-     96.3
+     "2025-04-05",
+     22.44
     ],
     [
-     "2025-12-31",
-     163.4
+     "2025-04-11",
+     23.26
     ],
     [
-     "2026-01-30",
-     168.7
+     "2025-04-26",
+     29.48
     ],
     [
-     "2026-02-26",
-     153.1
+     "2025-04-29",
+     33.26
     ],
     [
-     "2026-03-31",
-     161.2
+     "2025-05-16",
+     58.37
     ],
     [
-     "2026-04-30",
-     103.0
+     "2025-05-30",
+     102.3
     ],
     [
-     "2026-05-29",
-     69.0
+     "2025-06-15",
+     128.79
     ],
     [
-     "2026-06-30",
-     74.0
+     "2025-06-16",
+     128.79
+    ],
+    [
+     "2025-06-25",
+     212.3
+    ],
+    [
+     "2025-07-01",
+     207.45
+    ],
+    [
+     "2025-07-11",
+     201.09
+    ],
+    [
+     "2025-07-18",
+     214.79
+    ],
+    [
+     "2025-07-27",
+     210.48
+    ],
+    [
+     "2025-08-16",
+     88.54
+    ],
+    [
+     "2025-08-18",
+     88.42
+    ],
+    [
+     "2025-08-28",
+     88.42
+    ],
+    [
+     "2025-09-05",
+     91.0
+    ],
+    [
+     "2025-09-12",
+     34.44
+    ],
+    [
+     "2025-09-20",
+     47.59
+    ],
+    [
+     "2025-10-02",
+     13.05
+    ],
+    [
+     "2025-10-09",
+     18.18
+    ],
+    [
+     "2025-10-15",
+     23.84
+    ],
+    [
+     "2025-10-23",
+     45.89
+    ],
+    [
+     "2025-11-02",
+     76.81
+    ],
+    [
+     "2025-11-09",
+     83.67
+    ],
+    [
+     "2025-11-14",
+     99.1
+    ],
+    [
+     "2025-11-22",
+     116.1
+    ],
+    [
+     "2025-11-29",
+     152.38
+    ],
+    [
+     "2025-12-05",
+     170.63
+    ],
+    [
+     "2025-12-14",
+     195.24
+    ],
+    [
+     "2025-12-21",
+     196.0
+    ],
+    [
+     "2025-12-28",
+     230.53
+    ],
+    [
+     "2026-01-02",
+     249.94
+    ],
+    [
+     "2026-01-05",
+     256.9
+    ],
+    [
+     "2026-01-17",
+     312.64
+    ],
+    [
+     "2026-01-24",
+     279.01
+    ],
+    [
+     "2026-01-28",
+     281.48
+    ],
+    [
+     "2026-02-06",
+     282.72
+    ],
+    [
+     "2026-02-14",
+     287.65
+    ],
+    [
+     "2026-02-22",
+     237.63
+    ],
+    [
+     "2026-03-01",
+     253.76
+    ],
+    [
+     "2026-03-07",
+     258.28
+    ],
+    [
+     "2026-03-11",
+     259.14
+    ],
+    [
+     "2026-03-18",
+     194.61
+    ],
+    [
+     "2026-03-24",
+     195.65
+    ],
+    [
+     "2026-04-01",
+     195.3
+    ],
+    [
+     "2026-04-10",
+     190.43
+    ],
+    [
+     "2026-04-24",
+     182.61
+    ],
+    [
+     "2026-05-01",
+     149.85
+    ],
+    [
+     "2026-05-16",
+     146.15
+    ],
+    [
+     "2026-05-24",
+     156.15
+    ],
+    [
+     "2026-05-28",
+     160.0
+    ],
+    [
+     "2026-06-03",
+     167.69
+    ],
+    [
+     "2026-06-13",
+     176.15
+    ],
+    [
+     "2026-06-16",
+     175.38
+    ],
+    [
+     "2026-06-23",
+     124.37
+    ],
+    [
+     "2026-07-03",
+     128.38
+    ],
+    [
+     "2026-07-11",
+     136.25
+    ],
+    [
+     "2026-07-19",
+     102.5
+    ],
+    [
+     "2026-07-26",
+     110.71
     ],
     [
      "2026-07-31",
-     75.5
+     100.53
     ],
     [
-     "2026-08-31",
-     73.2
+     "2026-08-07",
+     102.14
     ],
     [
-     "2026-09-30",
-     78.2
+     "2026-08-14",
+     103.41
     ],
     [
-     "2026-10-30",
-     70.4
+     "2026-08-18",
+     104.26
+    ],
+    [
+     "2026-08-25",
+     106.13
+    ],
+    [
+     "2026-09-06",
+     114.29
+    ],
+    [
+     "2026-09-12",
+     115.3
+    ],
+    [
+     "2026-09-19",
+     119.22
+    ],
+    [
+     "2026-09-26",
+     119.56
+    ],
+    [
+     "2026-10-02",
+     85.28
+    ],
+    [
+     "2026-10-11",
+     84.74
+    ],
+    [
+     "2026-10-18",
+     83.88
+    ],
+    [
+     "2026-10-25",
+     88.43
+    ],
+    [
+     "2026-11-01",
+     80.25
+    ],
+    [
+     "2026-11-08",
+     75.41
+    ],
+    [
+     "2026-11-13",
+     71.29
+    ],
+    [
+     "2026-11-20",
+     68.27
+    ],
+    [
+     "2026-11-27",
+     65.45
+    ],
+    [
+     "2026-12-04",
+     58.1
+    ],
+    [
+     "2026-12-13",
+     46.62
+    ],
+    [
+     "2026-12-17",
+     43.13
     ]
    ]
   },
@@ -6428,12 +6920,12 @@
    "source": "TrendForce DRAM price board (live) and archived DRAMeXchange price pages (Internet Archive)",
    "source_url": "https://www.trendforce.com/price/dram/dram_spot",
    "n": 122,
-   "latest": 53.2,
-   "as_of": "2026-12-16",
+   "latest": 52.0,
+   "as_of": "2026-12-17",
    "mean8": 28.743,
-   "z": 1.18,
+   "z": 1.12,
    "vote": 1,
-   "available": "2026-12-16",
+   "available": "2026-12-17",
    "stale": false,
    "lookback_n": 91,
    "history": [
@@ -6922,8 +7414,8 @@
      54.833
     ],
     [
-     "2026-12-16",
-     53.2
+     "2026-12-17",
+     52.0
     ]
    ]
   },
@@ -6942,12 +7434,12 @@
    "source": "TrendForce DRAM price board (live) and archived DRAMeXchange price pages (Internet Archive)",
    "source_url": "https://www.trendforce.com/price/dram/dram_spot",
    "n": 483,
-   "latest": 40.143,
-   "as_of": "2026-12-16",
+   "latest": 39.36,
+   "as_of": "2026-12-17",
    "mean8": 22.496,
-   "z": 1.04,
+   "z": 0.99,
    "vote": 1,
-   "available": "2026-12-16",
+   "available": "2026-12-17",
    "stale": false,
    "lookback_n": 93,
    "history": [
@@ -7588,8 +8080,8 @@
      40.321
     ],
     [
-     "2026-12-16",
-     40.143
+     "2026-12-17",
+     39.36
     ]
    ]
   },
@@ -9489,10 +9981,10 @@
    "source": "Micron share price (weekly close)",
    "source_url": "https://finance.yahoo.com/quote/MU",
    "n": 784,
-   "latest": 784.8,
+   "latest": 801.79,
    "as_of": "2026-12-14",
    "mean8": 415.574,
-   "z": 1.07,
+   "z": 1.12,
    "vote": 1,
    "available": "2026-12-14",
    "stale": false,
@@ -9548,7 +10040,7 @@
     ],
     [
      "2024-02-19",
-     85.292
+     85.2921
     ],
     [
      "2024-02-26",
@@ -9628,7 +10120,7 @@
     ],
     [
      "2024-07-08",
-     132.6945
+     132.6944
     ],
     [
      "2024-07-15",
@@ -9740,7 +10232,7 @@
     ],
     [
      "2025-01-20",
-     102.7778
+     102.7777
     ],
     [
      "2025-01-27",
@@ -9896,11 +10388,11 @@
     ],
     [
      "2025-10-20",
-     218.7716
+     218.7715
     ],
     [
      "2025-10-27",
-     223.5162
+     223.5161
     ],
     [
      "2025-11-03",
@@ -9912,7 +10404,7 @@
     ],
     [
      "2025-11-17",
-     207.1348
+     207.1347
     ],
     [
      "2025-11-24",
@@ -9924,11 +10416,11 @@
     ],
     [
      "2025-12-08",
-     240.8665
+     240.8664
     ],
     [
      "2025-12-15",
-     265.6184
+     265.6183
     ],
     [
      "2025-12-22",
@@ -9972,7 +10464,7 @@
     ],
     [
      "2026-03-02",
-     370.0293
+     370.0294
     ],
     [
      "2026-03-09",
@@ -9988,11 +10480,11 @@
     ],
     [
      "2026-03-30",
-     366.126
+     366.1261
     ],
     [
      "2026-04-06",
-     420.4592
+     420.4591
     ],
     [
      "2026-04-13",
@@ -10008,7 +10500,7 @@
     ],
     [
      "2026-05-04",
-     746.5776
+     746.5777
     ],
     [
      "2026-05-11",
@@ -10024,7 +10516,7 @@
     ],
     [
      "2026-06-01",
-     863.7412
+     863.7411
     ],
     [
      "2026-06-08",
@@ -10032,11 +10524,11 @@
     ],
     [
      "2026-06-15",
-     1133.6371
+     1133.6372
     ],
     [
      "2026-06-22",
-     1131.9778
+     1131.9777
     ],
     [
      "2026-06-29",
@@ -10136,7 +10628,7 @@
     ],
     [
      "2026-12-14",
-     784.8
+     801.79
     ]
    ]
   },
@@ -10154,11 +10646,11 @@
    "band": null,
    "source": "SK hynix share price (weekly close)",
    "source_url": "https://finance.yahoo.com/quote/000660.KS",
-   "n": 784,
-   "latest": 1176000.0,
+   "n": 783,
+   "latest": 1223000.0,
    "as_of": "2026-12-14",
-   "mean8": 835141.033,
-   "z": 0.51,
+   "mean8": 835141.028,
+   "z": 0.58,
    "vote": 1,
    "available": "2026-12-14",
    "stale": false,
@@ -10170,19 +10662,19 @@
     ],
     [
      "2023-12-04",
-     122681.2734
+     122681.2812
     ],
     [
      "2023-12-11",
-     134708.8594
+     134708.8438
     ],
     [
      "2023-12-18",
-     135286.1562
+     135286.1719
     ],
     [
      "2023-12-25",
-     136442.6562
+     136442.6719
     ],
     [
      "2024-01-01",
@@ -10190,15 +10682,15 @@
     ],
     [
      "2024-01-08",
-     129307.1484
+     129307.1562
     ],
     [
      "2024-01-15",
-     136249.8281
+     136249.8438
     ],
     [
      "2024-01-22",
-     131139.25
+     131139.2344
     ],
     [
      "2024-01-29",
@@ -10206,35 +10698,35 @@
     ],
     [
      "2024-02-05",
-     137696.2188
+     137696.2031
     ],
     [
      "2024-02-12",
-     141553.25
+     141553.2344
     ],
     [
      "2024-02-19",
-     155631.4531
+     155631.4375
     ],
     [
      "2024-02-26",
-     150617.2969
+     150617.2812
     ],
     [
      "2024-03-04",
-     165756.1719
+     165756.1406
     ],
     [
      "2024-03-11",
-     155438.5781
+     155438.5938
     ],
     [
      "2024-03-18",
-     163731.2188
+     163731.2031
     ],
     [
      "2024-03-25",
-     176752.0625
+     176752.0469
     ],
     [
      "2024-04-01",
@@ -10242,35 +10734,35 @@
     ],
     [
      "2024-04-08",
-     181001.8438
+     181001.8594
     ],
     [
      "2024-04-15",
-     167383.25
+     167383.2344
     ],
     [
      "2024-04-22",
-     171729.5938
+     171729.5781
     ],
     [
      "2024-04-29",
-     167286.6406
+     167286.6719
     ],
     [
      "2024-05-06",
-     173757.9219
+     173757.8906
     ],
     [
      "2024-05-13",
-     183416.5
+     183416.4844
     ],
     [
      "2024-05-20",
-     191819.4375
+     191819.4688
     ],
     [
      "2024-05-27",
-     182740.3906
+     182740.375
     ],
     [
      "2024-06-03",
@@ -10282,31 +10774,31 @@
     ],
     [
      "2024-06-17",
-     226010.8438
+     226010.8281
     ],
     [
      "2024-06-24",
-     228715.0312
+     228715.0156
     ],
     [
      "2024-07-01",
-     228231.4688
+     228231.4531
     ],
     [
      "2024-07-08",
-     225330.1875
+     225330.2031
     ],
     [
      "2024-07-15",
-     202603.7812
+     202603.7656
     ],
     [
      "2024-07-22",
-     185486.4062
+     185486.4219
     ],
     [
      "2024-07-29",
-     167498.6719
+     167498.7031
     ],
     [
      "2024-08-05",
@@ -10322,11 +10814,11 @@
     ],
     [
      "2024-08-26",
-     167982.2031
+     167982.2188
     ],
     [
      "2024-09-02",
-     151251.7031
+     151251.6875
     ],
     [
      "2024-09-09",
@@ -10338,39 +10830,39 @@
     ],
     [
      "2024-09-23",
-     178045.0
+     178045.0156
     ],
     [
      "2024-09-30",
-     168648.7344
+     168648.75
     ],
     [
      "2024-10-07",
-     180176.1562
+     180176.1406
     ],
     [
      "2024-10-14",
-     181435.4219
+     181435.4375
     ],
     [
      "2024-10-21",
-     194706.4688
+     194706.4844
     ],
     [
      "2024-10-28",
-     176495.1406
+     176495.125
     ],
     [
      "2024-11-04",
-     194222.125
+     194222.1094
     ],
     [
      "2024-11-11",
-     172620.3594
+     172620.375
     ],
     [
      "2024-11-18",
-     171167.3594
+     171167.3438
     ],
     [
      "2024-11-25",
@@ -10378,15 +10870,15 @@
     ],
     [
      "2024-12-02",
-     161867.9219
+     161867.9375
     ],
     [
      "2024-12-09",
-     170004.8906
+     170004.9062
     ],
     [
      "2024-12-16",
-     163224.0625
+     163224.0781
     ],
     [
      "2024-12-23",
@@ -10394,11 +10886,11 @@
     ],
     [
      "2024-12-30",
-     176204.5156
+     176204.5
     ],
     [
      "2025-01-06",
-     197128.1875
+     197128.2031
     ],
     [
      "2025-01-13",
@@ -10406,7 +10898,7 @@
     ],
     [
      "2025-01-20",
-     214080.25
+     214080.2812
     ],
     [
      "2025-01-27",
@@ -10418,11 +10910,11 @@
     ],
     [
      "2025-02-10",
-     203424.6719
+     203424.6562
     ],
     [
      "2025-02-17",
-     202940.3438
+     202940.3281
     ],
     [
      "2025-02-24",
@@ -10430,19 +10922,19 @@
     ],
     [
      "2025-03-03",
-     187580.7031
+     187580.6875
     ],
     [
      "2025-03-10",
-     199377.6094
+     199377.5938
     ],
     [
      "2025-03-17",
-     210102.0938
+     210102.0625
     ],
     [
      "2025-03-24",
-     194307.8594
+     194307.875
     ],
     [
      "2025-03-31",
@@ -10450,11 +10942,11 @@
     ],
     [
      "2025-04-07",
-     176271.2812
+     176271.2656
     ],
     [
      "2025-04-14",
-     170616.5312
+     170616.5469
     ],
     [
      "2025-04-21",
@@ -10462,7 +10954,7 @@
     ],
     [
      "2025-04-28",
-     181341.0312
+     181341.0156
     ],
     [
      "2025-05-05",
@@ -10470,15 +10962,15 @@
     ],
     [
      "2025-05-12",
-     199377.6094
+     199377.5938
     ],
     [
      "2025-05-19",
-     194990.3281
+     194990.3125
     ],
     [
      "2025-05-26",
-     199737.7188
+     199737.7031
     ],
     [
      "2025-06-02",
@@ -10490,7 +10982,7 @@
     ],
     [
      "2025-06-16",
-     251015.1094
+     251015.1406
     ],
     [
      "2025-06-23",
@@ -10498,7 +10990,7 @@
     ],
     [
      "2025-06-30",
-     264200.75
+     264200.7188
     ],
     [
      "2025-07-07",
@@ -10506,7 +10998,7 @@
     ],
     [
      "2025-07-14",
-     262735.6875
+     262735.6562
     ],
     [
      "2025-07-21",
@@ -10514,11 +11006,11 @@
     ],
     [
      "2025-07-28",
-     251991.8281
+     251991.8125
     ],
     [
      "2025-08-04",
-     250526.75
+     250526.7656
     ],
     [
      "2025-08-11",
@@ -10526,11 +11018,11 @@
     ],
     [
      "2025-08-18",
-     245154.8594
+     245154.8438
     ],
     [
      "2025-08-25",
-     263115.1562
+     263115.125
     ],
     [
      "2025-09-01",
@@ -10542,7 +11034,7 @@
     ],
     [
      "2025-09-15",
-     347722.8125
+     347722.8438
     ],
     [
      "2025-09-22",
@@ -10550,7 +11042,7 @@
     ],
     [
      "2025-09-29",
-     386847.8125
+     386847.7188
     ],
     [
      "2025-10-06",
@@ -10566,15 +11058,15 @@
     ],
     [
      "2025-10-27",
-     546770.9375
+     546770.875
     ],
     [
      "2025-11-03",
-     567311.5625
+     567311.5
     ],
     [
      "2025-11-10",
-     547749.0625
+     547749.125
     ],
     [
      "2025-11-17",
@@ -10602,7 +11094,7 @@
     ],
     [
      "2025-12-29",
-     662663.75
+     662663.6875
     ],
     [
      "2026-01-05",
@@ -10614,7 +11106,7 @@
     ],
     [
      "2026-01-19",
-     750757.875
+     750757.8125
     ],
     [
      "2026-01-26",
@@ -10626,7 +11118,7 @@
     ],
     [
      "2026-02-09",
-     861365.0
+     861364.9375
     ],
     [
      "2026-02-16",
@@ -10642,7 +11134,7 @@
     ],
     [
      "2026-03-09",
-     892373.25
+     892373.3125
     ],
     [
      "2026-03-16",
@@ -10650,7 +11142,7 @@
     ],
     [
      "2026-03-23",
-     914927.8125
+     914927.75
     ],
     [
      "2026-03-30",
@@ -10662,7 +11154,7 @@
     ],
     [
      "2026-04-13",
-     1106150.625
+     1106150.5
     ],
     [
      "2026-04-20",
@@ -10678,7 +11170,7 @@
     ],
     [
      "2026-05-11",
-     1783765.875
+     1783766.0
     ],
     [
      "2026-05-18",
@@ -10802,7 +11294,7 @@
     ],
     [
      "2026-12-14",
-     1176000.0
+     1223000.0
     ]
    ]
   },
@@ -10821,11 +11313,11 @@
    "band": null,
    "source": "Brent crude futures, weekly close (EIA publishes the spot series)",
    "source_url": "https://finance.yahoo.com/quote/BZ%3DF",
-   "n": 784,
-   "latest": 84.71,
+   "n": 783,
+   "latest": 86.41,
    "as_of": "2026-12-14",
    "mean8": 79.485,
-   "z": 0.33,
+   "z": 0.43,
    "vote": 0,
    "available": "2026-12-14",
    "stale": false,
@@ -11469,7 +11961,7 @@
     ],
     [
      "2026-12-14",
-     84.71
+     86.41
     ]
    ]
   }
@@ -11499,10 +11991,10 @@
      "component": "DRAM",
      "kind": "scored",
      "latest": {
-      "value": 15.13,
-      "display": "15.1%",
-      "as_of": "2026-12-16",
-      "date": "16 Dec 2026"
+      "value": 14.96,
+      "display": "15.0%",
+      "as_of": "2026-12-17",
+      "date": "17 Dec 2026"
      },
      "previous": {
       "value": 15.96,
@@ -11514,7 +12006,7 @@
       "code": "up",
       "label": "Pushes DRAM costs up"
      },
-     "meaning": "Down 0.8 pts since 13 Dec 2026; at 15.1% it is at or above 5.0%, which has led contract prices up by 1–2 quarters.",
+     "meaning": "Down 1.0 pts since 13 Dec 2026; at 15.0% it is at or above 5.0%, which has led contract prices up by 1–2 quarters.",
      "strongest_for": [],
      "details": {
       "Measured here": "TrendForce DDR5 16Gb (2Gx8) 4800/5600 spot: last 13 weeks against the 13 before",
@@ -11542,10 +12034,10 @@
      "component": "DRAM",
      "kind": "scored",
      "latest": {
-      "value": 7.55,
-      "display": "7.5%",
-      "as_of": "2026-12-16",
-      "date": "16 Dec 2026"
+      "value": 7.42,
+      "display": "7.4%",
+      "as_of": "2026-12-17",
+      "date": "17 Dec 2026"
      },
      "previous": {
       "value": 9.5,
@@ -11557,7 +12049,7 @@
       "code": "up",
       "label": "Pushes DRAM costs up"
      },
-     "meaning": "Down 2.0 pts since 13 Dec 2026; at 7.5% it is at or above 5.0%, which has led contract prices up by 1–2 quarters.",
+     "meaning": "Down 2.1 pts since 13 Dec 2026; at 7.4% it is at or above 5.0%, which has led contract prices up by 1–2 quarters.",
      "strongest_for": [
       "DRAM"
      ],
@@ -11587,8 +12079,8 @@
      "component": "DRAM",
      "kind": "scored",
      "latest": {
-      "value": 1.747,
-      "display": "1.75x",
+      "value": 1.707,
+      "display": "1.71x",
       "as_of": "2026-12-16",
       "date": "16 Dec 2026"
      },
@@ -11602,7 +12094,7 @@
       "code": "up",
       "label": "Pushes DRAM costs up"
      },
-     "meaning": "Down 0.05x since 13 Dec 2026; at 1.75x it is at or above 1.10x, which means chips are scarcer than modules, an early sign of higher contract prices.",
+     "meaning": "Down 0.09x since 13 Dec 2026; at 1.71x it is at or above 1.10x, which means chips are scarcer than modules, an early sign of higher contract prices.",
      "strongest_for": [],
      "details": {
       "Measured here": "8 x DDR5 16Gb chip spot over the DDR5 16GB UDIMM module spot; above 1.0 the chips cost more than the module",
@@ -11630,8 +12122,8 @@
      "component": "DRAM",
      "kind": "scored",
      "latest": {
-      "value": 3.4,
-      "display": "3.40x",
+      "value": 3.351,
+      "display": "3.35x",
       "as_of": "2026-12-16",
       "date": "16 Dec 2026"
      },
@@ -11645,7 +12137,7 @@
       "code": "up",
       "label": "Pushes DRAM costs up"
      },
-     "meaning": "Down 0.07x since 13 Dec 2026; at 3.40x it is at or above 1.10x, which means chips are scarcer than modules, an early sign of higher contract prices.",
+     "meaning": "Down 0.12x since 13 Dec 2026; at 3.35x it is at or above 1.10x, which means chips are scarcer than modules, an early sign of higher contract prices.",
      "strongest_for": [],
      "details": {
       "Measured here": "8 x DDR4 chip spot over the DDR4 module spot (8GB UDIMM with 8Gb chips, later 16GB UDIMM with 16Gb chips)",
@@ -11673,34 +12165,34 @@
      "component": "DRAM",
      "kind": "scored",
      "latest": {
-      "value": 70.4,
-      "display": "70.4%",
-      "as_of": "2026-10-30",
-      "date": "Oct 2026"
+      "value": 43.13,
+      "display": "43.1%",
+      "as_of": "2026-12-17",
+      "date": "17 Dec 2026"
      },
      "previous": {
-      "value": 78.2,
-      "display": "78.2%",
-      "as_of": "2026-09-30",
-      "date": "Sep 2026"
+      "value": 46.62,
+      "display": "46.6%",
+      "as_of": "2026-12-13",
+      "date": "13 Dec 2026"
      },
      "impact": {
       "code": "up",
       "label": "Pushes DRAM costs up"
      },
-     "meaning": "Down 7.8 pts since Sep 2026; at 70.4% it is at or above 10.0%, which tends to lift contract prices within 3–6 months.",
+     "meaning": "Down 3.5 pts since 13 Dec 2026; at 43.1% it is at or above 10.0%, which tends to lift contract prices within 3–6 months.",
      "strongest_for": [],
      "details": {
       "Measured here": "DDR4 8Gb spot near each contract print, over that contract price (contract from the live board and archived copies)",
       "Type": "Leading",
       "Lead": "3–6 months",
       "Rule": "Above its recent range it tends to lift contract prices within 3–6 months; below it, it tends to pull contract prices down within 3–6 months.",
-      "Frequency": "monthly",
+      "Frequency": "weekly",
       "Reliability": "High",
       "False-signal risk": "Rare; small sample",
       "Scoring": "band: up at 10.0% or more, down at -10.0% or less",
       "vs last 8 quarters (z)": null,
-      "Readings so far": 32
+      "Readings so far": 151
      },
      "sources": [
       [
@@ -11791,10 +12283,10 @@
      "component": "DRAM",
      "kind": "context",
      "latest": {
-      "value": 53.2,
-      "display": "$53.20 per chip",
-      "as_of": "2026-12-16",
-      "date": "16 Dec 2026"
+      "value": 52.0,
+      "display": "$52.00 per chip",
+      "as_of": "2026-12-17",
+      "date": "17 Dec 2026"
      },
      "previous": {
       "value": 54.833,
@@ -11806,7 +12298,7 @@
       "code": "ctx-up",
       "label": "Up · context, not scored"
      },
-     "meaning": "Down 3.0% since 13 Dec 2026; still above its last 8 quarters, which tends to pull contract prices up within 3–6 months.",
+     "meaning": "Down 5.2% since 13 Dec 2026; still above its last 8 quarters, which tends to pull contract prices up within 3–6 months.",
      "strongest_for": [],
      "details": {
       "Measured here": "TrendForce DDR5 16Gb (2Gx8) 4800/5600 session average",
@@ -11817,7 +12309,7 @@
       "Reliability": "High",
       "False-signal risk": "Thin and volatile; can whipsaw",
       "Scoring": "z-score against its own last 8 quarters (up at +0.5, down at -0.5)",
-      "vs last 8 quarters (z)": 1.18,
+      "vs last 8 quarters (z)": 1.12,
       "Readings so far": 122
      },
      "sources": [
@@ -11834,10 +12326,10 @@
      "component": "DRAM",
      "kind": "context",
      "latest": {
-      "value": 40.143,
-      "display": "$40.14 per chip",
-      "as_of": "2026-12-16",
-      "date": "16 Dec 2026"
+      "value": 39.36,
+      "display": "$39.36 per chip",
+      "as_of": "2026-12-17",
+      "date": "17 Dec 2026"
      },
      "previous": {
       "value": 40.321,
@@ -11849,7 +12341,7 @@
       "code": "ctx-up",
       "label": "Up · context, not scored"
      },
-     "meaning": "Down 0.4% since 13 Dec 2026; still above its last 8 quarters, which tends to pull contract prices up within 3–6 months.",
+     "meaning": "Down 2.4% since 13 Dec 2026; still above its last 8 quarters, which tends to pull contract prices up within 3–6 months.",
      "strongest_for": [],
      "details": {
       "Measured here": "TrendForce DDR4 8Gb (1Gx8) 3200 session average",
@@ -11860,7 +12352,7 @@
       "Reliability": "High",
       "False-signal risk": "Thin and volatile; can whipsaw",
       "Scoring": "z-score against its own last 8 quarters (up at +0.5, down at -0.5)",
-      "vs last 8 quarters (z)": 1.04,
+      "vs last 8 quarters (z)": 0.99,
       "Readings so far": 483
      },
      "sources": [
@@ -12266,8 +12758,8 @@
      "component": "Wafers (all chips)",
      "kind": "context",
      "latest": {
-      "value": 84.71,
-      "display": "$84.71 per barrel",
+      "value": 86.41,
+      "display": "$86.41 per barrel",
       "as_of": "2026-12-14",
       "date": "14 Dec 2026"
      },
@@ -12281,7 +12773,7 @@
       "code": "ctx-flat",
       "label": "Neutral · context, not scored"
      },
-     "meaning": "Down 0.1% since 7 Dec 2026; within the range of its last 8 quarters, so no push either way.",
+     "meaning": "Up 1.9% since 7 Dec 2026; within the range of its last 8 quarters, so no push either way.",
      "strongest_for": [],
      "details": {
       "Measured here": "Energy only: Brent crude futures, weekly close (no free series for wafer materials)",
@@ -12292,8 +12784,8 @@
       "Reliability": "Low-Med",
       "False-signal risk": "A small share of wafer cost",
       "Scoring": "z-score against its own last 8 quarters (up at +0.5, down at -0.5)",
-      "vs last 8 quarters (z)": 0.33,
-      "Readings so far": 784
+      "vs last 8 quarters (z)": 0.43,
+      "Readings so far": 783
      },
      "sources": [
       [
@@ -12637,8 +13129,8 @@
      "component": "DRAM + NAND",
      "kind": "context",
      "latest": {
-      "value": 784.8,
-      "display": "$784.80",
+      "value": 801.79,
+      "display": "$801.79",
       "as_of": "2026-12-14",
       "date": "14 Dec 2026"
      },
@@ -12652,7 +13144,7 @@
       "code": "ctx-up",
       "label": "Up · context, not scored"
      },
-     "meaning": "Up 3.7% since 7 Dec 2026; above its last 8 quarters, which suggests investors expect firmer memory prices.",
+     "meaning": "Up 6.0% since 7 Dec 2026; above its last 8 quarters, which suggests investors expect firmer memory prices.",
      "strongest_for": [],
      "details": {
       "Measured here": "Micron weekly closing share price",
@@ -12663,7 +13155,7 @@
       "Reliability": "Not rated",
       "False-signal risk": "Moves with the wider stock market",
       "Scoring": "z-score against its own last 8 quarters (up at +0.5, down at -0.5)",
-      "vs last 8 quarters (z)": 1.07,
+      "vs last 8 quarters (z)": 1.12,
       "Readings so far": 784
      },
      "sources": [
@@ -12680,8 +13172,8 @@
      "component": "DRAM",
      "kind": "context",
      "latest": {
-      "value": 1176000.0,
-      "display": "₩1,176,000",
+      "value": 1223000.0,
+      "display": "₩1,223,000",
       "as_of": "2026-12-14",
       "date": "14 Dec 2026"
      },
@@ -12695,7 +13187,7 @@
       "code": "ctx-up",
       "label": "Up · context, not scored"
      },
-     "meaning": "Up 0.9% since 7 Dec 2026; above its last 8 quarters, which suggests investors expect firmer memory prices.",
+     "meaning": "Up 5.0% since 7 Dec 2026; above its last 8 quarters, which suggests investors expect firmer memory prices.",
      "strongest_for": [],
      "details": {
       "Measured here": "SK hynix weekly closing share price",
@@ -12706,8 +13198,8 @@
       "Reliability": "Not rated",
       "False-signal risk": "Moves with the wider stock market",
       "Scoring": "z-score against its own last 8 quarters (up at +0.5, down at -0.5)",
-      "vs last 8 quarters (z)": 0.51,
-      "Readings so far": 784
+      "vs last 8 quarters (z)": 0.58,
+      "Readings so far": 783
      },
      "sources": [
       [
@@ -12742,8 +13234,8 @@
      },
      "sources": [
       [
-       "Source of the latest reading",
-       "https://www.trendforce.com/news/2026-10-06/news-micron-sees-tighter-memory-supply-through-fy28-when-will-the-big-threes-new-capacity-arrive/"
+       "Source of the next opening",
+       "https://heise.de/-11183175"
       ],
       [
        "Micron investor news",
@@ -12761,22 +13253,22 @@
      "strongest_for": [],
      "kind": "manual",
      "latest": {
-      "value": 1.0,
-      "display": "1.00 fab (Micron Singapore NAND fab, Idaho ID2 and Japan DRAM expansion slated for 2H28)",
-      "as_of": "2028-12-31",
-      "date": "31 Dec 2028"
+      "value": 1,
+      "display": "Next: Samsung Pyeongtaek P4: completion reportedly pulled forward to 4Q26 (DDR5 and HBM) (expected Dec 2026)",
+      "as_of": "2026-12-31",
+      "date": "31 Dec 2026"
      },
      "previous": {
-      "value": 1.0,
-      "display": "1.00 fab (Samsung Pyeongtaek P5 targeted to begin operations in 2028)",
-      "as_of": "2028-06-30",
-      "date": "30 Jun 2028"
+      "value": 1,
+      "display": "Then: SK hynix Yongin Y1 phase 1: opening moved up to Feb 2027; about 20k wafers a month initially, 1c DRAM (expected Feb 2027)",
+      "as_of": "2027-02-28",
+      "date": "28 Feb 2027"
      },
      "impact": {
       "code": "manual",
       "label": "Context · entered by hand"
      },
-     "meaning": "Unchanged since 30 Jun 2028. A new fab coming online adds supply and eases prices later; delays keep supply tight. Shown for context; not scored."
+     "meaning": "5 new fabs or phases are due between Dec 2026 and Dec 2028: most new DRAM output arrives from mid-2027 into 2028, which sizes and times any easing. Shown for context; not scored."
     },
     {
      "id": "wwsems_billings",
@@ -13090,7 +13582,7 @@
       "Frequency": "quarterly",
       "Reliability": "High",
       "False-signal risk": "Not a forecast input",
-      "Data": "measured from TrendForce's live price board and archived copies of it (at least two prints a quarter)"
+      "Data": "measured from TrendForce's live price board and archived copies of it (at least two monthly prints a quarter)"
      },
      "sources": [
       [
@@ -13141,20 +13633,43 @@
     },
     {
      "id": "outcome_Client SSD",
-     "name": "Client SSD: measured quarterly change",
+     "name": "Client SSD: value-grade SSD street price, measured",
      "framework": "Contract price print",
      "component": "Client SSD",
      "kind": "outcome",
-     "latest": null,
-     "previous": null,
+     "latest": {
+      "value": 18.2,
+      "display": "+18.2% QoQ (measured)",
+      "as_of": "2026-09-30",
+      "date": "Q3 2026"
+     },
+     "previous": {
+      "value": 75.3,
+      "display": "+75.3% QoQ (measured)",
+      "as_of": "2026-06-30",
+      "date": "Q2 2026"
+     },
      "impact": {
       "code": "outcome",
       "label": "Outcome"
      },
+     "meaning": "Quarterly change in the average of TrendForce's published 512GB client SSD street price (TLC PCIe, value grade) prints for Q3 2026. Measured from the price pages, not an estimate; what a PC maker's memory and storage costs track. Not an input.",
      "strongest_for": [],
-     "meaning": "Not enough prints yet to measure a quarter.",
-     "details": {},
-     "sources": []
+     "details": {
+      "Type": "Coincident",
+      "Lead": "0",
+      "Rule": "Confirms what happened.",
+      "Frequency": "quarterly",
+      "Reliability": "High",
+      "False-signal risk": "Not a forecast input",
+      "Data": "measured from TrendForce's live price board and archived copies of it (street prices are updated about once a quarter, so one print can set a quarter)"
+     },
+     "sources": [
+      [
+       "Latest print used",
+       "https://web.archive.org/web/20260929202454/https://www.trendforce.com/price/flash/flash_spot"
+      ]
+     ]
     }
    ]
   }
@@ -13202,30 +13717,30 @@
     "all_published": {
      "windows": 38,
      "independent_windows": 19,
-     "calls": 31,
-     "coverage": 82,
-     "hit_rate": 71,
+     "calls": 30,
+     "coverage": 79,
+     "hit_rate": 73,
      "hits": 22,
-     "persistence_hit_rate": 72,
-     "persistence_calls": 29,
+     "persistence_hit_rate": 75,
+     "persistence_calls": 28,
      "persistence_hits": 21,
      "spot_only": {
-      "calls": 31,
-      "hit_rate": 74,
-      "hits": 23,
-      "model_hit_rate_same_dates": 71
+      "calls": 30,
+      "hit_rate": 73,
+      "hits": 22,
+      "model_hit_rate_same_dates": 73
      },
-     "missed_increases": 6,
+     "missed_increases": 5,
      "false_alarms": 3,
      "rises": 21,
      "matrix": {
       "Green": {
-       "up": 6,
+       "up": 5,
        "flat": 2,
        "down": 9
       },
       "Amber": {
-       "up": 4,
+       "up": 5,
        "flat": 0,
        "down": 3
       },
@@ -13243,18 +13758,18 @@
     "actual": {
      "windows": 16,
      "independent_windows": 8,
-     "calls": 10,
-     "coverage": 62,
-     "hit_rate": 30,
-     "hits": 3,
-     "persistence_hit_rate": 44,
-     "persistence_calls": 9,
+     "calls": 11,
+     "coverage": 69,
+     "hit_rate": 36,
+     "hits": 4,
+     "persistence_hit_rate": 40,
+     "persistence_calls": 10,
      "persistence_hits": 4,
      "spot_only": {
-      "calls": 10,
-      "hit_rate": 30,
-      "hits": 3,
-      "model_hit_rate_same_dates": 30
+      "calls": 11,
+      "hit_rate": 36,
+      "hits": 4,
+      "model_hit_rate_same_dates": 36
      },
      "missed_increases": 5,
      "false_alarms": 2,
@@ -13271,12 +13786,12 @@
        "down": 1
       },
       "Amber": {
-       "up": 3,
+       "up": 2,
        "flat": 1,
        "down": 1
       },
       "Red": {
-       "up": 1,
+       "up": 2,
        "flat": 0,
        "down": 2
       }
@@ -13285,18 +13800,18 @@
     "all_published": {
      "windows": 38,
      "independent_windows": 19,
-     "calls": 23,
-     "coverage": 61,
-     "hit_rate": 39,
-     "hits": 9,
-     "persistence_hit_rate": 50,
-     "persistence_calls": 22,
+     "calls": 24,
+     "coverage": 63,
+     "hit_rate": 42,
+     "hits": 10,
+     "persistence_hit_rate": 48,
+     "persistence_calls": 23,
      "persistence_hits": 11,
      "spot_only": {
-      "calls": 23,
-      "hit_rate": 43,
-      "hits": 10,
-      "model_hit_rate_same_dates": 39
+      "calls": 24,
+      "hit_rate": 46,
+      "hits": 11,
+      "model_hit_rate_same_dates": 42
      },
      "missed_increases": 7,
      "false_alarms": 7,
@@ -13313,12 +13828,12 @@
        "down": 3
       },
       "Red": {
-       "up": 5,
+       "up": 6,
        "flat": 1,
        "down": 6
       },
       "Amber": {
-       "up": 7,
+       "up": 6,
        "flat": 1,
        "down": 5
       }
@@ -13333,20 +13848,20 @@
     "actual": {
      "windows": 11,
      "independent_windows": 6,
-     "calls": 7,
-     "coverage": 64,
-     "hit_rate": 86,
+     "calls": 6,
+     "coverage": 55,
+     "hit_rate": 100,
      "hits": 6,
-     "persistence_hit_rate": 83,
-     "persistence_calls": 6,
+     "persistence_hit_rate": 100,
+     "persistence_calls": 5,
      "persistence_hits": 5,
      "spot_only": {
-      "calls": 7,
+      "calls": 6,
       "hit_rate": 100,
-      "hits": 7,
-      "model_hit_rate_same_dates": 86
+      "hits": 6,
+      "model_hit_rate_same_dates": 100
      },
-     "missed_increases": 1,
+     "missed_increases": 0,
      "false_alarms": 0,
      "rises": 6,
      "matrix": {
@@ -13356,12 +13871,12 @@
        "down": 2
       },
       "Green": {
-       "up": 1,
+       "up": 0,
        "flat": 2,
        "down": 0
       },
       "Amber": {
-       "up": 1,
+       "up": 2,
        "flat": 0,
        "down": 1
       },
@@ -13375,20 +13890,20 @@
     "all_published": {
      "windows": 11,
      "independent_windows": 6,
-     "calls": 7,
-     "coverage": 64,
-     "hit_rate": 86,
+     "calls": 6,
+     "coverage": 55,
+     "hit_rate": 100,
      "hits": 6,
-     "persistence_hit_rate": 83,
-     "persistence_calls": 6,
+     "persistence_hit_rate": 100,
+     "persistence_calls": 5,
      "persistence_hits": 5,
      "spot_only": {
-      "calls": 7,
+      "calls": 6,
       "hit_rate": 100,
-      "hits": 7,
-      "model_hit_rate_same_dates": 86
+      "hits": 6,
+      "model_hit_rate_same_dates": 100
      },
-     "missed_increases": 1,
+     "missed_increases": 0,
      "false_alarms": 0,
      "rises": 6,
      "matrix": {
@@ -13398,12 +13913,12 @@
        "down": 2
       },
       "Green": {
-       "up": 1,
+       "up": 0,
        "flat": 2,
        "down": 0
       },
       "Amber": {
-       "up": 1,
+       "up": 2,
        "flat": 0,
        "down": 1
       },
@@ -13415,24 +13930,24 @@
      }
     },
     "validated": false,
-    "why": "Only 7 calls on realized quarters."
+    "why": "Only 6 calls on realized quarters."
    },
    "far": {
     "actual": {
      "windows": 9,
      "independent_windows": 5,
-     "calls": 6,
-     "coverage": 67,
-     "hit_rate": 83,
-     "hits": 5,
-     "persistence_hit_rate": 100,
-     "persistence_calls": 3,
+     "calls": 7,
+     "coverage": 78,
+     "hit_rate": 86,
+     "hits": 6,
+     "persistence_hit_rate": 75,
+     "persistence_calls": 4,
      "persistence_hits": 3,
      "spot_only": {
-      "calls": 6,
-      "hit_rate": 83,
-      "hits": 5,
-      "model_hit_rate_same_dates": 83
+      "calls": 7,
+      "hit_rate": 86,
+      "hits": 6,
+      "model_hit_rate_same_dates": 86
      },
      "missed_increases": 0,
      "false_alarms": 1,
@@ -13444,7 +13959,7 @@
        "down": 0
       },
       "Red": {
-       "up": 4,
+       "up": 5,
        "flat": 0,
        "down": 1
       },
@@ -13454,7 +13969,7 @@
        "down": 0
       },
       "Amber": {
-       "up": 2,
+       "up": 1,
        "flat": 0,
        "down": 0
       }
@@ -13463,18 +13978,18 @@
     "all_published": {
      "windows": 9,
      "independent_windows": 5,
-     "calls": 6,
-     "coverage": 67,
-     "hit_rate": 83,
-     "hits": 5,
-     "persistence_hit_rate": 100,
-     "persistence_calls": 3,
+     "calls": 7,
+     "coverage": 78,
+     "hit_rate": 86,
+     "hits": 6,
+     "persistence_hit_rate": 75,
+     "persistence_calls": 4,
      "persistence_hits": 3,
      "spot_only": {
-      "calls": 6,
-      "hit_rate": 83,
-      "hits": 5,
-      "model_hit_rate_same_dates": 83
+      "calls": 7,
+      "hit_rate": 86,
+      "hits": 6,
+      "model_hit_rate_same_dates": 86
      },
      "missed_increases": 0,
      "false_alarms": 1,
@@ -13486,7 +14001,7 @@
        "down": 0
       },
       "Red": {
-       "up": 4,
+       "up": 5,
        "flat": 0,
        "down": 1
       },
@@ -13496,14 +14011,14 @@
        "down": 0
       },
       "Amber": {
-       "up": 2,
+       "up": 1,
        "flat": 0,
        "down": 0
       }
      }
     },
     "validated": false,
-    "why": "Only 6 calls on realized quarters."
+    "why": "Only 7 calls on realized quarters."
    }
   },
   "NAND": {
@@ -13667,95 +14182,139 @@
   "Client SSD": {
    "near": {
     "actual": {
-     "windows": 0,
-     "independent_windows": 0,
-     "calls": 0,
-     "coverage": null,
-     "hit_rate": null,
-     "hits": 0,
-     "persistence_hit_rate": null,
-     "persistence_calls": 0,
-     "persistence_hits": 0,
+     "windows": 6,
+     "independent_windows": 3,
+     "calls": 4,
+     "coverage": 67,
+     "hit_rate": 100,
+     "hits": 4,
+     "persistence_hit_rate": 100,
+     "persistence_calls": 4,
+     "persistence_hits": 4,
      "spot_only": {
-      "calls": 0,
-      "hit_rate": null,
-      "hits": 0,
-      "model_hit_rate_same_dates": null
+      "calls": 4,
+      "hit_rate": 100,
+      "hits": 4,
+      "model_hit_rate_same_dates": 100
      },
      "missed_increases": 0,
      "false_alarms": 0,
-     "rises": 0,
-     "matrix": {}
+     "rises": 5,
+     "matrix": {
+      "Amber": {
+       "up": 1,
+       "flat": 0,
+       "down": 1
+      },
+      "Red": {
+       "up": 4,
+       "flat": 0,
+       "down": 0
+      }
+     }
     },
     "all_published": {
-     "windows": 0,
-     "independent_windows": 0,
-     "calls": 0,
-     "coverage": null,
-     "hit_rate": null,
-     "hits": 0,
-     "persistence_hit_rate": null,
-     "persistence_calls": 0,
-     "persistence_hits": 0,
+     "windows": 6,
+     "independent_windows": 3,
+     "calls": 4,
+     "coverage": 67,
+     "hit_rate": 100,
+     "hits": 4,
+     "persistence_hit_rate": 100,
+     "persistence_calls": 4,
+     "persistence_hits": 4,
      "spot_only": {
-      "calls": 0,
-      "hit_rate": null,
-      "hits": 0,
-      "model_hit_rate_same_dates": null
+      "calls": 4,
+      "hit_rate": 100,
+      "hits": 4,
+      "model_hit_rate_same_dates": 100
      },
      "missed_increases": 0,
      "false_alarms": 0,
-     "rises": 0,
-     "matrix": {}
+     "rises": 5,
+     "matrix": {
+      "Amber": {
+       "up": 1,
+       "flat": 0,
+       "down": 1
+      },
+      "Red": {
+       "up": 4,
+       "flat": 0,
+       "down": 0
+      }
+     }
     },
     "validated": false,
-    "why": "Only 0 calls on realized quarters."
+    "why": "Only 4 calls on realized quarters."
    },
    "far": {
     "actual": {
-     "windows": 0,
-     "independent_windows": 0,
-     "calls": 0,
-     "coverage": null,
-     "hit_rate": null,
-     "hits": 0,
-     "persistence_hit_rate": null,
-     "persistence_calls": 0,
-     "persistence_hits": 0,
+     "windows": 6,
+     "independent_windows": 3,
+     "calls": 3,
+     "coverage": 50,
+     "hit_rate": 67,
+     "hits": 2,
+     "persistence_hit_rate": 100,
+     "persistence_calls": 2,
+     "persistence_hits": 2,
      "spot_only": {
-      "calls": 0,
-      "hit_rate": null,
-      "hits": 0,
-      "model_hit_rate_same_dates": null
+      "calls": 3,
+      "hit_rate": 100,
+      "hits": 3,
+      "model_hit_rate_same_dates": 67
      },
      "missed_increases": 0,
-     "false_alarms": 0,
-     "rises": 0,
-     "matrix": {}
+     "false_alarms": 1,
+     "rises": 5,
+     "matrix": {
+      "Red": {
+       "up": 2,
+       "flat": 0,
+       "down": 1
+      },
+      "Amber": {
+       "up": 3,
+       "flat": 0,
+       "down": 0
+      }
+     }
     },
     "all_published": {
-     "windows": 0,
-     "independent_windows": 0,
-     "calls": 0,
-     "coverage": null,
-     "hit_rate": null,
-     "hits": 0,
-     "persistence_hit_rate": null,
-     "persistence_calls": 0,
-     "persistence_hits": 0,
+     "windows": 6,
+     "independent_windows": 3,
+     "calls": 3,
+     "coverage": 50,
+     "hit_rate": 67,
+     "hits": 2,
+     "persistence_hit_rate": 100,
+     "persistence_calls": 2,
+     "persistence_hits": 2,
      "spot_only": {
-      "calls": 0,
-      "hit_rate": null,
-      "hits": 0,
-      "model_hit_rate_same_dates": null
+      "calls": 3,
+      "hit_rate": 100,
+      "hits": 3,
+      "model_hit_rate_same_dates": 67
      },
      "missed_increases": 0,
-     "false_alarms": 0,
-     "rises": 0,
-     "matrix": {}
+     "false_alarms": 1,
+     "rises": 5,
+     "matrix": {
+      "Red": {
+       "up": 2,
+       "flat": 0,
+       "down": 1
+      },
+      "Amber": {
+       "up": 3,
+       "flat": 0,
+       "down": 0
+      }
+     }
     },
     "validated": false,
-    "why": "Only 0 calls on realized quarters."
+    "why": "Only 3 calls on realized quarters."
    }
   }
  },
@@ -13807,11 +14366,11 @@
      "coverage": 75
     },
     "DRAM far": {
-     "hit_rate": 30,
-     "calls": 10,
-     "hits": 3,
-     "persistence_hit_rate": 44,
-     "coverage": 62
+     "hit_rate": 36,
+     "calls": 11,
+     "hits": 4,
+     "persistence_hit_rate": 40,
+     "coverage": 69
     },
     "NAND near": {
      "hit_rate": 67,
@@ -13828,10 +14387,10 @@
      "coverage": 75
     }
    },
-   "hits": 19,
-   "calls": 34,
+   "hits": 20,
+   "calls": 35,
    "persistence_hits": 16,
-   "hit_rate": 56,
+   "hit_rate": 57,
    "in_use": false
   },
   "equal_nogate": {
@@ -13881,11 +14440,11 @@
      "coverage": 81
     },
     "DRAM far": {
-     "hit_rate": 30,
-     "calls": 10,
-     "hits": 3,
-     "persistence_hit_rate": 44,
-     "coverage": 62
+     "hit_rate": 36,
+     "calls": 11,
+     "hits": 4,
+     "persistence_hit_rate": 40,
+     "coverage": 69
     },
     "NAND near": {
      "hit_rate": 67,
@@ -13902,10 +14461,10 @@
      "coverage": 75
     }
    },
-   "hits": 22,
-   "calls": 38,
+   "hits": 23,
+   "calls": 39,
    "persistence_hits": 18,
-   "hit_rate": 58,
+   "hit_rate": 59,
    "in_use": true
   }
  },
@@ -13973,7 +14532,7 @@
      "type": "upturn",
      "change": 5.5,
      "basis": "forecast",
-     "state_before": "Green",
+     "state_before": "Amber",
      "lead_quarters": null
     }
    ],
@@ -20990,12 +21549,12 @@
     "model_call": "rise",
     "persistence_call": null,
     "spot_call": "no rise",
-    "realized": null,
-    "basis": "unknown",
-    "outcome": null,
-    "model_hit": null,
+    "realized": -10.6,
+    "basis": "actual",
+    "outcome": "down",
+    "model_hit": false,
     "persistence_hit": null,
-    "spot_hit": null
+    "spot_hit": true
    },
    {
     "product": "DRAM",
@@ -21174,12 +21733,12 @@
     "model_call": "mixed",
     "persistence_call": null,
     "spot_call": "no rise",
-    "realized": null,
-    "basis": "unknown",
-    "outcome": null,
+    "realized": 20.8,
+    "basis": "actual",
+    "outcome": "up",
     "model_hit": null,
     "persistence_hit": null,
-    "spot_hit": null
+    "spot_hit": false
    },
    {
     "product": "DRAM",
@@ -21335,12 +21894,12 @@
     "model_call": "mixed",
     "persistence_call": null,
     "spot_call": "no rise",
-    "realized": null,
-    "basis": "unknown",
-    "outcome": null,
+    "realized": -10.6,
+    "basis": "actual",
+    "outcome": "down",
     "model_hit": null,
     "persistence_hit": null,
-    "spot_hit": null
+    "spot_hit": true
    },
    {
     "product": "Client SSD",
@@ -21358,12 +21917,12 @@
     "model_call": "mixed",
     "persistence_call": null,
     "spot_call": "no rise",
-    "realized": null,
-    "basis": "unknown",
-    "outcome": null,
+    "realized": 22.4,
+    "basis": "actual",
+    "outcome": "up",
     "model_hit": null,
     "persistence_hit": null,
-    "spot_hit": null
+    "spot_hit": false
    },
    {
     "product": "DRAM",
@@ -21376,15 +21935,15 @@
      "revenue_to": "2025-02",
      "spot_to": "2025-03-27"
     },
-    "composite": -0.53,
-    "state": "Green",
-    "model_call": "no rise",
+    "composite": 0.0,
+    "state": "Amber",
+    "model_call": "mixed",
     "persistence_call": "no rise",
     "spot_call": "rise",
     "realized": 18.7,
     "basis": "forecast",
     "outcome": "up",
-    "model_hit": false,
+    "model_hit": null,
     "persistence_hit": false,
     "spot_hit": true
    },
@@ -21399,15 +21958,15 @@
      "revenue_to": "2025-02",
      "spot_to": "2025-03-27"
     },
-    "composite": 0.11,
-    "state": "Amber",
-    "model_call": "mixed",
+    "composite": 0.42,
+    "state": "Red",
+    "model_call": "rise",
     "persistence_call": "no rise",
     "spot_call": "rise",
     "realized": 188.4,
     "basis": "actual",
     "outcome": "up",
-    "model_hit": null,
+    "model_hit": true,
     "persistence_hit": false,
     "spot_hit": true
    },
@@ -21422,15 +21981,15 @@
      "revenue_to": "2025-02",
      "spot_to": "2025-03-27"
     },
-    "composite": -0.53,
-    "state": "Green",
-    "model_call": "no rise",
+    "composite": 0.0,
+    "state": "Amber",
+    "model_call": "mixed",
     "persistence_call": "no rise",
     "spot_call": "rise",
     "realized": 13.3,
     "basis": "actual",
     "outcome": "up",
-    "model_hit": false,
+    "model_hit": null,
     "persistence_hit": false,
     "spot_hit": true
    },
@@ -21445,15 +22004,15 @@
      "revenue_to": "2025-02",
      "spot_to": "2025-03-27"
     },
-    "composite": 0.11,
-    "state": "Amber",
-    "model_call": "mixed",
+    "composite": 0.42,
+    "state": "Red",
+    "model_call": "rise",
     "persistence_call": "no rise",
     "spot_call": "rise",
     "realized": 184.8,
     "basis": "actual",
     "outcome": "up",
-    "model_hit": null,
+    "model_hit": true,
     "persistence_hit": false,
     "spot_hit": true
    },
@@ -21517,14 +22076,14 @@
     "composite": 0.0,
     "state": "Amber",
     "model_call": "mixed",
-    "persistence_call": null,
+    "persistence_call": "no rise",
     "spot_call": "rise",
-    "realized": null,
-    "basis": "unknown",
-    "outcome": null,
+    "realized": 20.8,
+    "basis": "actual",
+    "outcome": "up",
     "model_hit": null,
-    "persistence_hit": null,
-    "spot_hit": null
+    "persistence_hit": false,
+    "spot_hit": true
    },
    {
     "product": "Client SSD",
@@ -21540,14 +22099,14 @@
     "composite": 0.24,
     "state": "Amber",
     "model_call": "mixed",
-    "persistence_call": null,
+    "persistence_call": "no rise",
     "spot_call": "rise",
-    "realized": null,
-    "basis": "unknown",
-    "outcome": null,
+    "realized": 132.3,
+    "basis": "actual",
+    "outcome": "up",
     "model_hit": null,
-    "persistence_hit": null,
-    "spot_hit": null
+    "persistence_hit": false,
+    "spot_hit": true
    },
    {
     "product": "DRAM",
@@ -21701,14 +22260,14 @@
     "composite": 1.0,
     "state": "Red",
     "model_call": "rise",
-    "persistence_call": null,
+    "persistence_call": "rise",
     "spot_call": "rise",
-    "realized": null,
-    "basis": "unknown",
-    "outcome": null,
-    "model_hit": null,
-    "persistence_hit": null,
-    "spot_hit": null
+    "realized": 22.4,
+    "basis": "actual",
+    "outcome": "up",
+    "model_hit": true,
+    "persistence_hit": true,
+    "spot_hit": true
    },
    {
     "product": "Client SSD",
@@ -21724,14 +22283,14 @@
     "composite": 1.0,
     "state": "Red",
     "model_call": "rise",
-    "persistence_call": null,
+    "persistence_call": "rise",
     "spot_call": "rise",
-    "realized": null,
-    "basis": "unknown",
-    "outcome": null,
-    "model_hit": null,
-    "persistence_hit": null,
-    "spot_hit": null
+    "realized": 266.9,
+    "basis": "actual",
+    "outcome": "up",
+    "model_hit": true,
+    "persistence_hit": true,
+    "spot_hit": true
    },
    {
     "product": "DRAM",
@@ -21885,14 +22444,14 @@
     "composite": 0.47,
     "state": "Red",
     "model_call": "rise",
-    "persistence_call": null,
+    "persistence_call": "rise",
     "spot_call": "rise",
-    "realized": null,
-    "basis": "unknown",
-    "outcome": null,
-    "model_hit": null,
-    "persistence_hit": null,
-    "spot_hit": null
+    "realized": 132.3,
+    "basis": "actual",
+    "outcome": "up",
+    "model_hit": true,
+    "persistence_hit": true,
+    "spot_hit": true
    },
    {
     "product": "Client SSD",
@@ -21908,14 +22467,14 @@
     "composite": 0.6,
     "state": "Red",
     "model_call": "rise",
-    "persistence_call": null,
+    "persistence_call": "rise",
     "spot_call": "rise",
-    "realized": null,
-    "basis": "unknown",
-    "outcome": null,
-    "model_hit": null,
-    "persistence_hit": null,
-    "spot_hit": null
+    "realized": 107.2,
+    "basis": "actual",
+    "outcome": "up",
+    "model_hit": true,
+    "persistence_hit": true,
+    "spot_hit": true
    },
    {
     "product": "DRAM",
@@ -22069,14 +22628,14 @@
     "composite": 1.0,
     "state": "Red",
     "model_call": "rise",
-    "persistence_call": null,
+    "persistence_call": "rise",
     "spot_call": "rise",
-    "realized": null,
-    "basis": "unknown",
-    "outcome": null,
-    "model_hit": null,
-    "persistence_hit": null,
-    "spot_hit": null
+    "realized": 266.9,
+    "basis": "actual",
+    "outcome": "up",
+    "model_hit": true,
+    "persistence_hit": true,
+    "spot_hit": true
    },
    {
     "product": "Client SSD",
@@ -22092,7 +22651,7 @@
     "composite": 1.0,
     "state": "Red",
     "model_call": "rise",
-    "persistence_call": null,
+    "persistence_call": "rise",
     "spot_call": "rise",
     "realized": null,
     "basis": "unknown",
@@ -22253,14 +22812,14 @@
     "composite": 1.0,
     "state": "Red",
     "model_call": "rise",
-    "persistence_call": null,
+    "persistence_call": "rise",
     "spot_call": "rise",
-    "realized": null,
-    "basis": "unknown",
-    "outcome": null,
-    "model_hit": null,
-    "persistence_hit": null,
-    "spot_hit": null
+    "realized": 107.2,
+    "basis": "actual",
+    "outcome": "up",
+    "model_hit": true,
+    "persistence_hit": true,
+    "spot_hit": true
    },
    {
     "product": "Client SSD",
@@ -22276,7 +22835,7 @@
     "composite": 1.0,
     "state": "Red",
     "model_call": "rise",
-    "persistence_call": null,
+    "persistence_call": "rise",
     "spot_call": "rise",
     "realized": null,
     "basis": "unknown",
@@ -22437,7 +22996,7 @@
     "composite": 1.0,
     "state": "Red",
     "model_call": "rise",
-    "persistence_call": null,
+    "persistence_call": "rise",
     "spot_call": "no rise",
     "realized": null,
     "basis": "unknown",
@@ -22460,7 +23019,7 @@
     "composite": 1.0,
     "state": "Red",
     "model_call": "rise",
-    "persistence_call": null,
+    "persistence_call": "rise",
     "spot_call": "no rise",
     "realized": null,
     "basis": "unknown",
@@ -22621,7 +23180,7 @@
     "composite": 0.47,
     "state": "Red",
     "model_call": "rise",
-    "persistence_call": null,
+    "persistence_call": "rise",
     "spot_call": "rise",
     "realized": null,
     "basis": "unknown",
@@ -22644,7 +23203,7 @@
     "composite": 0.6,
     "state": "Red",
     "model_call": "rise",
-    "persistence_call": null,
+    "persistence_call": "rise",
     "spot_call": "rise",
     "realized": null,
     "basis": "unknown",
@@ -23307,8 +23866,8 @@
       40.321
      ],
      [
-      "2026-12-16",
-      40.143
+      "2026-12-17",
+      39.36
      ]
     ],
     "contract": [
@@ -24289,8 +24848,8 @@
       27.5
      ],
      [
-      "2026-12-16",
-      45.97,
+      "2026-12-17",
+      43.13,
       "2026-10-30",
       27.5
      ]
@@ -24793,8 +25352,8 @@
       54.833
      ],
      [
-      "2026-12-16",
-      53.2
+      "2026-12-17",
+      52.0
      ]
     ],
     "contract": [
@@ -25469,8 +26028,8 @@
       41.25
      ],
      [
-      "2026-12-16",
-      28.97,
+      "2026-12-17",
+      26.06,
       "2026-10-30",
       41.25
      ]
@@ -26198,7 +26757,7 @@
       201.13
      ],
      [
-      "2026-12-16",
+      "2026-12-17",
       536.88,
       330.0,
       206.88
@@ -26307,7 +26866,7 @@
       321.0
      ],
      [
-      "2026-12-16",
+      "2026-12-17",
       995.13,
       660.0,
       335.13
@@ -26649,7 +27208,7 @@
    "lines": [
     "2026-12-04: +49.5% (contract print 2026-10-30)",
     "2026-12-13: +46.6% (contract print 2026-10-30)",
-    "2026-12-16: +46.0% (contract print 2026-10-30)"
+    "2026-12-17: +43.1% (contract print 2026-10-30)"
    ],
    "source_url": "https://www.trendforce.com/price/dram/dram_contract"
   },
@@ -26662,7 +27221,7 @@
    "lines": [
     "2026-12-04: 1.89x",
     "2026-12-13: 1.80x",
-    "2026-12-16: 1.75x"
+    "2026-12-16: 1.71x"
    ],
    "source_url": "https://www.trendforce.com/price/dram/dram_spot"
   },
@@ -26675,7 +27234,7 @@
    "lines": [
     "2026-12-04: 3.61x",
     "2026-12-13: 3.47x",
-    "2026-12-16: 3.40x"
+    "2026-12-16: 3.35x"
    ],
    "source_url": "https://www.trendforce.com/price/dram/dram_spot"
   },
@@ -26702,6 +27261,66 @@
    "source_url": ""
   }
  ],
+ "executive": {
+  "now_quarter": "2026Q4",
+  "now_label": "Q4 2026",
+  "now_published": {
+   "DRAM": [
+    {
+     "segment": "Conventional DRAM",
+     "low": 10.0,
+     "high": 15.0,
+     "source": "TrendForce",
+     "url": "https://www.trendforce.com/presscenter/news/20260930-13258.html"
+    },
+    {
+     "segment": "PC DRAM",
+     "low": 13.0,
+     "high": 18.0,
+     "source": "TrendForce",
+     "url": "https://www.trendforce.com/presscenter/news/20261111-13303.html"
+    }
+   ],
+   "NAND": [
+    {
+     "segment": "NAND Flash (all products)",
+     "low": 8.0,
+     "high": 13.0,
+     "source": "TrendForce",
+     "url": "https://www.trendforce.com/presscenter/news/20261119-13314.html"
+    }
+   ]
+  },
+  "lines": [
+   {
+    "key": "DRAM",
+    "head": "DRAM: rising cost pressure in Q1–Q2 2027 (validated), continuing into Q3–Q4 2027 (not yet validated).",
+    "detail": "DDR5 chips cost 1.71x the module they go into; DDR5 spot's last-quarter average is +15% on the quarter before. TrendForce's published Q1 2027 forecast: +3% to +8%. In past cycles this call for the next two quarters was right 10 of 13 times (the naive 'last quarter repeats' guess: 75%)."
+   },
+   {
+    "key": "NAND",
+    "head": "NAND: easing, flat to down in Q1–Q2 2027 (not yet validated), continuing into Q3–Q4 2027 (validated).",
+    "detail": "NAND wafer spot's last-quarter average is -18% on the quarter before. TrendForce's published Q1 2027 forecast: -5% to 0%. In past cycles this call for the next two quarters was right 4 of 6 times (the naive 'last quarter repeats' guess: 100%)."
+   },
+   {
+    "key": "notebook",
+    "head": "A mainstream notebook (16GB DDR5 + 512GB SSD) carries $537 of memory and storage at public prices, 5.8x a year ago.",
+    "detail": "Budget $519 to $573 for Q1 2027 (middle $551), from what contract prices did after past quarters with the same readings."
+   },
+   {
+    "key": "week",
+    "head": "This week",
+    "detail": "Alerts: NAND wafer spot fell two months running. No colour changed since the last run."
+   }
+  ],
+  "timeline": [
+   "Q4 2026",
+   "Q1 2027",
+   "Q2 2027",
+   "Q3 2027",
+   "Q4 2027"
+  ]
+ },
  "contract_history": {
   "DRAM": [
    [
@@ -27243,7 +27862,50 @@
     "https://web.archive.org/web/20261101183952/https://www.trendforce.com/price/dram/dram_contract"
    ]
   ],
-  "Client SSD": []
+  "Client SSD": [
+   [
+    "2025Q1",
+    -18.4,
+    "measured",
+    "https://web.archive.org/web/20250328084834/https://www.trendforce.com/price/flash"
+   ],
+   [
+    "2025Q2",
+    9.5,
+    "measured",
+    "https://web.archive.org/web/20250711143813/https://www.trendforce.com/price/flash/flash_spot"
+   ],
+   [
+    "2025Q3",
+    10.3,
+    "measured",
+    "https://web.archive.org/web/20251008032158/https://www.trendforce.com/price/flash/flash_spot"
+   ],
+   [
+    "2025Q4",
+    11.0,
+    "measured",
+    "https://web.archive.org/web/20251218002630/https://www.trendforce.com/price/flash/flash_spot"
+   ],
+   [
+    "2026Q1",
+    109.3,
+    "measured",
+    "https://web.archive.org/web/20260308040156/https://www.trendforce.com/price/flash/flash_spot"
+   ],
+   [
+    "2026Q2",
+    75.3,
+    "measured",
+    "https://web.archive.org/web/20260622151710/https://www.trendforce.com/price/flash/flash_spot"
+   ],
+   [
+    "2026Q3",
+    18.2,
+    "measured",
+    "https://web.archive.org/web/20260929202454/https://www.trendforce.com/price/flash/flash_spot"
+   ]
+  ]
  },
  "state_history": [
   {
@@ -27322,7 +27984,7 @@
    "run_date": "2026-12-16",
    "product": "DRAM",
    "horizon": "near",
-   "composite": 0.53,
+   "composite": "0.53",
    "raw_state": "Red",
    "state": "Red",
    "method": "2026-12-16 document tiers"
@@ -27331,7 +27993,7 @@
    "run_date": "2026-12-16",
    "product": "DRAM",
    "horizon": "far",
-   "composite": 0.72,
+   "composite": "0.72",
    "raw_state": "Red",
    "state": "Red",
    "method": "2026-12-16 document tiers"
@@ -27340,13 +28002,49 @@
    "run_date": "2026-12-16",
    "product": "NAND",
    "horizon": "near",
-   "composite": -0.53,
+   "composite": "-0.53",
    "raw_state": "Green",
    "state": "Green",
    "method": "2026-12-16 document tiers"
   },
   {
    "run_date": "2026-12-16",
+   "product": "NAND",
+   "horizon": "far",
+   "composite": "-0.16",
+   "raw_state": "Green",
+   "state": "Green",
+   "method": "2026-12-16 document tiers"
+  },
+  {
+   "run_date": "2026-12-17",
+   "product": "DRAM",
+   "horizon": "near",
+   "composite": 0.53,
+   "raw_state": "Red",
+   "state": "Red",
+   "method": "2026-12-16 document tiers"
+  },
+  {
+   "run_date": "2026-12-17",
+   "product": "DRAM",
+   "horizon": "far",
+   "composite": 0.72,
+   "raw_state": "Red",
+   "state": "Red",
+   "method": "2026-12-16 document tiers"
+  },
+  {
+   "run_date": "2026-12-17",
+   "product": "NAND",
+   "horizon": "near",
+   "composite": -0.53,
+   "raw_state": "Green",
+   "state": "Green",
+   "method": "2026-12-16 document tiers"
+  },
+  {
+   "run_date": "2026-12-17",
    "product": "NAND",
    "horizon": "far",
    "composite": -0.16,
@@ -27359,11 +28057,11 @@
   "dram_spot": {
    "ok": true,
    "rows": 19,
-   "new": 0,
+   "new": 7,
    "as_of": [
     "2026-10-30 15:00",
     "2026-12-07 14:40",
-    "2026-12-16 18:10"
+    "2026-12-17 11:00"
    ],
    "items": [
     "DDR5 16Gb (2Gx8) 4800/5600",
@@ -27390,11 +28088,11 @@
   "dram_contract": {
    "ok": true,
    "rows": 19,
-   "new": 0,
+   "new": 7,
    "as_of": [
     "2026-10-30 15:00",
     "2026-12-07 14:40",
-    "2026-12-16 18:10"
+    "2026-12-17 11:00"
    ],
    "items": [
     "DDR5 16Gb (2Gx8) 4800/5600",
@@ -27591,7 +28289,7 @@
   },
   "equity_000660.KS": {
    "ok": true,
-   "weeks": 784,
+   "weeks": 783,
    "latest": "2026-12-14"
   },
   "equity_^SOX": {
@@ -27601,12 +28299,12 @@
   },
   "equity_BZ=F": {
    "ok": true,
-   "weeks": 784,
+   "weeks": 783,
    "latest": "2026-12-14"
   }
  },
  "alerts": {
-  "checked": "2026-12-16",
+  "checked": "2026-12-17",
   "fired": [
    "nand_spot_falling"
   ],
