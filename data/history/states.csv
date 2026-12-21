@@ -15,3 +15,7 @@ run_date,product,horizon,composite,raw_state,state,method
 2026-12-17,DRAM,far,0.72,Red,Red,2026-12-16 document tiers
 2026-12-17,NAND,near,-0.53,Green,Green,2026-12-16 document tiers
 2026-12-17,NAND,far,-0.16,Green,Green,2026-12-16 document tiers
+2026-12-21,DRAM,near,0.53,Red,Red,2026-12-16 document tiers
+2026-12-21,DRAM,far,0.72,Red,Red,2026-12-16 document tiers
+2026-12-21,NAND,near,-0.53,Green,Green,2026-12-16 document tiers
+2026-12-21,NAND,far,-0.16,Green,Green,2026-12-16 document tiers

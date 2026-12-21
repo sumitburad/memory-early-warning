@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-17T05:51:57+00:00",
- "run_date": "2026-12-17",
+ "generated": "2026-12-21T07:24:56+00:00",
+ "run_date": "2026-12-21",
  "method": {
   "lookback_days": 730,
   "vote_threshold_z": 0.5,
@@ -281,14 +281,14 @@
      "PC module contract (DDR5 8GB SO-DIMM): $165.00 at the 2026-10-30 print, +24.1% on the previous print.",
      "DDR5 chips against the module they go into: 1.71x at the 2026-12-16 module print (inverted: the chips cost more than the module).",
      "DDR4 chips against the module they go into: 3.35x at the 2026-12-16 module print (inverted: the chips cost more than the module).",
-     "DDR4 8Gb spot sat +43% against the latest published contract price in the week of 2026-12-17 (legacy chip; there is no free DDR5 chip contract price)."
+     "DDR4 8Gb spot sat +41% against the latest published contract price in the week of 2026-12-21 (legacy chip; there is no free DDR5 chip contract price)."
     ],
     "pressure": "up"
    },
    "momentum": {
     "lines": [
-     "DDR4 8Gb spot: -11.6% over 4 weeks and -12.9% over 13 weeks (cooling).",
-     "DDR5 16Gb spot: -13.7% over 4 weeks and -4.3% over 13 weeks (cooling)."
+     "DDR4 8Gb spot: -11.3% over 4 weeks and -15.7% over 13 weeks (cooling).",
+     "DDR5 16Gb spot: -16.2% over 4 weeks and -9.2% over 13 weeks (cooling)."
     ],
     "pressure": "down",
     "word": "cooling"
@@ -329,7 +329,7 @@
      "rule": "Use spot only for qualified parts",
      "test": "Do landed cost and delivery beat the contract option?",
      "status": "No",
-     "evidence": "Spot was +43% against the latest published contract price (DDR4 8Gb). Spot is the dearer option."
+     "evidence": "Spot was +41% against the latest published contract price (DDR4 8Gb). Spot is the dearer option."
     }
    ],
    "conflicts": []
@@ -496,19 +496,15 @@
    ],
    "source": "TrendForce DRAM price board (live) and archived DRAMeXchange price pages (Internet Archive)",
    "source_url": "https://www.trendforce.com/price/dram/dram_spot",
-   "n": 469,
-   "latest": 7.42,
-   "as_of": "2026-12-17",
+   "n": 470,
+   "latest": 5.26,
+   "as_of": "2026-12-21",
    "mean8": null,
    "z": null,
    "vote": 1,
-   "available": "2026-12-17",
+   "available": "2026-12-21",
    "stale": false,
    "history": [
-    [
-     "2023-04-15",
-     -19.13
-    ],
     [
      "2023-04-20",
      -18.6
@@ -1144,6 +1140,10 @@
     [
      "2026-12-17",
      7.42
+    ],
+    [
+     "2026-12-21",
+     5.26
     ]
    ]
   },
@@ -1164,13 +1164,13 @@
    ],
    "source": "TrendForce DRAM price board (live) and archived DRAMeXchange price pages (Internet Archive)",
    "source_url": "https://www.trendforce.com/price/dram/dram_spot",
-   "n": 110,
-   "latest": 14.96,
-   "as_of": "2026-12-17",
+   "n": 111,
+   "latest": 12.43,
+   "as_of": "2026-12-21",
    "mean8": null,
    "z": null,
    "vote": 1,
-   "available": "2026-12-17",
+   "available": "2026-12-21",
    "stale": false,
    "history": [
     [
@@ -1612,6 +1612,10 @@
     [
      "2026-12-17",
      14.96
+    ],
+    [
+     "2026-12-21",
+     12.43
     ]
    ]
   },
@@ -2540,13 +2544,13 @@
    ],
    "source": "TrendForce DRAM contract table (live board and archived copies)",
    "source_url": "https://www.trendforce.com/price/dram/dram_contract",
-   "n": 151,
-   "latest": 43.13,
-   "as_of": "2026-12-17",
+   "n": 152,
+   "latest": 41.09,
+   "as_of": "2026-12-21",
    "mean8": null,
    "z": null,
    "vote": 1,
-   "available": "2026-12-17",
+   "available": "2026-12-21",
    "stale": false,
    "history": [
     [
@@ -3152,6 +3156,10 @@
     [
      "2026-12-17",
      43.13
+    ],
+    [
+     "2026-12-21",
+     41.09
     ]
    ]
   },
@@ -3172,8 +3180,8 @@
    ],
    "source": "TrendForce NAND wafer spot (live board and archived DRAMeXchange pages)",
    "source_url": "https://www.trendforce.com/price/flash/wafer_spot",
-   "n": 594,
-   "latest": -17.68,
+   "n": 595,
+   "latest": -19.0,
    "as_of": "2026-12-16",
    "mean8": null,
    "z": null,
@@ -3181,10 +3189,6 @@
    "available": "2026-12-16",
    "stale": false,
    "history": [
-    [
-     "2024-11-29",
-     -21.46
-    ],
     [
      "2024-12-15",
      -22.04
@@ -3818,8 +3822,12 @@
      -15.83
     ],
     [
+     "2026-12-14",
+     -17.81
+    ],
+    [
      "2026-12-16",
-     -17.68
+     -19.0
     ]
    ]
   },
@@ -3844,7 +3852,7 @@
    "mean8": 137.238,
    "z": -0.36,
    "vote": 0,
-   "available": "2026-10-09",
+   "available": "2026-12-18",
    "stale": false,
    "lookback_n": 8,
    "as_of_label": "FQ4 FY26, quarter to 3 Sep 2026, SEC filing 9 Oct 2026",
@@ -6919,15 +6927,15 @@
    "band": null,
    "source": "TrendForce DRAM price board (live) and archived DRAMeXchange price pages (Internet Archive)",
    "source_url": "https://www.trendforce.com/price/dram/dram_spot",
-   "n": 122,
-   "latest": 52.0,
-   "as_of": "2026-12-17",
-   "mean8": 28.743,
-   "z": 1.12,
+   "n": 123,
+   "latest": 50.833,
+   "as_of": "2026-12-21",
+   "mean8": 28.995,
+   "z": 1.05,
    "vote": 1,
-   "available": "2026-12-17",
+   "available": "2026-12-21",
    "stale": false,
-   "lookback_n": 91,
+   "lookback_n": 92,
    "history": [
     [
      "2024-03-16",
@@ -7416,6 +7424,10 @@
     [
      "2026-12-17",
      52.0
+    ],
+    [
+     "2026-12-21",
+     50.833
     ]
    ]
   },
@@ -7433,20 +7445,16 @@
    "band": null,
    "source": "TrendForce DRAM price board (live) and archived DRAMeXchange price pages (Internet Archive)",
    "source_url": "https://www.trendforce.com/price/dram/dram_spot",
-   "n": 483,
-   "latest": 39.36,
-   "as_of": "2026-12-17",
-   "mean8": 22.496,
-   "z": 0.99,
+   "n": 484,
+   "latest": 38.8,
+   "as_of": "2026-12-21",
+   "mean8": 22.675,
+   "z": 0.95,
    "vote": 1,
-   "available": "2026-12-17",
+   "available": "2026-12-21",
    "stale": false,
-   "lookback_n": 93,
+   "lookback_n": 94,
    "history": [
-    [
-     "2023-04-15",
-     1.633
-    ],
     [
      "2023-04-20",
      1.63
@@ -8082,6 +8090,10 @@
     [
      "2026-12-17",
      39.36
+    ],
+    [
+     "2026-12-21",
+     38.8
     ]
    ]
   },
@@ -8772,7 +8784,7 @@
    "mean8": 71.756,
    "z": 0.72,
    "vote": -1,
-   "available": "2026-10-09",
+   "available": "2026-12-18",
    "stale": false,
    "lookback_n": 8,
    "as_of_label": "FQ4 FY26, quarter to 3 Sep 2026, SEC filing 9 Oct 2026",
@@ -9980,11 +9992,11 @@
    "band": null,
    "source": "Micron share price (weekly close)",
    "source_url": "https://finance.yahoo.com/quote/MU",
-   "n": 784,
-   "latest": 801.79,
+   "n": 783,
+   "latest": 806.37,
    "as_of": "2026-12-14",
    "mean8": 415.574,
-   "z": 1.12,
+   "z": 1.13,
    "vote": 1,
    "available": "2026-12-14",
    "stale": false,
@@ -10084,7 +10096,7 @@
     ],
     [
      "2024-05-06",
-     120.358
+     120.3581
     ],
     [
      "2024-05-13",
@@ -10464,11 +10476,11 @@
     ],
     [
      "2026-03-02",
-     370.0294
+     370.0293
     ],
     [
      "2026-03-09",
-     425.8185
+     425.8186
     ],
     [
      "2026-03-16",
@@ -10628,7 +10640,7 @@
     ],
     [
      "2026-12-14",
-     801.79
+     806.37
     ]
    ]
   },
@@ -10647,9 +10659,9 @@
    "source": "SK hynix share price (weekly close)",
    "source_url": "https://finance.yahoo.com/quote/000660.KS",
    "n": 783,
-   "latest": 1223000.0,
+   "latest": 1225000.0,
    "as_of": "2026-12-14",
-   "mean8": 835141.028,
+   "mean8": 835141.032,
    "z": 0.58,
    "vote": 1,
    "available": "2026-12-14",
@@ -10658,15 +10670,15 @@
    "history": [
     [
      "2023-11-27",
-     127588.5234
+     127588.5312
     ],
     [
      "2023-12-04",
-     122681.2812
+     122681.2734
     ],
     [
      "2023-12-11",
-     134708.8438
+     134708.8594
     ],
     [
      "2023-12-18",
@@ -10674,7 +10686,7 @@
     ],
     [
      "2023-12-25",
-     136442.6719
+     136442.7031
     ],
     [
      "2024-01-01",
@@ -10686,19 +10698,19 @@
     ],
     [
      "2024-01-15",
-     136249.8438
+     136249.8281
     ],
     [
      "2024-01-22",
-     131139.2344
+     131139.2656
     ],
     [
      "2024-01-29",
-     130078.5625
+     130078.5547
     ],
     [
      "2024-02-05",
-     137696.2031
+     137696.1719
     ],
     [
      "2024-02-12",
@@ -10714,11 +10726,11 @@
     ],
     [
      "2024-03-04",
-     165756.1406
+     165756.1562
     ],
     [
      "2024-03-11",
-     155438.5938
+     155438.5781
     ],
     [
      "2024-03-18",
@@ -10726,15 +10738,15 @@
     ],
     [
      "2024-03-25",
-     176752.0469
+     176752.0625
     ],
     [
      "2024-04-01",
-     176558.8906
+     176558.9062
     ],
     [
      "2024-04-08",
-     181001.8594
+     181001.8438
     ],
     [
      "2024-04-15",
@@ -10742,7 +10754,7 @@
     ],
     [
      "2024-04-22",
-     171729.5781
+     171729.5938
     ],
     [
      "2024-04-29",
@@ -10750,11 +10762,11 @@
     ],
     [
      "2024-05-06",
-     173757.8906
+     173757.9062
     ],
     [
      "2024-05-13",
-     183416.4844
+     183416.5
     ],
     [
      "2024-05-20",
@@ -10766,7 +10778,7 @@
     ],
     [
      "2024-06-03",
-     200415.6094
+     200415.5938
     ],
     [
      "2024-06-10",
@@ -10778,27 +10790,27 @@
     ],
     [
      "2024-06-24",
-     228715.0156
+     228714.9844
     ],
     [
      "2024-07-01",
-     228231.4531
+     228231.4375
     ],
     [
      "2024-07-08",
-     225330.2031
+     225330.2344
     ],
     [
      "2024-07-15",
-     202603.7656
+     202603.7969
     ],
     [
      "2024-07-22",
-     185486.4219
+     185486.4062
     ],
     [
      "2024-07-29",
-     167498.7031
+     167498.6562
     ],
     [
      "2024-08-05",
@@ -10810,15 +10822,15 @@
     ],
     [
      "2024-08-19",
-     179393.7969
+     179393.8125
     ],
     [
      "2024-08-26",
-     167982.2188
+     167982.2031
     ],
     [
      "2024-09-02",
-     151251.6875
+     151251.7188
     ],
     [
      "2024-09-09",
@@ -10826,7 +10838,7 @@
     ],
     [
      "2024-09-16",
-     151928.6406
+     151928.6562
     ],
     [
      "2024-09-23",
@@ -10842,7 +10854,7 @@
     ],
     [
      "2024-10-14",
-     181435.4375
+     181435.4219
     ],
     [
      "2024-10-21",
@@ -10850,7 +10862,7 @@
     ],
     [
      "2024-10-28",
-     176495.125
+     176495.1094
     ],
     [
      "2024-11-04",
@@ -10866,15 +10878,15 @@
     ],
     [
      "2024-11-25",
-     154893.3594
+     154893.3281
     ],
     [
      "2024-12-02",
-     161867.9375
+     161867.9219
     ],
     [
      "2024-12-09",
-     170004.9062
+     170004.8906
     ],
     [
      "2024-12-16",
@@ -10886,11 +10898,11 @@
     ],
     [
      "2024-12-30",
-     176204.5
+     176204.5312
     ],
     [
      "2025-01-06",
-     197128.2031
+     197128.1562
     ],
     [
      "2025-01-13",
@@ -10898,15 +10910,15 @@
     ],
     [
      "2025-01-20",
-     214080.2812
+     214080.2656
     ],
     [
      "2025-01-27",
-     192962.8281
+     192962.8438
     ],
     [
      "2025-02-03",
-     196643.8438
+     196643.8594
     ],
     [
      "2025-02-10",
@@ -10914,23 +10926,23 @@
     ],
     [
      "2025-02-17",
-     202940.3281
+     202940.3438
     ],
     [
      "2025-02-24",
-     185435.8125
+     185435.7969
     ],
     [
      "2025-03-03",
-     187580.6875
+     187580.7188
     ],
     [
      "2025-03-10",
-     199377.5938
+     199377.6094
     ],
     [
      "2025-03-17",
-     210102.0625
+     210102.0781
     ],
     [
      "2025-03-24",
@@ -10938,7 +10950,7 @@
     ],
     [
      "2025-03-31",
-     177636.2031
+     177636.1875
     ],
     [
      "2025-04-07",
@@ -10946,7 +10958,7 @@
     ],
     [
      "2025-04-14",
-     170616.5469
+     170616.5312
     ],
     [
      "2025-04-21",
@@ -10954,23 +10966,23 @@
     ],
     [
      "2025-04-28",
-     181341.0156
+     181341.0
     ],
     [
      "2025-05-05",
-     185338.3125
+     185338.3281
     ],
     [
      "2025-05-12",
-     199377.5938
+     199377.6094
     ],
     [
      "2025-05-19",
-     194990.3125
+     194990.3594
     ],
     [
      "2025-05-26",
-     199737.7031
+     199737.7188
     ],
     [
      "2025-06-02",
@@ -10978,15 +10990,15 @@
     ],
     [
      "2025-06-09",
-     230015.7969
+     230015.8125
     ],
     [
      "2025-06-16",
-     251015.1406
+     251015.125
     ],
     [
      "2025-06-23",
-     277386.3125
+     277386.3438
     ],
     [
      "2025-06-30",
@@ -10994,11 +11006,11 @@
     ],
     [
      "2025-07-07",
-     287641.8125
+     287641.8438
     ],
     [
      "2025-07-14",
-     262735.6562
+     262735.625
     ],
     [
      "2025-07-21",
@@ -11006,7 +11018,7 @@
     ],
     [
      "2025-07-28",
-     251991.8125
+     251991.8281
     ],
     [
      "2025-08-04",
@@ -11014,15 +11026,15 @@
     ],
     [
      "2025-08-11",
-     270061.0
+     270061.0312
     ],
     [
      "2025-08-18",
-     245154.8438
+     245154.8281
     ],
     [
      "2025-08-25",
-     263115.125
+     263115.1562
     ],
     [
      "2025-09-01",
@@ -11030,19 +11042,19 @@
     ],
     [
      "2025-09-08",
-     321313.5
+     321313.5312
     ],
     [
      "2025-09-15",
-     347722.8438
+     347722.7812
     ],
     [
      "2025-09-22",
-     329138.4688
+     329138.5
     ],
     [
      "2025-09-29",
-     386847.7188
+     386847.75
     ],
     [
      "2025-10-06",
@@ -11054,11 +11066,11 @@
     ],
     [
      "2025-10-20",
-     498842.875
+     498842.9062
     ],
     [
      "2025-10-27",
-     546770.875
+     546770.9375
     ],
     [
      "2025-11-03",
@@ -11066,11 +11078,11 @@
     ],
     [
      "2025-11-10",
-     547749.125
+     547749.0
     ],
     [
      "2025-11-17",
-     509602.25
+     509602.2188
     ],
     [
      "2025-11-24",
@@ -11078,19 +11090,19 @@
     ],
     [
      "2025-12-01",
-     532480.1875
+     532480.125
     ],
     [
      "2025-12-08",
-     558908.375
+     558908.4375
     ],
     [
      "2025-12-15",
-     535416.5625
+     535416.625
     ],
     [
      "2025-12-22",
-     586315.5
+     586315.4375
     ],
     [
      "2025-12-29",
@@ -11122,7 +11134,7 @@
     ],
     [
      "2026-02-16",
-     928903.75
+     928903.875
     ],
     [
      "2026-02-23",
@@ -11130,15 +11142,15 @@
     ],
     [
      "2026-03-02",
-     906102.0625
+     906102.125
     ],
     [
      "2026-03-09",
-     892373.3125
+     892373.25
     ],
     [
      "2026-03-16",
-     987494.375
+     987494.4375
     ],
     [
      "2026-03-23",
@@ -11150,11 +11162,11 @@
     ],
     [
      "2026-04-06",
-     1007107.0
+     1007106.9375
     ],
     [
      "2026-04-13",
-     1106150.5
+     1106150.625
     ],
     [
      "2026-04-20",
@@ -11170,11 +11182,11 @@
     ],
     [
      "2026-05-11",
-     1783766.0
+     1783765.875
     ],
     [
      "2026-05-18",
-     1903402.75
+     1903402.875
     ],
     [
      "2026-05-25",
@@ -11294,7 +11306,7 @@
     ],
     [
      "2026-12-14",
-     1223000.0
+     1225000.0
     ]
    ]
   },
@@ -11313,20 +11325,16 @@
    "band": null,
    "source": "Brent crude futures, weekly close (EIA publishes the spot series)",
    "source_url": "https://finance.yahoo.com/quote/BZ%3DF",
-   "n": 783,
-   "latest": 86.41,
-   "as_of": "2026-12-14",
-   "mean8": 79.485,
-   "z": 0.43,
+   "n": 784,
+   "latest": 87.52,
+   "as_of": "2026-12-21",
+   "mean8": 79.65,
+   "z": 0.49,
    "vote": 0,
-   "available": "2026-12-14",
+   "available": "2026-12-21",
    "stale": false,
    "lookback_n": 104,
    "history": [
-    [
-     "2023-11-27",
-     78.88
-    ],
     [
      "2023-12-04",
      75.84
@@ -11961,7 +11969,11 @@
     ],
     [
      "2026-12-14",
-     86.41
+     90.02
+    ],
+    [
+     "2026-12-21",
+     87.52
     ]
    ]
   }
@@ -11991,22 +12003,22 @@
      "component": "DRAM",
      "kind": "scored",
      "latest": {
+      "value": 12.43,
+      "display": "12.4%",
+      "as_of": "2026-12-21",
+      "date": "21 Dec 2026"
+     },
+     "previous": {
       "value": 14.96,
       "display": "15.0%",
       "as_of": "2026-12-17",
       "date": "17 Dec 2026"
      },
-     "previous": {
-      "value": 15.96,
-      "display": "16.0%",
-      "as_of": "2026-12-13",
-      "date": "13 Dec 2026"
-     },
      "impact": {
       "code": "up",
       "label": "Pushes DRAM costs up"
      },
-     "meaning": "Down 1.0 pts since 13 Dec 2026; at 15.0% it is at or above 5.0%, which has led contract prices up by 1–2 quarters.",
+     "meaning": "Down 2.5 pts since 17 Dec 2026; at 12.4% it is at or above 5.0%, which has led contract prices up by 1–2 quarters.",
      "strongest_for": [],
      "details": {
       "Measured here": "TrendForce DDR5 16Gb (2Gx8) 4800/5600 spot: last 13 weeks against the 13 before",
@@ -12018,7 +12030,7 @@
       "False-signal risk": "Short history (DDR5 spot from 2024)",
       "Scoring": "band: up at 5.0% or more, down at -5.0% or less",
       "vs last 8 quarters (z)": null,
-      "Readings so far": 110
+      "Readings so far": 111
      },
      "sources": [
       [
@@ -12034,22 +12046,22 @@
      "component": "DRAM",
      "kind": "scored",
      "latest": {
+      "value": 5.26,
+      "display": "5.3%",
+      "as_of": "2026-12-21",
+      "date": "21 Dec 2026"
+     },
+     "previous": {
       "value": 7.42,
       "display": "7.4%",
       "as_of": "2026-12-17",
       "date": "17 Dec 2026"
      },
-     "previous": {
-      "value": 9.5,
-      "display": "9.5%",
-      "as_of": "2026-12-13",
-      "date": "13 Dec 2026"
-     },
      "impact": {
       "code": "up",
       "label": "Pushes DRAM costs up"
      },
-     "meaning": "Down 2.1 pts since 13 Dec 2026; at 7.4% it is at or above 5.0%, which has led contract prices up by 1–2 quarters.",
+     "meaning": "Down 2.2 pts since 17 Dec 2026; at 5.3% it is at or above 5.0%, which has led contract prices up by 1–2 quarters.",
      "strongest_for": [
       "DRAM"
      ],
@@ -12063,7 +12075,7 @@
       "False-signal risk": "Thin and volatile; can whipsaw",
       "Scoring": "band: up at 5.0% or more, down at -5.0% or less",
       "vs last 8 quarters (z)": null,
-      "Readings so far": 469
+      "Readings so far": 470
      },
      "sources": [
       [
@@ -12165,22 +12177,22 @@
      "component": "DRAM",
      "kind": "scored",
      "latest": {
+      "value": 41.09,
+      "display": "41.1%",
+      "as_of": "2026-12-21",
+      "date": "21 Dec 2026"
+     },
+     "previous": {
       "value": 43.13,
       "display": "43.1%",
       "as_of": "2026-12-17",
       "date": "17 Dec 2026"
      },
-     "previous": {
-      "value": 46.62,
-      "display": "46.6%",
-      "as_of": "2026-12-13",
-      "date": "13 Dec 2026"
-     },
      "impact": {
       "code": "up",
       "label": "Pushes DRAM costs up"
      },
-     "meaning": "Down 3.5 pts since 13 Dec 2026; at 43.1% it is at or above 10.0%, which tends to lift contract prices within 3–6 months.",
+     "meaning": "Down 2.0 pts since 17 Dec 2026; at 41.1% it is at or above 10.0%, which tends to lift contract prices within 3–6 months.",
      "strongest_for": [],
      "details": {
       "Measured here": "DDR4 8Gb spot near each contract print, over that contract price (contract from the live board and archived copies)",
@@ -12192,7 +12204,7 @@
       "False-signal risk": "Rare; small sample",
       "Scoring": "band: up at 10.0% or more, down at -10.0% or less",
       "vs last 8 quarters (z)": null,
-      "Readings so far": 151
+      "Readings so far": 152
      },
      "sources": [
       [
@@ -12208,22 +12220,22 @@
      "component": "NAND",
      "kind": "scored",
      "latest": {
-      "value": -17.68,
-      "display": "-17.7%",
+      "value": -19.0,
+      "display": "-19.0%",
       "as_of": "2026-12-16",
       "date": "16 Dec 2026"
      },
      "previous": {
-      "value": -15.83,
-      "display": "-15.8%",
-      "as_of": "2026-12-13",
-      "date": "13 Dec 2026"
+      "value": -17.81,
+      "display": "-17.8%",
+      "as_of": "2026-12-14",
+      "date": "14 Dec 2026"
      },
      "impact": {
       "code": "down",
       "label": "Eases NAND costs"
      },
-     "meaning": "Down 1.8 pts since 13 Dec 2026; at -17.7% it is at or below -5.0%, which has led NAND contract prices down by 1–2 quarters.",
+     "meaning": "Down 1.2 pts since 14 Dec 2026; at -19.0% it is at or below -5.0%, which has led NAND contract prices down by 1–2 quarters.",
      "strongest_for": [
       "NAND"
      ],
@@ -12237,7 +12249,7 @@
       "False-signal risk": "Thin and volatile; can whipsaw",
       "Scoring": "band: up at 5.0% or more, down at -5.0% or less",
       "vs last 8 quarters (z)": null,
-      "Readings so far": 594
+      "Readings so far": 595
      },
      "sources": [
       [
@@ -12283,22 +12295,22 @@
      "component": "DRAM",
      "kind": "context",
      "latest": {
+      "value": 50.833,
+      "display": "$50.83 per chip",
+      "as_of": "2026-12-21",
+      "date": "21 Dec 2026"
+     },
+     "previous": {
       "value": 52.0,
       "display": "$52.00 per chip",
       "as_of": "2026-12-17",
       "date": "17 Dec 2026"
      },
-     "previous": {
-      "value": 54.833,
-      "display": "$54.83 per chip",
-      "as_of": "2026-12-13",
-      "date": "13 Dec 2026"
-     },
      "impact": {
       "code": "ctx-up",
       "label": "Up · context, not scored"
      },
-     "meaning": "Down 5.2% since 13 Dec 2026; still above its last 8 quarters, which tends to pull contract prices up within 3–6 months.",
+     "meaning": "Down 2.2% since 17 Dec 2026; still above its last 8 quarters, which tends to pull contract prices up within 3–6 months.",
      "strongest_for": [],
      "details": {
       "Measured here": "TrendForce DDR5 16Gb (2Gx8) 4800/5600 session average",
@@ -12309,8 +12321,8 @@
       "Reliability": "High",
       "False-signal risk": "Thin and volatile; can whipsaw",
       "Scoring": "z-score against its own last 8 quarters (up at +0.5, down at -0.5)",
-      "vs last 8 quarters (z)": 1.12,
-      "Readings so far": 122
+      "vs last 8 quarters (z)": 1.05,
+      "Readings so far": 123
      },
      "sources": [
       [
@@ -12326,22 +12338,22 @@
      "component": "DRAM",
      "kind": "context",
      "latest": {
+      "value": 38.8,
+      "display": "$38.80 per chip",
+      "as_of": "2026-12-21",
+      "date": "21 Dec 2026"
+     },
+     "previous": {
       "value": 39.36,
       "display": "$39.36 per chip",
       "as_of": "2026-12-17",
       "date": "17 Dec 2026"
      },
-     "previous": {
-      "value": 40.321,
-      "display": "$40.32 per chip",
-      "as_of": "2026-12-13",
-      "date": "13 Dec 2026"
-     },
      "impact": {
       "code": "ctx-up",
       "label": "Up · context, not scored"
      },
-     "meaning": "Down 2.4% since 13 Dec 2026; still above its last 8 quarters, which tends to pull contract prices up within 3–6 months.",
+     "meaning": "Down 1.4% since 17 Dec 2026; still above its last 8 quarters, which tends to pull contract prices up within 3–6 months.",
      "strongest_for": [],
      "details": {
       "Measured here": "TrendForce DDR4 8Gb (1Gx8) 3200 session average",
@@ -12352,8 +12364,8 @@
       "Reliability": "High",
       "False-signal risk": "Thin and volatile; can whipsaw",
       "Scoring": "z-score against its own last 8 quarters (up at +0.5, down at -0.5)",
-      "vs last 8 quarters (z)": 0.99,
-      "Readings so far": 483
+      "vs last 8 quarters (z)": 0.95,
+      "Readings so far": 484
      },
      "sources": [
       [
@@ -12758,22 +12770,22 @@
      "component": "Wafers (all chips)",
      "kind": "context",
      "latest": {
-      "value": 86.41,
-      "display": "$86.41 per barrel",
-      "as_of": "2026-12-14",
-      "date": "14 Dec 2026"
+      "value": 87.52,
+      "display": "$87.52 per barrel",
+      "as_of": "2026-12-21",
+      "date": "21 Dec 2026"
      },
      "previous": {
-      "value": 84.77,
-      "display": "$84.77 per barrel",
-      "as_of": "2026-12-07",
-      "date": "7 Dec 2026"
+      "value": 90.02,
+      "display": "$90.02 per barrel",
+      "as_of": "2026-12-14",
+      "date": "14 Dec 2026"
      },
      "impact": {
       "code": "ctx-flat",
       "label": "Neutral · context, not scored"
      },
-     "meaning": "Up 1.9% since 7 Dec 2026; within the range of its last 8 quarters, so no push either way.",
+     "meaning": "Down 2.8% since 14 Dec 2026; within the range of its last 8 quarters, so no push either way.",
      "strongest_for": [],
      "details": {
       "Measured here": "Energy only: Brent crude futures, weekly close (no free series for wafer materials)",
@@ -12784,8 +12796,8 @@
       "Reliability": "Low-Med",
       "False-signal risk": "A small share of wafer cost",
       "Scoring": "z-score against its own last 8 quarters (up at +0.5, down at -0.5)",
-      "vs last 8 quarters (z)": 0.43,
-      "Readings so far": 783
+      "vs last 8 quarters (z)": 0.49,
+      "Readings so far": 784
      },
      "sources": [
       [
@@ -13129,8 +13141,8 @@
      "component": "DRAM + NAND",
      "kind": "context",
      "latest": {
-      "value": 801.79,
-      "display": "$801.79",
+      "value": 806.37,
+      "display": "$806.37",
       "as_of": "2026-12-14",
       "date": "14 Dec 2026"
      },
@@ -13144,7 +13156,7 @@
       "code": "ctx-up",
       "label": "Up · context, not scored"
      },
-     "meaning": "Up 6.0% since 7 Dec 2026; above its last 8 quarters, which suggests investors expect firmer memory prices.",
+     "meaning": "Up 6.6% since 7 Dec 2026; above its last 8 quarters, which suggests investors expect firmer memory prices.",
      "strongest_for": [],
      "details": {
       "Measured here": "Micron weekly closing share price",
@@ -13155,8 +13167,8 @@
       "Reliability": "Not rated",
       "False-signal risk": "Moves with the wider stock market",
       "Scoring": "z-score against its own last 8 quarters (up at +0.5, down at -0.5)",
-      "vs last 8 quarters (z)": 1.12,
-      "Readings so far": 784
+      "vs last 8 quarters (z)": 1.13,
+      "Readings so far": 783
      },
      "sources": [
       [
@@ -13172,8 +13184,8 @@
      "component": "DRAM",
      "kind": "context",
      "latest": {
-      "value": 1223000.0,
-      "display": "₩1,223,000",
+      "value": 1225000.0,
+      "display": "₩1,225,000",
       "as_of": "2026-12-14",
       "date": "14 Dec 2026"
      },
@@ -13187,7 +13199,7 @@
       "code": "ctx-up",
       "label": "Up · context, not scored"
      },
-     "meaning": "Up 5.0% since 7 Dec 2026; above its last 8 quarters, which suggests investors expect firmer memory prices.",
+     "meaning": "Up 5.2% since 7 Dec 2026; above its last 8 quarters, which suggests investors expect firmer memory prices.",
      "strongest_for": [],
      "details": {
       "Measured here": "SK hynix weekly closing share price",
@@ -23230,10 +23242,6 @@
     ],
     "spot": [
      [
-      "2023-04-15",
-      1.633
-     ],
-     [
       "2023-04-20",
       1.63
      ],
@@ -23868,6 +23876,10 @@
      [
       "2026-12-17",
       39.36
+     ],
+     [
+      "2026-12-21",
+      38.8
      ]
     ],
     "contract": [
@@ -24852,6 +24864,12 @@
       43.13,
       "2026-10-30",
       27.5
+     ],
+     [
+      "2026-12-21",
+      41.09,
+      "2026-10-30",
+      27.5
      ]
     ]
    },
@@ -25354,6 +25372,10 @@
      [
       "2026-12-17",
       52.0
+     ],
+     [
+      "2026-12-21",
+      50.833
      ]
     ],
     "contract": [
@@ -26030,6 +26052,12 @@
      [
       "2026-12-17",
       26.06,
+      "2026-10-30",
+      41.25
+     ],
+     [
+      "2026-12-21",
+      23.23,
       "2026-10-30",
       41.25
      ]
@@ -26757,7 +26785,7 @@
       201.13
      ],
      [
-      "2026-12-17",
+      "2026-12-21",
       536.88,
       330.0,
       206.88
@@ -26866,7 +26894,7 @@
       321.0
      ],
      [
-      "2026-12-17",
+      "2026-12-21",
       995.13,
       660.0,
       335.13
@@ -27206,9 +27234,9 @@
    "why": "A widening spot premium tends to pull contract prices up within 3-6 months.",
    "detail": "DDR4 8Gb spot over the latest DDR4 8Gb contract print, weekly.",
    "lines": [
-    "2026-12-04: +49.5% (contract print 2026-10-30)",
     "2026-12-13: +46.6% (contract print 2026-10-30)",
-    "2026-12-17: +43.1% (contract print 2026-10-30)"
+    "2026-12-17: +43.1% (contract print 2026-10-30)",
+    "2026-12-21: +41.1% (contract print 2026-10-30)"
    ],
    "source_url": "https://www.trendforce.com/price/dram/dram_contract"
   },
@@ -27295,12 +27323,12 @@
    {
     "key": "DRAM",
     "head": "DRAM: rising cost pressure in Q1–Q2 2027 (validated), continuing into Q3–Q4 2027 (not yet validated).",
-    "detail": "DDR5 chips cost 1.71x the module they go into; DDR5 spot's last-quarter average is +15% on the quarter before. TrendForce's published Q1 2027 forecast: +3% to +8%. In past cycles this call for the next two quarters was right 10 of 13 times (the naive 'last quarter repeats' guess: 75%)."
+    "detail": "DDR5 chips cost 1.71x the module they go into; DDR5 spot's last-quarter average is +12% on the quarter before. TrendForce's published Q1 2027 forecast: +3% to +8%. In past cycles this call for the next two quarters was right 10 of 13 times (the naive 'last quarter repeats' guess: 75%)."
    },
    {
     "key": "NAND",
     "head": "NAND: easing, flat to down in Q1–Q2 2027 (not yet validated), continuing into Q3–Q4 2027 (validated).",
-    "detail": "NAND wafer spot's last-quarter average is -18% on the quarter before. TrendForce's published Q1 2027 forecast: -5% to 0%. In past cycles this call for the next two quarters was right 4 of 6 times (the naive 'last quarter repeats' guess: 100%)."
+    "detail": "NAND wafer spot's last-quarter average is -19% on the quarter before. TrendForce's published Q1 2027 forecast: -5% to 0%. In past cycles this call for the next two quarters was right 4 of 6 times (the naive 'last quarter repeats' guess: 100%)."
    },
    {
     "key": "notebook",
@@ -28020,7 +28048,7 @@
    "run_date": "2026-12-17",
    "product": "DRAM",
    "horizon": "near",
-   "composite": 0.53,
+   "composite": "0.53",
    "raw_state": "Red",
    "state": "Red",
    "method": "2026-12-16 document tiers"
@@ -28029,7 +28057,7 @@
    "run_date": "2026-12-17",
    "product": "DRAM",
    "horizon": "far",
-   "composite": 0.72,
+   "composite": "0.72",
    "raw_state": "Red",
    "state": "Red",
    "method": "2026-12-16 document tiers"
@@ -28038,13 +28066,49 @@
    "run_date": "2026-12-17",
    "product": "NAND",
    "horizon": "near",
-   "composite": -0.53,
+   "composite": "-0.53",
    "raw_state": "Green",
    "state": "Green",
    "method": "2026-12-16 document tiers"
   },
   {
    "run_date": "2026-12-17",
+   "product": "NAND",
+   "horizon": "far",
+   "composite": "-0.16",
+   "raw_state": "Green",
+   "state": "Green",
+   "method": "2026-12-16 document tiers"
+  },
+  {
+   "run_date": "2026-12-21",
+   "product": "DRAM",
+   "horizon": "near",
+   "composite": 0.53,
+   "raw_state": "Red",
+   "state": "Red",
+   "method": "2026-12-16 document tiers"
+  },
+  {
+   "run_date": "2026-12-21",
+   "product": "DRAM",
+   "horizon": "far",
+   "composite": 0.72,
+   "raw_state": "Red",
+   "state": "Red",
+   "method": "2026-12-16 document tiers"
+  },
+  {
+   "run_date": "2026-12-21",
+   "product": "NAND",
+   "horizon": "near",
+   "composite": -0.53,
+   "raw_state": "Green",
+   "state": "Green",
+   "method": "2026-12-16 document tiers"
+  },
+  {
+   "run_date": "2026-12-21",
    "product": "NAND",
    "horizon": "far",
    "composite": -0.16,
@@ -28057,11 +28121,11 @@
   "dram_spot": {
    "ok": true,
    "rows": 19,
-   "new": 7,
+   "new": 12,
    "as_of": [
     "2026-10-30 15:00",
-    "2026-12-07 14:40",
-    "2026-12-17 11:00"
+    "2026-12-14 14:40",
+    "2026-12-21 14:40"
    ],
    "items": [
     "DDR5 16Gb (2Gx8) 4800/5600",
@@ -28088,11 +28152,11 @@
   "dram_contract": {
    "ok": true,
    "rows": 19,
-   "new": 7,
+   "new": 12,
    "as_of": [
     "2026-10-30 15:00",
-    "2026-12-07 14:40",
-    "2026-12-17 11:00"
+    "2026-12-14 14:40",
+    "2026-12-21 14:40"
    ],
    "items": [
     "DDR5 16Gb (2Gx8) 4800/5600",
@@ -28119,12 +28183,12 @@
   "wafer_spot": {
    "ok": true,
    "rows": 22,
-   "new": 0,
+   "new": 11,
    "as_of": [
     "2026-10-29 10:00",
     "2026-10-30 10:00",
-    "2026-12-07 14:40",
-    "2026-12-11 10:30"
+    "2026-12-11 10:30",
+    "2026-12-14 14:40"
    ],
    "items": [
     "SLC 2Gb 256MBx8",
@@ -28153,9 +28217,9 @@
   },
   "edgar_MU": {
    "ok": true,
-   "facts": 1130,
-   "latest_period_end": "2026-09-03",
-   "latest_filed": "2026-10-09",
+   "facts": 1140,
+   "latest_period_end": "2026-12-03",
+   "latest_filed": "2026-12-18",
    "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json"
   },
   "edgar_MSFT": {
@@ -28284,7 +28348,7 @@
   },
   "equity_MU": {
    "ok": true,
-   "weeks": 784,
+   "weeks": 783,
    "latest": "2026-12-14"
   },
   "equity_000660.KS": {
@@ -28294,20 +28358,26 @@
   },
   "equity_^SOX": {
    "ok": true,
-   "weeks": 784,
+   "weeks": 783,
    "latest": "2026-12-14"
   },
   "equity_BZ=F": {
    "ok": true,
-   "weeks": 783,
-   "latest": "2026-12-14"
+   "weeks": 784,
+   "latest": "2026-12-21"
   }
  },
  "alerts": {
-  "checked": "2026-12-17",
+  "checked": "2026-12-21",
   "fired": [
    "nand_spot_falling"
   ],
-  "issues": []
+  "issues": [
+   {
+    "title": "[2026-W52] NAND wafer spot fell two months running",
+    "ok": true,
+    "status": 201
+   }
+  ]
  }
 }
