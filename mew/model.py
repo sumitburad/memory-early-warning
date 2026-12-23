@@ -347,7 +347,8 @@ DOC_WEIGHTS = {"tightness": {"DRAM": 0.20, "NAND": 0.20}, "inventory": {"DRAM": 
                "demand": {"DRAM": 0.27, "NAND": 0.12}}
 # Chosen by the replay (rule fixed before looking: the highest pooled hit rate on realized windows among the four
 # combinations, with at least 80% of the most calls; ties to the simpler rule). On 16 Dec 2026: the note's weights
-# without the confirmation hold, 59% (23 of 39) against 55-57% for the others (persistence: 18 of 39). The hold kept calls at amber near
+# without the confirmation hold, 59% (23 of 39) against 55-57% for the others. On the quarters where persistence could
+# be scored too they only tied with it (18 of 30 each). The hold kept calls at amber near
 # turns (2018), when company revenue lags the turn. Confirmation is still shown beside each near-term call.
 WEIGHTING = "document"
 USE_GATE = False
@@ -473,7 +474,9 @@ def _vote(rec, s, as_of):
 def build_indicators(as_of):
     """Every indicator as a point-in-time series cut at as_of. Returns {id: dict}."""
     def cut(s):
-        return [(d, a, v) for d, a, v in s if d and d <= as_of and (a is None or a <= as_of)]
+        # what counts is the day a reading became public: a filed quarter is dated at its calendar quarter end, which
+        # can still lie ahead (Micron files its quarter to early December before the calendar quarter closes)
+        return [(d, a, v) for d, a, v in s if d and (a or d) <= as_of]
 
     sp, sig = _spot(), price_signals()
     gm, dio, mu_capex = micron(as_of)
@@ -607,7 +610,7 @@ def contract_history():
 
 STATE_FIELDS = ["run_date", "product", "horizon", "composite", "raw_state", "state", "method"]
 # Bump when the scoring rules change: states from an older method are not carried over by the confirmation rule.
-METHOD_VERSION = "2026-12-16 document tiers"
+METHOD_VERSION = "2026-12-23 filing dates, wafer dates"
 
 
 def confirm_states(result, run_date):
@@ -819,12 +822,12 @@ def signal_sections(ind, result, hist):
             return f"{r['qoq']:+.1f}% QoQ ({r['basis']}{rng})"
         r = hist[prod][last]
         if measured:
-            name = f"{prod}: " + ("SO-DIMM contract price, measured" if prod == "PC DRAM" else "value-grade SSD street price, measured")
+            name = f"{prod}: " + ("SO-DIMM contract price, measured" if prod == "PC DRAM" else "PC-client OEM SSD contract price, measured")
             meaning = (f"Quarterly change in the average of TrendForce's published {r.get('item', '')} prints for "
                        f"{cat.fmt_date(quarter_end(last), 'quarterly')}. Measured from the price pages, not an estimate; "
                        "what a PC maker's memory and storage costs track. Not an input.")
             data = ("measured from TrendForce's live price board and archived copies of it ("
-                    + ("at least two monthly prints a quarter" if prod == "PC DRAM" else "street prices are updated about once a quarter, so one print can set a quarter") + ")")
+                    + ("at least two monthly prints a quarter" if prod == "PC DRAM" else "contract prices are published once a quarter, so one print sets a quarter") + ")")
             src = [["Latest print used", r["source_url"]]]
         else:
             name = f"{prod} contract price: " + ("published forecast" if r["basis"] == "forecast" else "published figure")
@@ -989,7 +992,7 @@ def _evidence(ind, product, sign):
     return out[:2]
 
 
-def executive(result, ind, summ, pubs, pcl, trig, changes, run):
+def executive(result, ind, summ, pubs, pcl, trig, changes, run, same_method=True):
     """A short, rule-built summary for leaders: the calls on a quarter timeline and four plain lines."""
     now_q = quarter_of(run)
     lines = []
@@ -1013,8 +1016,10 @@ def executive(result, ind, summ, pubs, pcl, trig, changes, run):
             pct = lambda x: "0%" if round(x) == 0 else f"{x:+.0f}%"  # noqa: E731
             detail.append(f"TrendForce's published {qlabel(pub['quarter'])} forecast: {pct(pub['low'])} to {pct(pub['high'])}.")
         if rec["calls"]:
-            detail.append(f"In past cycles this call for the next two quarters was right {rec['hits']} of {rec['calls']} times"
-                          + (f" (the naive 'last quarter repeats' guess: {rec['persistence_hit_rate']}%)." if rec.get("persistence_hit_rate") is not None else "."))
+            s = rec["same_dates"]
+            detail.append(f"In past cycles the rules' calls for the next two quarters were right {rec['hits']} of {rec['calls']} times"
+                          + (f"; on the {s['calls']} that can be compared, {s['hits']} against {s['persistence_hits']} for the naive "
+                             "'last quarter repeats' guess." if s["calls"] else "."))
         lines.append({"key": p, "head": head + ".", "detail": " ".join(detail)})
     mc = next((c for c in pcl.get("configs", []) if c.get("now")), None)
     if mc:
@@ -1027,7 +1032,8 @@ def executive(result, ind, summ, pubs, pcl, trig, changes, run):
     fired = [x["title"] for x in trig if x.get("fired")]
     wk = (("Alerts: " + "; ".join(fired) + ".") if fired else "No alert fired this week.") + " " + (
         "Colour changes: " + "; ".join(f"{c['product']} {c['horizon']} {c['from']} to {c['to']}" for c in changes) + "."
-        if changes else "No colour changed since the last run.")
+        if changes else "No colour changed since the last run." if same_method else
+        "The rules were corrected since the last run, so its colours are not compared with this one.")
     lines.append({"key": "week", "head": "This week", "detail": wk})
     now_pubs = {p: [{"segment": f["segment"], "low": f["low"], "high": f["high"], "source": f["source"], "url": f["url"]}
                     for f in pubs if f["product"] == p and f["quarter"] == now_q and f["low"] is not None] for p in ("DRAM", "NAND")}
@@ -1056,7 +1062,8 @@ def weights_test(ledgers):
     for name, led in ledgers.items():
         summ = rp.summarize(led)
         rows = {}
-        hits = calls = pers = 0
+        hits = calls = 0
+        same = {"calls": 0, "hits": 0, "persistence_hits": 0}   # only the calls persistence could make too
         for p in ("DRAM", "NAND"):
             for hz in ("near", "far"):
                 a = summ[p][hz]["actual"]
@@ -1064,8 +1071,9 @@ def weights_test(ledgers):
                                      "persistence_hit_rate": a["persistence_hit_rate"], "coverage": a["coverage"]}
                 hits += a["hits"]
                 calls += a["calls"]
-                pers += a["persistence_hits"]
-        out[name] = {"rows": rows, "hits": hits, "calls": calls, "persistence_hits": pers,
+                for k in same:
+                    same[k] += a["same_dates"][k]
+        out[name] = {"rows": rows, "hits": hits, "calls": calls, "same_dates": same,
                      "hit_rate": round(hits / calls * 100) if calls else None, "in_use": name == current_config()}
     return out
 
@@ -1090,12 +1098,14 @@ def main():
     for p in result:
         for hz in ("near", "far"):
             r = result[p][hz]
-            r["likely"] = rp.likely(ledger, p, hz, r["state"]) if r["state"] else {"n": 0}
             r["validated"], r["validation"] = summ[p][hz]["validated"], summ[p][hz]["why"]
     for p in result:
         for hz, (a, b) in rp.WINDOWS.items():
             result[p][hz]["quarters"] = [add_quarters(quarter_of(run), k) for k in range(a, b + 1)]
     outlook = {p: rp.outlook(hist, ledger, p, result[p]["near"]["state"], result[p]["far"]["state"], run) for p in result}
+    for p in result:
+        for hz, (_, b) in rp.WINDOWS.items():
+            result[p][hz]["likely"] = rp.likely(outlook[p], b) if result[p][hz]["state"] and result[p]["near"]["state"] else {"n": 0}
     turns = {p: rp.turns(hist, ledger, p) for p in result}
     changes = []
     for p in result:
@@ -1137,7 +1147,7 @@ def main():
         "state_history": states,
         "fetch": {k: v for k, v in fetch_log.items() if isinstance(v, dict)},
     }
-    latest["executive"] = executive(result, {r["id"]: r for r in indicators}, summ, pubs, latest["pc"], trig, changes, run)
+    latest["executive"] = executive(result, {r["id"]: r for r in indicators}, summ, pubs, latest["pc"], trig, changes, run, same_method)
     write_json(path("history", "last_result.json"), {**result, "_method": METHOD_VERSION})
     write_json(f"{SITE_DATA}/latest.json", latest)
     flat = [{**{k: v for k, v in r.items() if k != "inputs"}, **{"inputs_" + k: v for k, v in r["inputs"].items()}} for r in ledger]
@@ -1152,7 +1162,7 @@ def main():
     for p in summ:
         print(p, {hz: (v["actual"]["hit_rate"], v["actual"]["persistence_hit_rate"], v["actual"]["calls"], v["validated"]) for hz, v in summ[p].items()})
     for name, w in latest["weights_test"].items():
-        print("config", name, w["hit_rate"], f"{w['hits']}/{w['calls']}", "persistence hits", w["persistence_hits"], "in use" if w["in_use"] else "")
+        print("config", name, w["hit_rate"], f"{w['hits']}/{w['calls']}", "on the same dates as persistence", w["same_dates"], "in use" if w["in_use"] else "")
     print("triggers fired:", [t["key"] for t in trig if t["fired"]])
     return 0
 

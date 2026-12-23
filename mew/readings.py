@@ -10,6 +10,7 @@ are internal: the public page states the rule and the public evidence, and leave
 """
 import datetime as dt
 
+from . import series as S
 from .common import add_quarters, path, quarter_of, read_csv
 
 ACTUAL = {"actual", "estimate", "derived"}
@@ -114,13 +115,19 @@ def build(ind, result, pubs, today, fiscal_label):
                 if level_p == "unknown":
                     level_p = "up" if sp["latest"] > 0 else "down"
         else:
-            ssd = _board_item("wafer_spot", "512GB-mSATA/M.2 TLC PCIe-Value Grade")
-            tb = _board_item("wafer_spot", "1TB-mSATA/M.2 TLC PCIe-Value Grade")
-            if ssd or tb:
-                parts = [f"{n} ${_num(r[-1]['avg']):,.2f}" for n, r in (("512GB", ssd), ("1TB", tb)) if r]
-                level_lines.append("Client SSD street price (TLC PCIe, value grade): " + ", ".join(parts)
-                                   + f" at the {(ssd or tb)[-1]['as_of'][:10]} update.")
-            level_lines.append("No public client SSD contract series: market pressure only; no contract forecast.")
+            parts, chg = [], None
+            for name, sid in (("512GB", "ssd_512_contract"), ("1TB", "ssd_1tb_contract")):
+                h = [x for x in S.history(sid) if x[0] <= today]
+                if not h:
+                    continue
+                c = round((h[-1][2] / h[-2][2] - 1) * 100, 1) if len(h) > 1 else None
+                chg = c if chg is None else chg
+                parts.append(f"{name} ${h[-1][2]:,.2f} at the {h[-1][0].isoformat()} print"
+                             + (f", {c:+.1f}% on the previous quarter's" if c is not None else ""))
+            if parts:
+                level_lines.append("Client SSD contract (PC-client OEM, TLC PCIe value grade): " + "; ".join(parts) + ".")
+            if chg is not None:
+                level_p = "up" if chg > 0 else "down" if chg < 0 else "neutral"
         # 2. sustained momentum
         mom_lines, words = [], []
         for name, rec in spot[product]:
@@ -157,7 +164,7 @@ def build(ind, result, pubs, today, fiscal_label):
                  "test": "Does confirmed supply cover committed builds through your replenishment lead time?",
                  "status": "Check internally",
                  "evidence": pub_line + (" Rising published prices make shortfalls costlier." if nf and nf["low"] is not None and (nf["low"] + nf["high"]) / 2 >= 3 else "")}]
-        if product == "DRAM" and level_p in ("up", "down", "neutral") and level_lines and "SO-DIMM" in level_lines[0]:
+        if level_p in ("up", "down", "neutral") and level_lines and ("SO-DIMM" in level_lines[0] or "Client SSD contract" in level_lines[0]):
             soft = level_p == "down"
             gate.append({"rule": "Re-quote flexible volumes", "test": "Are matched contract quotes softening?",
                          "status": "Yes" if soft else ("Watch" if mom_p == "down" else "Not yet"),
@@ -174,7 +181,7 @@ def build(ind, result, pubs, today, fiscal_label):
                                       + (" Spot is the dearer option." if above else " Check qualification, landed cost and delivery."))})
         else:
             gate.append({"rule": "Use spot only for qualified parts", "test": "Do landed cost and delivery beat the contract option?",
-                         "status": "Compare quotes", "evidence": "No public contract price to compare with spot."})
+                         "status": "Compare quotes", "evidence": "No free NAND wafer contract price to compare with wafer spot."})
         # conflicts
         conflicts = []
         for hz in ("near", "far"):

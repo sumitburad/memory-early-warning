@@ -25,6 +25,26 @@ COLOUR = re.compile(r"\b(red|amber|green)\b", re.I)
 HZ = {"near": "the next one to two quarters", "far": "quarters three and four"}
 
 
+OLD_DAYS = 14
+
+
+def older_prices(latest):
+    """Prices in use that were last published more than OLD_DAYS before this run (reading a page is not a new price)."""
+    run = dt.date.fromisoformat(latest["run_date"])
+    dates = {}
+    now = next((c["now"] for c in (latest.get("pc") or {}).get("configs", []) if c.get("now")), None)
+    if now:
+        dates["PC DRAM contract price"] = now["dram_as_of"]
+        dates["client SSD contract price"] = now["ssd_as_of"]
+    for i in (latest.get("price_compare") or {}).get("items", []):
+        if i["id"] == "ddr4" and i["contract"]:
+            dates["DDR4 8Gb chip contract price"] = i["contract"][-1][0]
+        if i["spot"]:
+            dates[i["name"] + " spot price"] = i["spot"][-1][0]
+    out = [{"price": k, "last_published": d, "days_old": (run - dt.date.fromisoformat(d)).days} for k, d in dates.items()]
+    return [o for o in out if o["days_old"] > OLD_DAYS]
+
+
 def compact(latest):
     """The aggregated numbers the AI may use, and nothing else."""
     bt = latest["backtest"]
@@ -38,9 +58,9 @@ def compact(latest):
                 "horizon": HZ[hz], "state": x["state"], "meaning": MEANING.get(x["state"], "no call"), "pending": x["pending"],
                 "composite": x["composite"], "signal_agreement": x["confidence"], "agreement_pct": x["agreement"],
                 "validated_in_replay": x["validated"], "validation_note": x["validation"],
-                "after_past_quarters_in_this_state_realized_only": x["likely"],
+                "where_prices_stood_after_past_quarters_with_the_same_readings_vs_start_pct": x["likely"],
                 "replay_calls_realized": a["calls"], "replay_hit_rate_pct": a["hit_rate"],
-                "persistence_hit_rate_same_dates_pct": a["persistence_hit_rate"],
+                "same_quarters_as_persistence_rule": a["same_dates"],
                 "missed_increases": a["missed_increases"], "false_alarms": a["false_alarms"],
                 "held_at_amber_by_confirmation": x.get("held"),
             }
@@ -84,6 +104,7 @@ def compact(latest):
             "alerts_this_week": [t["title"] for t in latest.get("triggers", []) if t.get("fired")],
             "state_changes_since_last_week": latest.get("changes", []),
             "data_this_pipeline_could_not_fetch_this_week": failed,
+            "older_prices_in_use": older_prices(latest),
             "method": "Price signals vote on fixed bands, slower signals against their own last 8 quarters; groups vote by "
                       "majority; next 1-2 quarters from market tightness and supplier inventory, held at Amber when company "
                       "revenue and margins point the other way; quarters 3-4 add AI demand; Red above 0.4, Green below -0.1, "
@@ -107,9 +128,9 @@ Rules:
 - Do not say anything shifted or changed from earlier weeks unless state_changes_since_last_week in DATA shows it.
 - summary: two or three sentences on what drives this week's reading, by signal group.
 - dram and nand: two or three sentences each on price level, momentum and supply, and the published forecast.
-- likely_scenario: for each product, what happened after past quarters in the same state (median, middle half, number of quarters), said plainly to be history, not a promise; say the evidence is thin if fewer than 5 quarters.
+- likely_scenario: for each product, where contract prices stood at the end of the horizon after past quarters with the same readings, against the level they started from (median, middle half, number of quarters), said plainly to be history, not a promise; say the evidence is thin if fewer than 5 quarters.
 - watch: the 3 indicators (counts_toward_score true) whose change would most likely flip a state, each written as "<indicator name>: <latest value> <unit> (<as_of>), <why it matters in a few words>".
-- caveats: one or two sentences on validation, pending state changes or data gaps. Data this pipeline could not fetch is a gap in this dashboard's inputs, never news about a company.
+- caveats: one or two sentences on validation, pending state changes, data gaps and the dates in older_prices_in_use. Data this pipeline could not fetch is a gap in this dashboard's inputs, never news about a company.
 - headline: what this week's signals show, in at most 14 words, like a news headline.
 Return one JSON object with string fields headline, summary, dram, nand, likely_scenario, caveats, and the list-of-strings field watch.
 
@@ -192,10 +213,11 @@ def rules_text(latest, data):
         l = x["likely"] or {}
         tag = "" if x["validated"] else " Not validated: treat as a planning scenario."
         if not l.get("n"):
-            return f"{p}, {HZ[hz]}: no realized past quarters in this state to compare with.{tag}"
+            return f"{p}, {HZ[hz]}: no past quarters with these readings to compare with.{tag}"
         thin = " The evidence is thin." if l["n"] < 5 else ""
-        return (f"{p}, {HZ[hz]}: after {l['n']} realized past quarters in this state, contract prices moved a median of "
-                f"{l['median']:+.1f}% (middle half {l['p25']:+.1f}% to {l['p75']:+.1f}%).{thin}{tag}")
+        return (f"{p}, {HZ[hz]}: after {l['n']} past quarters with the same readings, contract prices ended the period a median "
+                f"of {l['median']:+.1f}% from where they started (middle half {l['p25']:+.1f}% to {l['p75']:+.1f}%), as in the "
+                f"outlook table for Q{l['quarter'][-1]} {l['quarter'][:4]}.{thin}{tag}")
     def strength(i):
         if i.get("rule") == "band" and i.get("band") and i["latest"] is not None:
             lo, hi = i["band"]
@@ -209,7 +231,11 @@ def rules_text(latest, data):
     cav = []
     if unvalidated:
         cav.append("Not validated in the replay: " + "; ".join(unvalidated) + ".")
-    cav.append("Could not be fetched this week: " + "; ".join(gaps) + "." if gaps else "All sources refreshed this week.")
+    cav.append("Could not be fetched this week: " + "; ".join(gaps) + "." if gaps else "Every source was read this week.")
+    old = older_prices(latest)
+    if old:
+        cav.append("Some prices are older because the free pages lag: "
+                   + "; ".join(f"{o['price']}, last published {o['last_published']} ({o['days_old']} days before this run)" for o in old) + ".")
     names = latest["method"]["group_names"]
 
     def drivers(p):

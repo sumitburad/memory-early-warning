@@ -89,7 +89,7 @@ def test_signals():
     assert S.table_kind(["512Gb TLC", "256Gb TLC"], []) == "wafer_spot"
     assert S.table_kind(["64Gb  8Gx8 MLC", "32Gb 4Gx8 MLC"], []) == "flash_spot"
     assert S.table_kind(["ADATA", "Kingston"], []) == "other"
-    assert S.table_kind(["1TB-mSATA/M.2 TLC PCIe-Value Grade"], ["Item", "High", "Low", "Average"]) == "ssd_street"
+    assert S.table_kind(["1TB-mSATA/M.2 TLC PCIe-Value Grade"], ["Item", "High", "Low", "Average"]) == "ssd_contract"
     d0 = dt.date(2026, 1, 5)
     flat_then_up = [(d0 + dt.timedelta(weeks=i), d0 + dt.timedelta(weeks=i), 10.0 if i < 13 else 12.0) for i in range(26)]
     assert S.momentum(flat_then_up)[-1][2] == 20.0, S.momentum(flat_then_up)[-1]
@@ -105,6 +105,41 @@ def test_signals():
     ind["c"]["vote"] = 1
     assert M.score(ind, "DRAM", weighting="equal", gate=True)["near"]["state"] == "Red"
     print("signal rules ok")
+
+
+def test_corrections():
+    """Filing dates, dated wafer prices, validation on the same quarters, and one figure for the outlook."""
+    import datetime as dt
+    from mew import model as M, replay as rp, series as S, summarize as s
+    D = dt.date
+    # a quarter filed before its calendar quarter closes counts from its filing date, and not a day earlier
+    real = M.micron
+    M.micron = lambda as_of: ([], [(D(2026, 9, 30), D(2026, 10, 9), 131.4), (D(2026, 12, 31), D(2026, 12, 18), 118.4)], [])
+    try:
+        assert M.build_indicators(D(2026, 12, 17))["mu_dio"]["latest"] == 131.4
+        assert M.build_indicators(D(2026, 12, 21))["mu_dio"]["latest"] == 118.4
+    finally:
+        M.micron = real
+    # an undated capture gives way to a dated reading, but still fills a long gap and the years before
+    row = lambda d, v, dated: ("wafer_spot", d, "512Gb TLC", v, "", d, dated)
+    rows = [row(D(2025, 1, 5), 3.0, False), row(D(2026, 12, 14), 9.375, True), row(D(2026, 12, 16), 10.069, False),
+            row(D(2026, 11, 1), 18.0, False)]
+    kept = [r[3] for r in S._drop_undated(rows, [D(2025, 10, 15), D(2026, 10, 1)])]
+    assert kept == [3.0, 9.375, 18.0], kept
+    # validated needs more right calls than persistence on the very same quarters, not a better rate on different ones
+    def led(pairs):
+        return [{"product": "DRAM", "horizon": "near", "basis": "actual", "state": "Red", "model_call": "rise", "outcome": "up" if m else "flat",
+                 "model_hit": m, "persistence_hit": p, "spot_hit": None} for m, p in pairs]
+    tie = rp.summarize(led([(True, True)] * 9 + [(False, False)] * 3 + [(True, None)]))["DRAM"]["near"]
+    assert tie["actual"]["same_dates"] == {"calls": 12, "hits": 9, "persistence_hits": 9} and not tie["validated"], tie
+    assert rp.summarize(led([(True, True)] * 8 + [(True, False)]))["DRAM"]["near"]["validated"]
+    assert not rp.summarize(led([(True, False)] * 3 + [(True, None)] * 9))["DRAM"]["near"]["validated"]
+    out = {"rows": [{"h": 1, "n": 0}, {"h": 2, "n": 7, "median": 5.0, "p25": 1.0, "p75": 9.0, "quarter": "2027Q2", "forecast_points": 1}]}
+    assert rp.likely(out, 2)["median"] == 5.0 and rp.likely(out, 1) == {"n": 0}
+    old = s.older_prices({"run_date": "2026-12-23", "price_compare": {"items": []},
+                          "pc": {"configs": [{"now": {"dram_as_of": "2026-10-30", "ssd_as_of": "2026-12-20"}}]}})
+    assert [(o["price"], o["days_old"]) for o in old] == [("PC DRAM contract price", 54)], old
+    print("corrections ok")
 
 
 def test_ai_guard():
@@ -166,6 +201,7 @@ if __name__ == "__main__":
     test_ai_guard()
     test_replay_rules()
     test_signals()
+    test_corrections()
     with tempfile.TemporaryDirectory() as tmp:
         test_degraded(tmp)
         test_ai_loop(tmp)

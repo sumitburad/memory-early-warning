@@ -122,7 +122,7 @@ def probe():
 # ---------------------------------------------------------------- full backfill
 # page -> how many captures to read: "week" = the last capture in each ISO week, "month" = the last in each month.
 # DRAMeXchange's home page carried the spot tables (chips, modules, NAND wafers) from 2015; TrendForce's price pages
-# carry the contract table (SO-DIMM modules, chips) and client SSD street prices.
+# carry the contract table (SO-DIMM modules, chips) and PC-client OEM SSD contract prices.
 TARGETS = [
     ("www.dramexchange.com/", "week"),
     ("www.trendforce.com/price", "month"),

@@ -5,6 +5,10 @@ History comes from three places, merged by date (later sources win on the same d
    built once by mew/backfill.py; every row keeps the snapshot it came from.
 2. data/seed/spot_weekly.csv: TrendForce weekly spot updates (news posts), from Oct 2025.
 3. data/boards/*.csv: the live boards, read every week.
+
+Archived copies of the DRAMeXchange home page carry no price date, only the day of the capture. NAND wafer prices change
+once a week and that page showed them up to three weeks late, so from the start of the dated weekly readings an undated
+wafer capture counts only where no dated reading exists in the UNDATED_GAP days before it.
 """
 import datetime as dt
 import functools
@@ -63,9 +67,9 @@ SERIES = {
                           match=r"^256Gb TLC$"),
     "flash_mlc64_spot": dict(kind="flash_spot", label="64Gb MLC NAND chip spot", unit="$ per chip",
                              match=r"^(MLC )?64Gb ?8G"),
-    "ssd_512_street": dict(kind="ssd_street", label="512GB client SSD street price (TLC PCIe, value grade)",
+    "ssd_512_contract": dict(kind="ssd_contract", label="512GB PC-client OEM SSD contract price (TLC PCIe, value grade)",
                            unit="$ per drive", match=r"^512GB.*TLC PCIe"),
-    "ssd_1tb_street": dict(kind="ssd_street", label="1TB client SSD street price (TLC PCIe, value grade)",
+    "ssd_1tb_contract": dict(kind="ssd_contract", label="1TB PC-client OEM SSD contract price (TLC PCIe, value grade)",
                            unit="$ per drive", match=r"^1TB.*TLC PCIe"),
 }
 
@@ -91,7 +95,7 @@ def table_kind(items, headers):
     if has(r"GDDR|LPDDR|eMMC|MicroSD|USB|mCOB"):
         return "other"
     if has(r"TB-|GB-mSATA|PCIe-Value"):
-        return "ssd_street"
+        return "ssd_contract"
     if has(r"^\d+Gb TLC$"):
         return "wafer_spot"
     if has(r"SO-DIMM"):
@@ -108,8 +112,9 @@ def table_kind(items, headers):
 @functools.lru_cache(maxsize=None)
 def tagged():
     """Every price row from the archive and the live boards, tagged with its table kind:
-    [(kind, date, item, value, source_url, seen)], where seen is the first day the row could be read (the archive
-    capture or the board fetch). The free contract table runs a month or more behind, so seen matters there."""
+    [(kind, date, item, value, source_url, seen, dated)], where seen is the first day the row could be read (the
+    archive capture or the board fetch) and dated says whether the date is the price's own or only the capture day.
+    The free contract table runs a month or more behind, so seen matters there."""
     groups = {}
     for r in _rows(path("history", "archive_prices.csv")):
         if r.get("item"):
@@ -131,7 +136,7 @@ def tagged():
                 else pdate(r.get("fetched"))
             if d and v is not None:
                 out.append((kind, d, _norm(r["item"]), v, r.get("snapshot_url") or r.get("source_url") or "",
-                            max(d, seen or d)))
+                            max(d, seen or d), not (key[0] == "a" and str(key[1]).startswith(UNDATED_PAGE))))
     return out
 
 
@@ -141,23 +146,42 @@ def _speed_rank(item):
     return -max(int(x) for x in m) if m else 0
 
 
+UNDATED_PAGE = "www.dramexchange.com"    # archived home page: no price date, only the capture day
+UNDATED_GAP = 21                         # days
+SEED_SERIES = {"ddr4_8gb_spot": "spot_ddr4_8gb", "wafer_512_tlc": "spot_nand_wafer_512gb_tlc"}
+
+
+def _seed(sid):
+    """TrendForce's dated weekly spot posts for one series: [(date, row)]."""
+    rows = [(pdate(r["date"]), r) for r in _rows(path("seed", "spot_weekly.csv")) if r["series"] == SEED_SERIES.get(sid)]
+    return sorted([(d, r) for d, r in rows if d], key=lambda x: x[0])
+
+
+def _drop_undated(rows, seed_dates):
+    """Leave out undated captures once dated weekly readings exist, except where those have a gap."""
+    if not seed_dates:
+        return rows
+    start = min(seed_dates)
+    dated = set(seed_dates) | {r[1] for r in rows if r[6]}
+    return [r for r in rows if r[6] or r[1] < start or not any(0 <= (r[1] - d).days <= UNDATED_GAP for d in dated)]
+
+
 @functools.lru_cache(maxsize=None)
 def history(sid):
     """[(date, available_date, value, item, source)] for one series, all sources merged (one value per date)."""
     spec = SERIES[sid]
     pat = re.compile(spec["match"], re.I)
+    rows = [r for r in tagged() if r[0] == spec["kind"] and pat.search(r[2])]
+    if spec["kind"] == "wafer_spot":
+        rows = _drop_undated(rows, [d for d, _ in _seed("wafer_512_tlc")])
     merged, seen = {}, {}
-    for kind, d, item, v, url, s in tagged():
-        if kind == spec["kind"] and pat.search(item):
-            merged.setdefault(d, []).append((item, v, url))
-            seen[(d, item)] = min(s, seen.get((d, item), s))
+    for _, d, item, v, url, s, _ in rows:
+        merged.setdefault(d, []).append((item, v, url))
+        seen[(d, item)] = min(s, seen.get((d, item), s))
     # TrendForce's weekly spot posts fill weeks the archive missed
-    seed_map = {"ddr4_8gb_spot": "spot_ddr4_8gb", "wafer_512_tlc": "spot_nand_wafer_512gb_tlc"}
-    if sid in seed_map:
-        for r in _rows(path("seed", "spot_weekly.csv")):
-            d = pdate(r["date"])
-            if r["series"] == seed_map[sid] and d and d not in merged:
-                merged[d] = [("weekly spot update", float(r["value"]), r["source_url"])]
+    for d, r in _seed(sid):
+        if d not in merged:
+            merged[d] = [("weekly spot update", float(r["value"]), r["source_url"])]
     out = []
     for d in sorted(merged):
         item, v, url = sorted(merged[d], key=lambda x: _speed_rank(x[0]))[0]
@@ -204,11 +228,14 @@ def momentum(series, days=91, min_pts=2):
 
 def chain_momentum(*sids, days=91, min_pts=2):
     """Momentum per item series, then one value per date from the first series (in order of preference) that has
-    it. Percent changes chain cleanly across item switches, where price levels do not."""
+    it. Percent changes chain cleanly across item switches, where price levels do not. Once the preferred series has
+    dated weekly readings, the fallbacks are no longer used."""
     out = {}
+    seeded = [d for d, _ in _seed(sids[0])]
     for sid in reversed(sids):  # earlier sids win
         for d, a, v in momentum(plain(sid), days, min_pts):
-            out[d] = (a, v, sid)
+            if sid == sids[0] or not seeded or d < seeded[0]:
+                out[d] = (a, v, sid)
     return [(d, a, v) for d, (a, v, _) in sorted(out.items())]
 
 

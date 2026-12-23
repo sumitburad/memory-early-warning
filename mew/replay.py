@@ -10,13 +10,14 @@ The question each call answers: will contract prices rise by 3% or more over the
 Amber (mixed signals) makes no call. Baselines on the same dates: "persistence" (yes if the quarter just ended rose
 3% or more) and "spot only" (yes if the spot price rose over the last 13 weeks; spot history from archived price pages, 2015 on).
 Besides TrendForce's published DRAM and NAND figures, PC-specific outcomes are measured from TrendForce's own price
-prints: SO-DIMM contract prices (PC DRAM) and value-grade client SSD street prices.
+prints: SO-DIMM contract prices (PC DRAM) and PC-client OEM SSD contract prices.
 """
 import datetime as dt
 import math
 
 from .common import add_quarters, quarter_end, quarter_of
 
+MIN_VALIDATED = 8                         # calls on the same quarters as the persistence rule, at least
 UP = 3.0                                  # % over the window: at or above is a rise, at or below -UP a fall
 ACTUAL = {"actual", "estimate", "derived", "measured"}
 FIRST = "2015Q4"
@@ -133,6 +134,7 @@ def summarize(ledger):
                 spot_rows = [r for r in calls if r["spot_hit"] is not None]
                 srate, sn = _rate(spot_rows, "spot_hit")
                 srate_model, _ = _rate(spot_rows, "model_hit")
+                both = [r for r in calls if r["persistence_hit"] is not None]   # the same quarters for both rules
                 matrix = {}
                 for r in known:
                     st = r["state"] or "No call"
@@ -143,6 +145,8 @@ def summarize(ledger):
                     "hit_rate": rate, "hits": sum(1 for x in calls if x["model_hit"]),
                     "persistence_hit_rate": prate, "persistence_calls": pn,
                     "persistence_hits": sum(1 for x in calls if x["persistence_hit"]),
+                    "same_dates": {"calls": len(both), "hits": sum(1 for x in both if x["model_hit"]),
+                                   "persistence_hits": sum(1 for x in both if x["persistence_hit"])},
                     "spot_only": {"calls": sn, "hit_rate": srate, "hits": sum(1 for x in spot_rows if x["spot_hit"]),
                                   "model_hit_rate_same_dates": srate_model},
                     "missed_increases": sum(1 for r in calls if r["model_call"] == "no rise" and r["outcome"] == "up"),
@@ -150,24 +154,25 @@ def summarize(ledger):
                     "rises": sum(1 for r in known if r["outcome"] == "up"),
                     "matrix": matrix,
                 }
-            a_ = res["actual"]
-            res["validated"] = bool(a_["calls"] >= 8 and a_["hit_rate"] is not None and a_["persistence_hit_rate"] is not None
-                                    and a_["hit_rate"] > a_["persistence_hit_rate"])
-            res["why"] = ("Beat the persistence rule on the same realized quarters." if res["validated"] else
-                          f"Only {a_['calls']} calls on realized quarters." if a_["calls"] < 8 else
-                          "Did no better than assuming the last quarter repeats, on the same realized quarters.")
+            # validated only if the rules were right more often than persistence on the very same calls
+            s_ = res["actual"]["same_dates"]
+            res["validated"] = s_["calls"] >= MIN_VALIDATED and s_["hits"] > s_["persistence_hits"]
+            score = f"right {s_['hits']} of {s_['calls']} times, against {s_['persistence_hits']} for assuming the last quarter repeats"
+            res["why"] = (f"Beat the persistence rule on the same realized quarters: {score}." if res["validated"] else
+                          f"Only {s_['calls']} calls can be compared with the persistence rule on realized quarters; {MIN_VALIDATED} are needed."
+                          if s_["calls"] < MIN_VALIDATED else
+                          f"Did not beat assuming the last quarter repeats on the same realized quarters: {score}.")
             out[product][hz] = res
     return out
 
 
-def likely(ledger, product, hz, state):
-    """What contract prices did over the window after past quarters in the same state (realized quarters only)."""
-    v = [r["realized"] for r in ledger if r["product"] == product and r["horizon"] == hz and r["state"] == state
-         and r["basis"] == "actual"]
-    if not v:
+def likely(out, h):
+    """Where contract prices stood h quarters on, against today's level: the outlook table's own row, so the note, the
+    cards and the table always show the same figure."""
+    r = next((x for x in out["rows"] if x["h"] == h), None)
+    if not r or not r.get("n"):
         return {"n": 0}
-    return {"n": len(v), "median": pct(v, 0.5), "p25": pct(v, 0.25), "p75": pct(v, 0.75),
-            "rose": sum(1 for x in v if x >= UP)}
+    return {k: r.get(k) for k in ("n", "median", "p25", "p75", "quarter", "forecast_points")}
 
 
 def turns(hist, ledger, product):

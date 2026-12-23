@@ -1,8 +1,8 @@
 """The PC maker layer: what memory and storage cost per notebook, from public prices only. Plain Python, no AI.
 
 - PC DRAM: TrendForce's DDR5 (or DDR4) 8GB SO-DIMM contract price, per GB.
-- Client SSD: TrendForce's street price for value-grade TLC PCIe SSDs (512GB and 1TB). OEMs buy on contract, usually
-  below street, so this is a public proxy that moves with the market rather than a quote.
+- Client SSD: TrendForce's PC-client OEM SSD contract price, value-grade TLC PCIe (512GB and 1TB), published once a
+  quarter. A market average, not any company's quote.
 - Planning range: today's cost moved by what contract prices did after past quarter ends whose readings matched
   today's (the outlook's middle half). Company quotes, mixes and allocations never enter this page.
 """
@@ -13,12 +13,12 @@ from . import series as S
 from .common import add_quarters, quarter_of, quarter_end
 
 CONFIGS = [
-    {"id": "mainstream", "name": "Mainstream notebook", "spec": "16GB DDR5 + 512GB SSD", "dram_gb": 16, "ssd": "ssd_512_street"},
-    {"id": "premium", "name": "Premium notebook", "spec": "32GB DDR5 + 1TB SSD", "dram_gb": 32, "ssd": "ssd_1tb_street"},
+    {"id": "mainstream", "name": "Mainstream notebook", "spec": "16GB DDR5 + 512GB SSD", "dram_gb": 16, "ssd": "ssd_512_contract"},
+    {"id": "premium", "name": "Premium notebook", "spec": "32GB DDR5 + 1TB SSD", "dram_gb": 32, "ssd": "ssd_1tb_contract"},
 ]
 DRAM_SIDS = ["ddr5_8gb_sodimm", "ddr4_8gb_sodimm"]     # $ per 8GB module -> $ per GB
 PC_DRAM_OUTCOME = ["ddr5_8gb_sodimm", "ddr4_8gb_sodimm", "ddr4_4gb_sodimm"]
-SSD_OUTCOME = ["ssd_512_street", "ssd_1tb_street"]
+SSD_OUTCOME = ["ssd_512_contract", "ssd_1tb_contract"]
 
 
 def _cut(series, as_of):
@@ -64,7 +64,7 @@ def month_ends(start, end):
 def quarterly_outcome(sids, label, min_prints=2, until=None):
     """Realized quarterly change of the average price, measured from TrendForce's own published prints (archived
     and live). A quarter counts only when both it and the quarter before have at least min_prints prints of the same
-    item (contract prints are monthly; SSD street prices are updated about once a quarter, so one print is used)."""
+    item (contract prints are monthly; SSD contract prices are published once a quarter, so one print is used)."""
     out = {}
     for sid in reversed(sids):          # earlier sids win
         by_q = {}
@@ -113,13 +113,13 @@ def layer(as_of, outlook):
                      "vs_12m": round((now["total"] / y1[1] - 1) * 100, 1) if now and y1 else None,
                      "plan": plan})
     lines = []
-    for sid in ("ddr5_8gb_sodimm", "ddr4_8gb_sodimm", "ssd_512_street", "ssd_1tb_street"):
+    for sid in ("ddr5_8gb_sodimm", "ddr4_8gb_sodimm", "ssd_512_contract", "ssd_1tb_contract"):
         h = S.history(sid)
         lines.append({"id": sid, "name": S.SERIES[sid]["label"], "unit": S.SERIES[sid]["unit"],
                       "points": [[d.isoformat(), v] for d, _, v, _, _ in h if d >= dt.date(2024, 1, 1)],
                       "source_url": h[-1][4] if h else ""})
     return {"configs": cfgs, "lines": lines,
             "note": ("Public prices only: PC DRAM from TrendForce's SO-DIMM contract price (per GB), SSDs from its "
-                     "street price for value-grade TLC PCIe drives, a proxy that OEM contract prices usually sit below. "
+                     "PC-client OEM contract price (value-grade TLC PCIe). Market averages, not any company's quote. "
                      "The planning range moves today's cost by what contract prices did after past quarters with the "
                      "same readings (middle half of those paths); it is a range to budget against, not a quote.")}
