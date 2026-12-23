@@ -3,7 +3,7 @@
   "groups": {
    "tightness": {
     "vote": 1,
-    "driver": "mom_ddr4",
+    "driver": "mom_ddr5",
     "members": [
      "mom_ddr4",
      "mom_ddr5",
@@ -12,21 +12,21 @@
      "spread_ddr4"
     ],
     "tally": {
-     "up": 5,
+     "up": 4,
      "down": 0,
-     "neutral": 0
+     "neutral": 1
     }
    },
    "inventory": {
-    "vote": 0,
-    "driver": null,
+    "vote": 1,
+    "driver": "mu_dio",
     "members": [
      "mu_dio"
     ],
     "tally": {
-     "up": 0,
+     "up": 1,
      "down": 0,
-     "neutral": 1
+     "neutral": 0
     }
    },
    "demand": {
@@ -62,7 +62,7 @@
   "weighting": "document",
   "near": {
    "horizon": "next 1-2 quarters",
-   "composite": 0.53,
+   "composite": 1.0,
    "state": "Red",
    "confidence": "High",
    "agreement": 100,
@@ -74,23 +74,24 @@
    "confirmation": 1,
    "raw_state": "Red",
    "pending": null,
-   "likely": {
-    "n": 4,
-    "median": 108.0,
-    "p25": 22.8,
-    "p75": 194.8,
-    "rose": 4
-   },
-   "validated": true,
-   "validation": "Beat the persistence rule on the same realized quarters.",
+   "validated": false,
+   "validation": "Did not beat assuming the last quarter repeats on the same realized quarters: right 9 of 12 times, against 9 for assuming the last quarter repeats.",
    "quarters": [
     "2027Q1",
     "2027Q2"
-   ]
+   ],
+   "likely": {
+    "n": 13,
+    "median": 21.9,
+    "p25": 8.2,
+    "p75": 65.9,
+    "quarter": "2027Q2",
+    "forecast_points": 6
+   }
   },
   "far": {
    "horizon": "quarters 3-4",
-   "composite": 0.72,
+   "composite": 1.0,
    "state": "Red",
    "confidence": "High",
    "agreement": 100,
@@ -102,19 +103,20 @@
    "held": null,
    "raw_state": "Red",
    "pending": null,
-   "likely": {
-    "n": 4,
-    "median": 90.9,
-    "p25": -14.1,
-    "p75": 194.8,
-    "rose": 2
-   },
    "validated": false,
-   "validation": "Did no better than assuming the last quarter repeats, on the same realized quarters.",
+   "validation": "Did not beat assuming the last quarter repeats on the same realized quarters: right 4 of 10 times, against 4 for assuming the last quarter repeats.",
    "quarters": [
     "2027Q3",
     "2027Q4"
-   ]
+   ],
+   "likely": {
+    "n": 11,
+    "median": 8.9,
+    "p25": 2.0,
+    "p75": 28.6,
+    "quarter": "2027Q4",
+    "forecast_points": 7
+   }
   }
  },
  "NAND": {
@@ -132,15 +134,15 @@
     }
    },
    "inventory": {
-    "vote": 0,
-    "driver": null,
+    "vote": 1,
+    "driver": "mu_dio",
     "members": [
      "mu_dio"
     ],
     "tally": {
-     "up": 0,
+     "up": 1,
      "down": 0,
-     "neutral": 1
+     "neutral": 0
     }
    },
    "demand": {
@@ -175,60 +177,62 @@
   "weighting": "document",
   "near": {
    "horizon": "next 1-2 quarters",
-   "composite": -0.53,
-   "state": "Green",
+   "composite": -0.05,
+   "state": "Amber",
    "confidence": "Medium",
-   "agreement": 100,
+   "agreement": 50,
    "groups_used": [
     "tightness",
     "inventory"
    ],
    "held": null,
    "confirmation": 1,
-   "raw_state": "Green",
+   "raw_state": "Amber",
    "pending": null,
-   "likely": {
-    "n": 5,
-    "median": -27.8,
-    "p25": -28.2,
-    "p75": 3.5,
-    "rose": 2
-   },
    "validated": false,
-   "validation": "Only 6 calls on realized quarters.",
+   "validation": "Only 3 calls can be compared with the persistence rule on realized quarters; 8 are needed.",
    "quarters": [
     "2027Q1",
     "2027Q2"
-   ]
+   ],
+   "likely": {
+    "n": 8,
+    "median": -9.8,
+    "p25": -17.8,
+    "p75": 4.8,
+    "quarter": "2027Q2",
+    "forecast_points": 0
+   }
   },
   "far": {
    "horizon": "quarters 3-4",
-   "composite": -0.16,
-   "state": "Green",
-   "confidence": "Low",
-   "agreement": 33,
+   "composite": 0.2,
+   "state": "Amber",
+   "confidence": "High",
+   "agreement": 75,
    "groups_used": [
     "tightness",
     "inventory",
     "demand"
    ],
    "held": null,
-   "raw_state": "Green",
+   "raw_state": "Amber",
    "pending": null,
-   "likely": {
-    "n": 6,
-    "median": -1.4,
-    "p25": -22.7,
-    "p75": 7.0,
-    "rose": 3
-   },
-   "validated": true,
-   "validation": "Beat the persistence rule on the same realized quarters.",
+   "validated": false,
+   "validation": "Only 5 calls can be compared with the persistence rule on realized quarters; 8 are needed.",
    "quarters": [
     "2027Q3",
     "2027Q4"
-   ]
+   ],
+   "likely": {
+    "n": 5,
+    "median": -34.7,
+    "p25": -41.5,
+    "p75": -10.4,
+    "quarter": "2027Q4",
+    "forecast_points": 2
+   }
   }
  },
- "_method": "2026-12-16 document tiers"
+ "_method": "2026-12-23 filing dates, wafer dates"
 }

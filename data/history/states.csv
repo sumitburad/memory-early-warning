@@ -19,3 +19,7 @@ run_date,product,horizon,composite,raw_state,state,method
 2026-12-21,DRAM,far,0.72,Red,Red,2026-12-16 document tiers
 2026-12-21,NAND,near,-0.53,Green,Green,2026-12-16 document tiers
 2026-12-21,NAND,far,-0.16,Green,Green,2026-12-16 document tiers
+2026-12-23,DRAM,near,1.0,Red,Red,"2026-12-23 filing dates, wafer dates"
+2026-12-23,DRAM,far,1.0,Red,Red,"2026-12-23 filing dates, wafer dates"
+2026-12-23,NAND,near,-0.05,Amber,Amber,"2026-12-23 filing dates, wafer dates"
+2026-12-23,NAND,far,0.2,Amber,Amber,"2026-12-23 filing dates, wafer dates"

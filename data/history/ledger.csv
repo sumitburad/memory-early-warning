@@ -347,7 +347,7 @@ DRAM,near,2026-09-30,2026Q3,2026Q4–2027Q1,1.0,Red,rise,rise,rise,,unknown,,,,,
 DRAM,far,2026-09-30,2026Q3,2027Q2–2027Q3,1.0,Red,rise,rise,rise,,unknown,,,,,2026-07-31,2026-08,2026-09-26
 PC DRAM,near,2026-09-30,2026Q3,2026Q4–2027Q1,1.0,Red,rise,rise,rise,,unknown,,,,,2026-07-31,2026-08,2026-09-26
 PC DRAM,far,2026-09-30,2026Q3,2027Q2–2027Q3,1.0,Red,rise,rise,rise,,unknown,,,,,2026-07-31,2026-08,2026-09-26
-NAND,near,2026-09-30,2026Q3,2026Q4–2027Q1,0.47,Red,rise,rise,rise,,unknown,,,,,2026-07-31,2026-08,2026-09-26
-NAND,far,2026-09-30,2026Q3,2027Q2–2027Q3,0.6,Red,rise,rise,rise,,unknown,,,,,2026-07-31,2026-08,2026-09-26
-Client SSD,near,2026-09-30,2026Q3,2026Q4–2027Q1,0.47,Red,rise,rise,rise,,unknown,,,,,2026-07-31,2026-08,2026-09-26
-Client SSD,far,2026-09-30,2026Q3,2027Q2–2027Q3,0.6,Red,rise,rise,rise,,unknown,,,,,2026-07-31,2026-08,2026-09-26
+NAND,near,2026-09-30,2026Q3,2026Q4–2027Q1,0.47,Red,rise,rise,no rise,,unknown,,,,,2026-07-31,2026-08,2026-09-26
+NAND,far,2026-09-30,2026Q3,2027Q2–2027Q3,0.6,Red,rise,rise,no rise,,unknown,,,,,2026-07-31,2026-08,2026-09-26
+Client SSD,near,2026-09-30,2026Q3,2026Q4–2027Q1,0.47,Red,rise,rise,no rise,,unknown,,,,,2026-07-31,2026-08,2026-09-26
+Client SSD,far,2026-09-30,2026Q3,2027Q2–2027Q3,0.6,Red,rise,rise,no rise,,unknown,,,,,2026-07-31,2026-08,2026-09-26
